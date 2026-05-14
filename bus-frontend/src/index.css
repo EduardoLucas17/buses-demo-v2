@@ -1,0 +1,448 @@
+@import "tailwindcss";
+
+/* Inter Variable self-host (no Google Fonts CDN — kiosk
+   offline-capable). Font files en public/fonts/. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable.woff2') format('woff2-variations'),
+       url('/fonts/InterVariable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable-Italic.woff2') format('woff2-variations'),
+       url('/fonts/InterVariable-Italic.woff2') format('woff2');
+}
+
+/*
+ * Design System Tokens v3 — Turismo Tacna Internacional
+ * Paleta 60/30/10 con tinte cálido en TODO: ningún gris puro, ningún blanco
+ * plano, ningún negro liso. Amarillo patito brilloso + charcoal cálido
+ * + superficies crema para legibilidad sobre fotos de fondo.
+ *
+ * Muestreo del logo: #F0DC28 top + #F0AA28 bottom.
+ * Tono base pedido por el cliente: #ECBE41 (patito), calibrado a #F2C53A
+ * (un poco más brilloso, mismo valor, más saturación).
+ */
+
+@theme {
+  /* ÚNICA familia tipográfica: Inter Variable. Drop Poppins/Manrope.
+     `--font-headline` apunta a Inter para retrocompat de templates
+     existentes; no agrega bundle extra. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-feature-settings: "cv11", "ss01", "ss03", "cv02";
+
+  /* ----- M3 Typography scale (14 tokens) -----
+   * Tokens en px (kiosk distance 60-90cm requiere escala grande).
+   * Para PNR/codes/precios usar `font-variant-numeric: tabular-nums`
+   * + features cv11+ss01 ya activadas globalmente.
+   */
+  --text-display-hero: 128px;
+  --text-display-large: 96px;
+  --text-display-medium: 72px;
+  --text-headline-large: 56px;
+  --text-headline-medium: 40px;
+  --text-title-large: 32px;
+  --text-title-medium: 24px;
+  --text-body-large: 22px;
+  --text-body-medium: 18px;
+  --text-body-small: 16px;
+  --text-label-large: 18px;
+  --text-label-medium: 16px;
+  --text-label-small: 14px;
+  --text-code-pnr: 22px;
+  --text-price: 28px;
+
+
+  /* ----- M3 Shape scale (5 radii único) -----
+   * Reemplaza 9+ corner-radius custom (1.215rem, 1.35rem, etc).
+   * Convención: usar `rounded-md/lg/xl` siempre, NUNCA `rounded-[Xrem]`.
+   */
+  --radius-none: 0;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* ----- Z-index escala nombrada -----
+   * Tailwind v4 namespace `--z-index-*` → genera utilities `z-{name}`.
+   * Reemplaza z-[54], z-[60], z-[90], z-[95], z-[100] dispersos.
+   */
+  --z-index-base: 0;
+  --z-index-sticky: 8;
+  --z-index-dropdown: 10;
+  --z-index-overlay: 40;
+  --z-index-modal: 60;
+  --z-index-popover: 70;
+  --z-index-toast: 80;
+  --z-index-voice-robot: 90;
+  --z-index-voice-modal: 95;
+  --z-index-modal-backdrop: 100;
+
+  /* ----- M3 Motion tokens -----
+   * Easing curves M3 expressive + durations.
+   * Usar en clases: `transition-[colors] duration-[var(--duration-medium)] ease-[var(--ease-emphasized)]`.
+   */
+  --ease-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+  --ease-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
+  --ease-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+  --duration-short: 150ms;
+  --duration-medium: 300ms;
+  --duration-long: 500ms;
+
+  /* ----- Density táctil (BrandProvider las sobrescribe runtime) -----
+   * Defaults M3 + recomendación kiosk.
+   */
+  --touch-min-px: 64px;
+  --touch-primary-px: 80px;
+  --touch-gap-px: 12px;
+
+  /* ----- Splash background (BrandProvider sobrescribe) ----- */
+  --splash-bg: #FFFBEF;
+
+  /* ----- Single elevation shadow (3-tier surfaces; sin más shadows custom) ----- */
+  --shadow-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-elevation-2: 0 4px 16px rgba(0, 0, 0, 0.10);
+
+  /* (color tokens declarados en `@theme inline` block separado abajo
+   * — usar inline preserva los var() refs en utilities Tailwind v4) */
+
+  /* ----- Tokens semánticos custom ----- */
+  /* Asientos: variantes por categoría */
+  --app-seat-standard-cushion: #FFFBEF;
+  --app-seat-standard-backrest: #FCE89B;
+  --app-seat-standard-armrest: #F4EED8;
+  --app-seat-standard-stroke: #1A1815;
+  --app-seat-standard-accent: #F2C53A;
+
+  --app-seat-premium-cushion: #FFFBEB;
+  --app-seat-premium-backrest: #FEF3C7;
+  --app-seat-premium-armrest: #FDE68A;
+  --app-seat-premium-accent: #CA8A04;
+  --app-seat-premium-stroke: #78350F;
+
+  --app-seat-economy-cushion: #F8FAFC;
+  --app-seat-economy-backrest: #F1F5F9;
+  --app-seat-economy-armrest: #E2E8F0;
+  --app-seat-economy-stroke: #64748B;
+  --app-seat-economy-accent: #334155;
+
+  --app-seat-occupied-cushion: #F1F5F9;
+  --app-seat-occupied-backrest: #E2E8F0;
+  --app-seat-occupied-armrest: #CBD5E1;
+  --app-seat-occupied-stroke: #94A3B8;
+
+  --app-seat-selected-cushion: #F2C53A;
+  --app-seat-selected-backrest: #FCE89B;
+  --app-seat-selected-armrest: #E8A91A;
+  --app-seat-selected-stroke: #1A1815;
+  --app-seat-selected-accent: #FFFFFF;
+
+  /* Chasis del bus */
+  --app-bus-brand-dark: #1A1815;
+  --app-bus-brand-darker: #2C2A24;
+  --app-bus-brand-yellow: #F2C53A;
+  --app-bus-window-fill: #F4EED8;
+  --app-bus-window-stroke: #D6CDB2;
+  --app-bus-body-stroke: #3A3730;
+  --app-bus-shell-mid: #E8E0C1;
+  --app-bus-shell-dark: #D6CDB2;
+  --app-bus-shell-border: #B8AF93;
+  --app-bus-door-fill: #F8FAFC;
+  --app-bus-tail-light-fill: #FCA5A5;
+  --app-bus-tail-light-stroke: #DC2626;
+  --app-bus-tail-light-glass: #FECACA;
+  --app-bus-tail-light-bulb: #FEF2F2;
+
+  /* Robot asistente */
+  --app-robot-glow-yellow: #FCE89B;
+  --app-robot-glow-listen: #FFE9A0;
+  --app-robot-shell-mid: #E8E0C1;
+  --app-robot-shell-dark: #D6CDB2;
+  --app-robot-shell-border: #B8AF93;
+  /* Robot moods: screens (color de la pantallita "boca-ojo" de Rumi) */
+  --app-robot-screen-idle: #071a0c;
+  --app-robot-screen-listen: #080a18;
+  --app-robot-screen-think: #080a18;
+  --app-robot-screen-consult: #060c1c;
+  --app-robot-screen-sad: #050a14;
+  --app-robot-screen-dance: #1a1200;
+  --app-robot-screen-excited: #1a1000;
+  /* Aliases legacy (mantener para tokens.ts hasta migración total) */
+  --app-robot-screen-default: var(--app-robot-screen-idle);
+  --app-robot-screen-process: var(--app-robot-screen-dance);
+  --app-robot-screen-speak: var(--app-robot-screen-sad);
+
+  /* Robot moods: eyes (color del iris) + glows */
+  --app-robot-eye-think: #5566dd;
+  --app-robot-eye-think-glow: #b8c4ff;
+  --app-robot-eye-consult: #4488ff;
+  --app-robot-eye-consult-glow: #c0d4ff;
+  --app-robot-eye-sad: #4488cc;
+  --app-robot-eye-sad-glow: #88bbff;
+  --app-robot-eye-excited-glow: #ffe090;
+  /* Aliases legacy */
+  --app-robot-eye-primary: var(--app-robot-eye-think);
+  --app-robot-eye-secondary: var(--app-robot-eye-think-glow);
+  --app-robot-eye-listen-a: var(--app-robot-eye-consult);
+  --app-robot-eye-listen-b: var(--app-robot-eye-consult-glow);
+
+  /* Robot moods: chest light + mouth */
+  --app-robot-chest-think: #6677ee;
+  --app-robot-chest-consult: #3366ee;
+  --app-robot-chest-sad: #4499ff;
+  --app-robot-mouth-consult: #6699ff;
+
+  /* Amenidades del plano */
+  --app-amenity-stairs-bg: #FEF3C7;
+  --app-amenity-stairs-text: #78350F;
+  --app-amenity-stairs-ring: #FCD34D;
+  --app-amenity-bath-bg: #DBEAFE;
+  --app-amenity-bath-text: #1D4ED8;
+  --app-amenity-bath-ring: #BFDBFE;
+
+  /* Status semántico */
+  --app-status-success: #15803D;
+  --app-status-warning: #D97706;
+
+  /* Inverse / overlays */
+  --app-overlay-dark: rgba(15, 23, 42, 0.7);
+}
+
+/* ============================================================
+ * Color tokens dinámicos (Tailwind v4 `@theme inline`).
+ *
+ * `@theme inline` preserva los `var()` refs en las utilities
+ * generadas. Resultado: `bg-primary` se compila a
+ * `background-color: var(--color-primary)`, NO al hex inlineado.
+ *
+ * Eso hace que cuando BrandProvider escribe
+ * `document.documentElement.style.setProperty('--color-primary', '#FF0000')`
+ * en runtime, TODOS los componentes con `bg-primary` repintan
+ * automáticamente al color nuevo del cliente.
+ *
+ * Bug original: usar `@theme { --color-primary: #F2C53A; }` sin
+ * `inline` hace que Tailwind inline el hex en build → runtime
+ * overrides no tienen efecto → cliente cambia color en Odoo y
+ * frontend nunca actualiza. Detectado Apr-2026.
+ * ============================================================ */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-tertiary: var(--color-tertiary);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+  --color-error: var(--color-error);
+  --color-on-error: var(--color-on-error);
+  --color-error-container: var(--color-error-container);
+  --color-on-error-container: var(--color-on-error-container);
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-surface: var(--color-surface);
+  --color-on-surface: var(--color-on-surface);
+  --color-surface-variant: var(--color-surface-variant);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-accent: var(--color-accent);
+  --color-accent-container: var(--color-accent-container);
+  --color-primary-fixed: var(--color-primary-fixed);
+  --color-secondary-fixed: var(--color-secondary-fixed);
+  --color-scrim: var(--color-scrim);
+  --color-shadow: var(--color-shadow);
+}
+
+/* ============================================================
+ * Default CSS var values (fallback pre-fetch del brand contract).
+ * BrandProvider los sobrescribe runtime con
+ * `document.documentElement.style.setProperty(...)` cuando llega
+ * el JSON del backend Odoo.
+ *
+ * Como las utilities Tailwind generadas usan `var(--color-*)`
+ * (gracias al `@theme` con var() refs), cualquier override aquí
+ * o vía JS se propaga AUTOMÁTICAMENTE a todos los components.
+ * ============================================================ */
+:root {
+  /* Brand colors (defaults — cliente sobrescribe desde Odoo). */
+  --color-primary: #F2C53A;
+  --color-on-primary: #1A1815;
+  --color-primary-container: #FCE89B;
+  --color-on-primary-container: #1A1815;
+
+  --color-secondary: #3D3A35;
+  --color-on-secondary: #FFFBEF;
+  --color-secondary-container: #2C2A24;
+  --color-on-secondary-container: #FFFBEF;
+
+  --color-tertiary: #8B5CF6;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #E9DFFF;
+  --color-on-tertiary-container: #1F1147;
+
+  --color-error: #DC2626;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEF2F2;
+  --color-on-error-container: #450A0A;
+
+  --color-background: #FFFBEF;
+  --color-on-background: #1A1815;
+  --color-surface: #FFFBEF;
+  --color-on-surface: #1A1815;
+  --color-surface-variant: #ECE7D4;
+  --color-on-surface-variant: #4A463B;
+  --color-surface-container: #F4EED8;
+  --color-surface-container-low: #FBF6E4;
+  --color-surface-container-lowest: #FFFDF6;
+  --color-surface-container-high: #ECE7D4;
+  --color-surface-container-highest: #E8E0C1;
+
+  --color-outline: #665F4D;
+  --color-outline-variant: #D6CDB2;
+
+  --color-accent: #FF9E1B;
+  --color-accent-container: #C77100;
+  --color-primary-fixed: #FCE89B;
+  --color-secondary-fixed: #ECE7D4;
+  --color-scrim: #000000;
+  --color-shadow: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans;
+    font-feature-settings: var(--font-feature-settings);
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .font-pnr {
+    font-feature-settings: "tnum", "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Shimmer global (Skeleton M3 + AI shimmer text). */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes m3-loader-morph {
+  0%, 100% {
+    border-radius: 35% 65% 60% 40% / 50% 60% 40% 50%;
+    transform: rotate(0deg);
+  }
+  25% {
+    border-radius: 65% 35% 50% 50% / 40% 60% 40% 60%;
+  }
+  50% {
+    border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+    transform: rotate(180deg);
+  }
+  75% {
+    border-radius: 50% 50% 60% 40% / 70% 50% 50% 30%;
+  }
+}
+
+/**
+ * Ayuda heurística (capa A): oscurece el resto del viewport y un anillo discreto.
+ * Pulso muy suave solo en la intensidad del velo (no parpadeo brusco).
+ */
+@keyframes kiosk-stale-help-veil {
+  0%,
+  100% {
+    box-shadow: 0 0 0 9999px rgb(15 23 42 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 9999px rgb(15 23 42 / 0.38);
+  }
+}
+
+@layer utilities {
+  /**
+   * Outline (no box-shadow): no choca con el velo gigante en box-shadow.
+   * secondary ≈ #FEB800
+   */
+  .kiosk-stale-help-active {
+    position: relative;
+    z-index: 85;
+    isolation: isolate;
+    outline: 2px solid rgb(254 184 0 / 0.92);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 9999px rgb(15 23 42 / 0.3);
+    transition: box-shadow 0.35s ease, outline-color 0.35s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kiosk-stale-help-active {
+      animation: kiosk-stale-help-veil 2.75s ease-in-out infinite;
+    }
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /** Scroll vertical en contenedores flex/kiosk (iOS Safari) */
+  .scroll-y-touch {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  /**
+   * Lista táctil: gesto vertical claro + rueda un poco más fluida (el arrastre con dedo
+   * sigue siendo nativo; la inercia extra opcional va en JS en ese contenedor).
+   */
+  .scroll-y-kiosk-list {
+    touch-action: pan-y;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

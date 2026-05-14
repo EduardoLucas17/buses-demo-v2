@@ -1,0 +1,116 @@
+/* Vista previa de plantilla de asientos (backend) */
+.o_bus_seatmap_preview {
+    max-width: 100%;
+    overflow-x: auto;
+    background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+    border: 1px solid #e5e7eb !important;
+}
+
+.o_bus_seatmap_grid {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 0.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.o_bus_seatmap_grid td {
+    font-size: 0.8rem;
+    line-height: 1.1;
+    padding: 0.25rem 0.15rem !important;
+    vertical-align: middle !important;
+    border-color: #e5e7eb !important;
+}
+
+.o_bus_seatmap_cell.o_bus_c_seat {
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    min-width: 2.15rem;
+    white-space: nowrap;
+}
+
+/* Leyenda bajo título (form backend) */
+.o_bus_seatmap_preview_legend {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    border-radius: 0.5rem;
+}
+
+.o_bus_seatmap_cell.o_bus_c_aisle {
+    background: #f3f4f6;
+    color: #9ca3af;
+    max-width: 2rem;
+}
+
+.o_bus_seatmap_cell.o_bus_c_tv {
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.9rem;
+}
+
+.o_bus_seatmap_cell.o_bus_c_bath {
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 0.7rem;
+}
+
+.o_bus_seatmap_cell.o_bus_c_stairs {
+    background: #ffedd5;
+    color: #c2410c;
+    font-size: 0.75rem;
+}
+
+.o_bus_seatmap_cell.o_bus_c_empty {
+    background: #fafafa;
+}
+
+.o_bus_seatmap_cell.o_bus_c_blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.o_bus_seatmap_empty {
+    background: #fafafa;
+    min-width: 1.5rem;
+}
+
+.o_bus_seatmap_floor_title {
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+
+/* Vista de tarifas por tramo (misma malla que plantilla; solo precios editables fuera del HTML) */
+.o_bus_route_pricing_preview .o_bus_route_pricing_cell {
+    padding: 0.2rem 0.1rem !important;
+    vertical-align: middle !important;
+}
+
+.o_bus_route_seat_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    line-height: 1.05;
+}
+
+.o_bus_route_seat_label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.o_bus_route_seat_price {
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+}
+
+/* Popup «Ver mapa» en itinerario: usar todo el ancho del diálogo */
+.o_route_seatmap_tariffs_popup .o_bus_seatmap_preview {
+    max-width: none;
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+      <record model="ir.module.category" id="category_bus_booking">
+            <field name="name">Bus Booking</field>
+            <field name="sequence">2</field>
+        </record>
+        
+        
+        <record id="group_bus_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="dev_bus_booking_management_system.category_bus_booking"/>
+            <field name="comment">user will have access Bus Booking Details.</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="group_bus_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="comment">Manager will access all Bus Booking Details.</field>
+            <field name="category_id" ref="dev_bus_booking_management_system.category_bus_booking"/>
+            <field name="implied_ids" eval="[(4, ref('dev_bus_booking_management_system.group_bus_user'))]"/>
+        </record>
+
+        <record id="group_rapitech_kiosk_api" model="res.groups">
+            <field name="name">API kiosco Rapitech</field>
+            <field name="comment">Usuario técnico para llamadas JSON-RPC / HTTP al servicio rapitech.kiosk.service.</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+    
+    </data>
+</odoo>

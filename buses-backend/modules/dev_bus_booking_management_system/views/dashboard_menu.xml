@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="dev_bus_booking_management_action" model="ir.actions.client">
+            <field name="name">Bus Dashboard</field>
+            <field name="tag">open_bus_dashboard</field>
+        </record>
+
+		<menuitem
+	        id="menu_bus_management_dashboard"
+	        name="Dashboard"
+	        parent="dev_bus_booking_management_system.bus_booking_main_menu" sequence="-1"
+	        action="dev_bus_booking_management_system.dev_bus_booking_management_action" 
+            groups="dev_bus_booking_management_system.group_bus_user"
+	         />
+    </data>
+</odoo>

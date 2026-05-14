@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Inherit del template de selección de asientos.
+        * Inyecta `window.__waHandoff` con los datos del chat (solo
+          cuando se rendereó desde /my/bus/resume).
+        * Agrega un script que vigila el contenedor `#passenger-forms-container`
+          y pre-rellena los inputs del primer pasajero cuando el usuario
+          toca un asiento. Los pasajeros adicionales quedan vacíos para
+          que el usuario los complete.
+    -->
+    <template id="bus_seat_template_handoff_inherit"
+              inherit_id="dev_bus_booking_management_system.bus_seat_template_id"
+              name="WhatsApp handoff auto-fill">
+        <xpath expr="//t[@t-call='website.layout']" position="inside">
+            <t t-if="wa_handoff_json">
+                <script type="application/json" id="wa-handoff-data" t-out="wa_handoff_json"/>
+                <script type="text/javascript">
+                    (function () {
+                        var dataNode = document.getElementById('wa-handoff-data');
+                        if (!dataNode) { return; }
+                        try {
+                            window.__waHandoff = JSON.parse(dataNode.textContent || '{}');
+                        } catch (err) {
+                            window.__waHandoff = {};
+                        }
+                        var HANDOFF = window.__waHandoff || {};
+
+                        function applyPrefill(root) {
+                            if (!root) { return; }
+                            var forms = root.querySelectorAll('.passenger-form');
+                            forms.forEach(function (form, idx) {
+                                // DNI solo al primer pasajero: el cliente nos
+                                // dio UN dni en el chat; el resto los completa
+                                // él mismo en la web.
+                                if (idx === 0 &amp;&amp; HANDOFF.dni) {
+                                    var dniInput = form.querySelector(
+                                        'input[name$="-document_number"]'
+                                    );
+                                    if (dniInput &amp;&amp; !dniInput.value) {
+                                        dniInput.value = HANDOFF.dni;
+                                    }
+                                    var docType = form.querySelector(
+                                        'select[name$="-document_type"]'
+                                    );
+                                    if (docType &amp;&amp; !docType.value) {
+                                        docType.value = 'DNI';
+                                    }
+                                }
+                                // Email y celular los repetimos en todos los
+                                // pasajeros porque la mayor parte del tiempo
+                                // son datos del pagador, iguales para todos.
+                                if (HANDOFF.email) {
+                                    var emailInput = form.querySelector(
+                                        'input[name$="-email"]'
+                                    );
+                                    if (emailInput &amp;&amp; !emailInput.value) {
+                                        emailInput.value = HANDOFF.email;
+                                    }
+                                }
+                                if (HANDOFF.cellphone) {
+                                    ['mobile', 'contact'].forEach(function (field) {
+                                        var inp = form.querySelector(
+                                            'input[name$="-' + field + '"]'
+                                        );
+                                        if (inp &amp;&amp; !inp.value) {
+                                            inp.value = HANDOFF.cellphone;
+                                        }
+                                    });
+                                }
+                            });
+                        }
+
+                        // Observamos el contenedor: cada vez que el script del
+                        // template regenera los pasajeros tras seleccionar un
+                        // asiento, volvemos a aplicar el prefill. Los valores
+                        // que el usuario haya tipeado manualmente NO se pisan
+                        // (solo llenamos inputs vacíos).
+                        function attach() {
+                            var container = document.getElementById(
+                                'passenger-forms-container'
+                            );
+                            if (!container) { return false; }
+                            applyPrefill(container);
+                            var observer = new MutationObserver(function () {
+                                applyPrefill(container);
+                            });
+                            observer.observe(container, {
+                                childList: true, subtree: true,
+                            });
+                            return true;
+                        }
+
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', attach);
+                        } else {
+                            attach();
+                        }
+                    })();
+                </script>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Página de error para tokens inválidos o caducados. -->
+    <template id="handoff_error_page" name="Rapitech handoff error">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="alert alert-warning text-center shadow-sm">
+                    <h1 class="h3 mb-3" t-esc="title"/>
+                    <p class="mb-0" t-esc="body"/>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

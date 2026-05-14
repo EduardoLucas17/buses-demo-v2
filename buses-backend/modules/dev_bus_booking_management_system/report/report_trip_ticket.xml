@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <template id="report_trip_ticket_body">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page"
+                     style="font-family: Arial, sans-serif; font-size: 14px; padding: 20px; border: 1px solid #000; margin-bottom: 20px;">
+
+                    <!-- Title -->
+                    <div style="text-align: center; font-size: 22px; font-weight: bold; color: #333; margin-bottom: 10px;">
+                        Bus Ticket
+                    </div>
+                    <hr style="border-top: 1px solid #000; margin: 10px 0;"/>
+
+                    <!-- Journey Information -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                        <tr>
+                            <td>
+                                <strong>PNR Number:</strong>
+                                <t t-esc="o.ticket_number"/>
+                            </td>
+                            <td>
+                                <strong>Journey Date:</strong>
+                                <t t-esc="o.trip_id.journey_date"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Journey From:</strong>
+                                <t t-esc="o.pickup.name"/>
+                            </td>
+                            <td>
+                                 <strong>Time:</strong>
+                                <t t-esc="'%02d:%02d - %02d:%02d' % (
+                                        int(o.trip_id.route_id.start_time or 0),
+                                        int((o.trip_id.route_id.start_time % 1) * 60),
+                                        int(o.trip_id.route_id.end_time or 0),
+                                        int((o.trip_id.route_id.end_time % 1) * 60))"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Journey To:</strong>
+                                <t t-esc="o.drop.name"/>
+                                <br/>
+                            </td>
+                            <td>
+                                <strong>Seat No:</strong>
+                                <t t-esc="o.seat_id.name"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Bus Type:</strong>
+                                <t t-esc="o.trip_id.bus_type.name"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Passenger Information -->
+                    <div style="font-weight: bold; font-size: 16px; margin-bottom: 5px;">Passenger Information</div>
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                        <tr>
+                            <td>
+                                <strong>Name:</strong>
+                                <t t-esc="o.customer"/>
+                                <t t-esc="o.paternal_surname"/>
+                                <t t-esc="o.maternal_surname"/>
+
+                            </td>
+                            <td>
+                                <strong>Phone:</strong>
+                                <t t-esc="o.phone"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Email:</strong>
+                                <t t-esc="o.email"/>
+                            </td>
+                             <td>
+                                <strong>Ticket Price:</strong>
+                                 <t t-esc="o.price"/> 
+                            </td>
+                            
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Tipo de Documento:</strong>
+                                <t t-esc="o.document_type"/>
+                            </td>
+                             <td>
+                                <strong>Número de Documento:</strong>
+                                 <t t-esc="o.document_number"/> 
+                            </td>
+                            
+                        </tr>
+                        
+                    </table>
+
+                    <!-- Notes -->
+                    <div style="font-weight: bold; font-size: 16px; margin-bottom: 5px;">Important Information</div>
+                    <ul style="margin-top: 0; padding-left: 20px; font-size: 13px;">
+                        <li>This ticket is valid only for the seat number and bus mentioned.</li>
+                        <li>Please report at the boarding point 30 minutes prior to departure.</li>
+                        <li>Carry a valid ID proof while traveling.</li>
+                        <li>The ticket is non-transferable.</li>
+                    </ul>
+
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_trip_ticket_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="dev_bus_booking_management_system.report_trip_ticket_body"/>
+            </t>
+        </t>
+    </template>
+</odoo>

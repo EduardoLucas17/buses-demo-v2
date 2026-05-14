@@ -1,0 +1,345 @@
+.td_div_box_1 {
+    background: #0aa0de;
+    color: white;
+}
+
+.hover_class:hover {
+    box-shadow: 5px 5px 5px 5px #888a85;
+}
+
+
+.td_div_box_3 {
+    background: #00beab;
+    color: white;
+}
+
+.td_div_box_4 {
+    background: #2a5c57;
+    color: white;
+}
+
+.td_div_box_9 {
+    background: #a665e3;
+    color: white;
+}
+
+.td_div_box_5 {
+    background: #057322;
+    color: white;
+}
+
+
+.count_size {
+    padding: 15px;
+    text-align: center;
+    width: "100%";
+    height: "100%";
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.chart_box {
+    padding: 30px;
+    width: "100%";
+    height: "100%";
+    background: white;
+}
+
+.div_box_fix_name {
+    color: white;
+    font-size: 15px;
+}
+
+.td_count_box {
+    min-height: 80px;
+    background: white;
+    margin: 100px;
+    padding: 6px;
+}
+
+.div_title_box_fix_name {
+    color: black;
+    font-size: 15px;
+}
+
+.td_div_box_title_1 {
+    background: #5dc5ff;
+    color: black;
+}
+
+.td_div_box_title_2 {
+    background: #74A6A1;
+    color: black;
+}
+
+.td_div_box_title_3 {
+    background: #55DAC7;
+    color: black;
+}
+
+.td_div_box_title_4 {
+    background: #c887e0;
+    color: black;
+}
+
+.td_div_box_title_5 {
+    background: #1ee353;
+    color: black;
+}
+
+
+.td_count_box_title {
+    min-height: 80px;
+    background: white;
+    margin: 100px;
+    padding: 6px;
+}
+
+
+/* new template css  */
+.css-shadow {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid #94437d;
+    filter: drop-shadow(0 0 8px #710553);
+    object-fit: cover;
+}
+
+.filters {
+    border-radius: 15px !important;
+    border: none !important;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.box-header {
+    border-radius: 20px;
+    background-color: #663dff;
+    background-image: linear-gradient(319deg, #663dff 0%, #aa00ff 37%, #cc4499 100%);
+}
+
+.box-body {
+    border-radius: 20px !important;
+}
+
+.box {
+    border-radius: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.box:hover {
+    background-color: #fffcfe;
+    background-image: linear-gradient(315deg, #f8e8fd 0%, #f4d8ed 74%);
+    cursor: pointer;
+}
+
+.bar-chart {
+    width: 50%;
+    height: 50vh;
+    max-width: 650px;
+    max-height: 300px;
+    /* width: calc(50% - 20px); 
+    max-width: 650px;
+    height: calc(50vh - 20px); 
+    max-height: 300px; 
+    margin: 10px; 
+    box-sizing: border-box;  */
+
+
+}
+
+.bar-container {
+    height: 100%;
+    width: 100%;
+}
+
+
+.table-card{
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.table-header{
+    text-align: center;
+    background-color:#f8e8fd;
+    font-size: large;
+    font-weight: 500;
+    padding : 8px 0px;
+}
+
+.table{
+    margin-bottom: 0px;
+    font-size:small;
+}
+
+#busSeatlayout_wrapper {
+    width: 100%;
+    max-height: min(640px, 75vh);
+    overflow: auto;
+    box-sizing: border-box;
+}
+
+.o_bus_dashboard_malla {
+    margin: 0 auto;
+}
+
+#bus_dashboard_template_mount .bus-dashboard-malla-floor-section + .bus-dashboard-malla-floor-section {
+    margin-top: 1.25rem;
+}
+
+/* Tabla del dashboard: misma rejilla que la plantilla (espaciado en bus_seatmap_malla.css) */
+#busSeatlayout.o_bus_malla_table,
+#bus_dashboard_template_mount .o_bus_malla_table {
+    width: auto;
+    margin: 0 auto;
+}
+
+/* Malla del portal: clics en asientos (no confundir con plantilla publicada en backoffice) */
+#bus_dashboard_template_mount .o_bus_dashboard_malla_table {
+    pointer-events: auto;
+    user-select: auto;
+    opacity: 1;
+}
+
+.o_bus_dashboard_malla .bus-dash-seat-unlinked {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* Seat wrapper inside cell */
+.seat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin-bottom: 3px;
+    transform: scale(1.2);
+}
+
+.seat-box span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+    #selected_seat_block_id .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    #selected_seat_block_id .card-body {
+        padding: 20px;
+    }
+
+    #selected_seat_block_id .row.mb-2 {
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #selected_seat_block_id .col-4 {
+        text-align: right;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    #selected_seat_block_id .col-8 {
+        text-align: left;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    #selected_seat_block_id .card-text {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    #selected_seat_block_id #start_to_end {
+        font-size: 18px;
+        font-weight: 600;
+        color: #000;
+    }
+
+    #selected_seat_block_id #journey_date_id {
+        font-size: 16px;
+        font-weight: 600;
+        margin-left: 6px;
+    }
+
+    #selected_seat_block_id .btn-primary {
+        background-color: #7B52B9;
+        border: none;
+        font-weight: bold;
+        font-size: 16px;
+        padding: 10px 0;
+        border-radius: 8px;
+    }
+
+
+.label-text {
+        color: #6c63ff !important; /* Soft violet-blue tone, change as needed */
+    }
+
+/* Dashboard: pestañas de piso + tarjetas de asiento (verde muy suave) */
+.bus-dashboard-floor-tabs {
+    min-height: 0;
+}
+
+.bus-dash-floor-tab {
+    border-radius: 999px !important;
+    padding: 0.35rem 1rem !important;
+    font-weight: 600;
+    border: 1px solid rgba(22, 163, 74, 0.35) !important;
+    background: rgba(22, 163, 74, 0.06) !important;
+    color: rgb(21, 128, 61) !important;
+    transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.bus-dash-floor-tab:hover {
+    background: rgba(22, 163, 74, 0.12) !important;
+    border-color: rgba(22, 163, 74, 0.5) !important;
+}
+
+.bus-dash-floor-tab.bus-dash-floor-tab--active {
+    background: rgba(22, 163, 74, 0.22) !important;
+    border-color: rgba(21, 128, 61, 0.55) !important;
+    box-shadow: 0 1px 3px rgba(22, 163, 74, 0.25);
+    color: rgb(20, 83, 45) !important;
+}
+
+/* Celdas tipo malla: selección / ocupado (flujo de click sin cambiar) */
+.o_bus_dashboard_malla .o_m_cell_inner.bus-dash-seat-selected:not(.bus-dash-seat-booked) {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.28);
+    z-index: 3;
+}
+
+.o_bus_dashboard_malla .o_m_cell_inner.bus-dash-seat-booked {
+    background: #e5e7eb !important;
+    border-color: #d1d5db !important;
+    color: #6b7280 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.o_bus_dashboard_malla .o_m_cell_inner.bus-dash-seat-booked .o_m_seat_svg,
+.o_bus_dashboard_malla .o_m_cell_inner.bus-dash-seat-booked .o_m_numer {
+    color: #6b7280 !important;
+    opacity: 0.88;
+}
+

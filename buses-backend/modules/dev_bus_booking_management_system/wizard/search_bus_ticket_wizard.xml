@@ -1,0 +1,39 @@
+<odoo>
+    <record id="view_search_bus_ticket_wizard_form" model="ir.ui.view">
+        <field name="name">search.bus.ticket.wizard.form</field>
+        <field name="model">search.bus.ticket.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Book Bus Ticket">
+                <group>
+                    <group>
+                        <field name="start_point"/>
+                        <field name="journey_date"/>
+                    </group>
+                    <group>
+                        <field name="end_point"/>
+                        <field name="bus_type"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_search_bus"
+                            string="Search Bus"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_search_bus_ticket_wizard" model="ir.actions.act_window">
+        <field name="name">Book Bus Ticket</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">search.bus.ticket.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_book_bus_ticket"
+              name="Book Bus Ticket"
+              parent="bus_booking_main_menu"
+              action="action_search_bus_ticket_wizard"
+              sequence="4"/>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_trip_information_form" model="ir.ui.view">
+        <field name="name">trip.information.form.view</field>
+        <field name="model">trip.information</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="route_id" required='1' readonly="1"/>
+                            <field name="bus_id" readonly="1"/>
+                            <field name="start_point" required='1' readonly="1"/>
+                            <field name="end_point" required='1' readonly="1"/>
+                            
+                        </group>
+                        <group>
+                            <field name="bus_type" readonly="1"/>
+                            <field name="start_state_time" readonly="1"/>
+                            <field name="end_date_time" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bookings">
+                            <field name="trip_booking_line" readonly="1">
+                                <list editable="bottom" decoration-danger="not booked">
+                                    <field name="seat_id"/>
+                                    <field name="customer"/>
+                                    <field name="phone"/> 
+                                    <field name="email"/>
+                                    <field name="pickup"/>
+                                    <field name="drop"/>
+                                    <field name="ticket_number"/> 
+                                    <field name="status"/>
+
+                                    <field name="booked" widget="boolean_toggle" readonly="1"/>
+                                    <button name="print_line_ticket" string="Print Ticket"
+                                    type="object"
+                                    icon="fa-print"
+                                    class="btn-primary"
+                                    invisible="booked != True"/>
+                                    <button name="action_send_email"
+                                        string="Send"
+                                        type="object"
+                                        icon="fa-send-o"
+                                        style="font-size:48px;color:red"
+                                        invisible="booked != True"
+                                        />  
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Other Info">
+                            <group>
+                            <group>
+                                <field name="total_seat" readonly="1"/>
+                                <field name="remaining_seat" readonly="1"/>
+                                
+                            </group>
+                            <group>
+                                <field name="booked_seat" readonly="1"/>
+                                <field name="cancel_seat" readonly="1"/>
+                            </group>
+                        </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_trip_information_tree" model="ir.ui.view">
+        <field name="name">trip.information.tree</field>
+        <field name="model">trip.information</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="route_id"/>
+                <field name="bus_id"/>
+                <field name="start_point"/>
+                <field name="end_point"/>
+                <field name="start_state_time" />
+                <field name="end_date_time"/>
+            </list>
+        </field>
+    </record> 
+
+    <record id="action_trip_information" model="ir.actions.act_window">
+        <field name="name">Trip Booking</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">trip.information</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+   
+    <menuitem id="trip_information_sub_menu" name="Trip Booking" parent="trip_information_menu" sequence="1" action="action_trip_information" groups="dev_bus_booking_management_system.group_bus_user"/>
+
+</odoo>

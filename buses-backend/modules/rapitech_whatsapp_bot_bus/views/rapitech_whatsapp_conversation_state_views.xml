@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_whatsapp_conversation_state_tree" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.state.tree</field>
+        <field name="model">rapitech.whatsapp.conversation.state</field>
+        <field name="arch" type="xml">
+            <list string="Estados de conversación" default_order="last_turn_at desc">
+                <field name="remote_jid"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id"/>
+                <field name="last_turn_at"/>
+                <field name="ttl_hours"/>
+                <field name="locked_until" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rapitech_whatsapp_conversation_state_form" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.state.form</field>
+        <field name="model">rapitech.whatsapp.conversation.state</field>
+        <field name="arch" type="xml">
+            <form string="Estado de conversación">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="remote_jid" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="last_turn_at" readonly="1"/>
+                            <field name="ttl_hours"/>
+                            <field name="active"/>
+                            <field name="locked_until" readonly="1"/>
+                            <field name="turn_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Slots confirmados (JSON)">
+                        <field name="slots_json" nolabel="1" widget="text"/>
+                    </group>
+                    <notebook>
+                        <page string="Chat">
+                            <div class="o_wa_chat_container">
+                                <field name="chat_transcript_html" nolabel="1" widget="html" readonly="1"/>
+                                <div class="o_wa_chat_footer">
+                                    <field name="manual_reply_text" nolabel="1"
+                                           placeholder="Escribe un mensaje…"
+                                           class="o_wa_chat_input"/>
+                                    <button name="action_send_manual_reply" type="object"
+                                            string="➤" class="o_wa_chat_send btn-primary"
+                                            confirm="¿Enviar este mensaje al contacto por WhatsApp?"/>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Turnos (tabla)">
+                            <field name="turn_ids" readonly="1">
+                                <list default_order="create_date desc" limit="50">
+                                    <field name="create_date"/>
+                                    <field name="direction"/>
+                                    <field name="input_text"/>
+                                    <field name="response_text"/>
+                                    <field name="duration_ms"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rapitech_whatsapp_conversation_state_search" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.state.search</field>
+        <field name="model">rapitech.whatsapp.conversation.state</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="remote_jid"/>
+                <field name="partner_id"/>
+                <filter name="active" string="Activos" domain="[('active', '=', True)]"/>
+                <filter name="locked" string="Bloqueados" domain="[('locked_until', '!=', False)]"/>
+                <filter name="with_slots" string="Con slots llenos"
+                        domain="[('slots_json', 'not in', ['{}', '', False])]"/>
+                <separator/>
+                <filter name="last_day" string="Últimas 24 h"
+                        domain="[('last_turn_at', '&gt;=', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <group string="Agrupar por">
+                    <filter name="group_company" string="Compañía" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rapitech_whatsapp_conversation_state" model="ir.actions.act_window">
+        <field name="name">Conversaciones</field>
+        <field name="res_model">rapitech.whatsapp.conversation.state</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_last_day': 1}</field>
+    </record>
+
+    <menuitem id="menu_rapitech_whatsapp_conversation_state"
+              name="Conversaciones"
+              parent="rapitech_whatsapp.rapitech_whatsapp_root_menu"
+              action="action_rapitech_whatsapp_conversation_state"
+              sequence="10"/>
+
+    <!-- Ocultar menú "Mensajes" del módulo base: queda redundante con
+         "Conversaciones" (que muestra lo mismo agrupado por contacto). -->
+    <record id="rapitech_whatsapp.rapitech_whatsapp_message_menu" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

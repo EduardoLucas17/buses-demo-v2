@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_whatsapp_conversation_turn_tree" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.turn.tree</field>
+        <field name="model">rapitech.whatsapp.conversation.turn</field>
+        <field name="arch" type="xml">
+            <list string="Turnos auditados" default_order="create_date desc" create="false">
+                <field name="create_date"/>
+                <field name="remote_jid"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="direction"/>
+                <field name="input_text"/>
+                <field name="response_text"/>
+                <field name="duration_ms" optional="show"/>
+                <field name="audio_media_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rapitech_whatsapp_conversation_turn_form" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.turn.form</field>
+        <field name="model">rapitech.whatsapp.conversation.turn</field>
+        <field name="arch" type="xml">
+            <form string="Turno" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="state_id"/>
+                            <field name="remote_jid" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="direction"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="duration_ms"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Texto">
+                            <group>
+                                <field name="input_text"/>
+                                <field name="response_text"/>
+                                <field name="transcription" invisible="not audio_media_id"/>
+                                <field name="audio_media_id" invisible="not audio_media_id"/>
+                            </group>
+                        </page>
+                        <page string="Slots">
+                            <group>
+                                <field name="slots_before_json" widget="text"/>
+                                <field name="slots_after_json" widget="text"/>
+                                <field name="slot_ack_json"/>
+                                <field name="intent"/>
+                            </group>
+                        </page>
+                        <page string="Planner crudo">
+                            <field name="planner_raw" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rapitech_whatsapp_conversation_turn_search" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.conversation.turn.search</field>
+        <field name="model">rapitech.whatsapp.conversation.turn</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="remote_jid"/>
+                <field name="input_text"/>
+                <field name="response_text"/>
+                <filter name="inbound" string="Entrantes" domain="[('direction', '=', 'in')]"/>
+                <filter name="outbound" string="Salientes" domain="[('direction', '=', 'out')]"/>
+                <filter name="audio" string="Vinieron por audio" domain="[('audio_media_id', '!=', False)]"/>
+                <separator/>
+                <filter name="intent_change" string="Cambio de tema" domain="[('intent', '=', 'change_subject')]"/>
+                <filter name="intent_off_topic" string="Fuera de tema" domain="[('intent', '=', 'off_topic')]"/>
+                <separator/>
+                <filter name="last_day" string="Últimas 24 h"
+                        domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <group string="Agrupar por">
+                    <filter name="group_jid" string="Contacto" context="{'group_by': 'remote_jid'}"/>
+                    <filter name="group_direction" string="Dirección" context="{'group_by': 'direction'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rapitech_whatsapp_conversation_turn" model="ir.actions.act_window">
+        <field name="name">Turnos auditados</field>
+        <field name="res_model">rapitech.whatsapp.conversation.turn</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_last_day': 1}</field>
+    </record>
+
+    <menuitem id="menu_rapitech_whatsapp_conversation_turn"
+              name="Auditoría de turnos"
+              parent="rapitech_whatsapp.rapitech_whatsapp_root_menu"
+              action="action_rapitech_whatsapp_conversation_turn"
+              sequence="65"/>
+</odoo>

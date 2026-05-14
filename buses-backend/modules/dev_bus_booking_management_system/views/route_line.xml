@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_route_line_tree" model="ir.ui.view">
+        <field name="name">route.line.tree</field>
+        <field name="model">route.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="route_id"/>
+                <field name="from_point"/>
+                <field name="to_point"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="price_first_floor" optional="show"/>
+                <field name="price_second_floor" optional="show"/>
+                <field name="price" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_route_line_tree_with_book_button" model="ir.ui.view">
+        <field name="name">route.line.tree.with.book.button</field>
+        <field name="model">route.line</field>
+        <field name="arch" type="xml">
+            <list string="Available Buses">
+                <field name="route_id"/>
+                <field name="from_point"/>
+                <field name="to_point"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="price_first_floor" optional="show"/>
+                <field name="price_second_floor" optional="show"/>
+                <field name="price" optional="hide"/>
+                <button name="action_book_bus" string="Book Bus" type="object" class="btn-primary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_route_line_form" model="ir.ui.view">
+        <field name="name">route.line.form</field>
+        <field name="model">route.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="route_id"/>
+                            <field name="from_point"/>
+                            <field name="to_point"/>
+                        </group>
+                        <group>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="price_first_floor"/>
+                            <field name="price_second_floor"/>
+                            <field name="price" string="Ref. (promedio)" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Malla de asientos y tarifas" colspan="2"
+                           invisible="not route_has_seatmap_template">
+                        <field name="route_tariff_malla_interactiva" nolabel="1" colspan="2"
+                               widget="bus_route_tariff_malla"
+                               readonly="route_id.state in ('confirm','cancel')"
+                               class="w-100 o_bus_malla_page"/>
+                    </group>
+                    <group string="Excepciones de precio por asiento">
+                        <field name="route_seat_fare_line_ids" nolabel="1" colspan="2"
+                               context="{'default_route_line_id': id}">
+                            <list editable="bottom">
+                                <field name="seat_id" domain="[('bus_type_id', '=', parent.route_bus_id)]" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="amount" string="Precio final"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_route_line_search" model="ir.ui.view">
+        <field name="name">route.line.search</field>
+        <field name="model">route.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="from_point"/>
+                <field name="to_point"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_route_line" model="ir.actions.act_window">
+        <field name="name">Route Lines</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">route.line</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Brand contract default para la compañía principal.
+         Solo se crea si no existe ningún record. -->
+    <record id="rapitech_kiosk_brand_default" model="rapitech.kiosk.brand" forcecreate="True">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="bot_name">Rumi</field>
+        <field name="bot_voice_locale">es-PE</field>
+        <field name="bot_personality">moqui</field>
+        <field name="color_primary">#F2C53A</field>
+        <field name="color_secondary">#3D3A35</field>
+        <field name="color_tertiary">#8B5CF6</field>
+        <field name="color_neutral">#1A1815</field>
+        <field name="color_neutral_variant">#FFFBEF</field>
+        <field name="color_error">#B3261E</field>
+        <field name="splash_background_color">#0B1220</field>
+        <field name="font_display">inter</field>
+        <field name="touch_target_min_px">64</field>
+        <field name="touch_target_primary_px">80</field>
+        <field name="attractor_dim_night" eval="True"/>
+        <field name="attractor_idle_seconds">60</field>
+        <field name="ai_visual_intensity">high</field>
+        <field name="languages_enabled">es-PE,en-US,qu-PE</field>
+    </record>
+</odoo>

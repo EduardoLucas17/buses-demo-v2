@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rapitech_whatsapp_test_wizard_form_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.test.wizard.form</field>
+        <field name="model">rapitech.whatsapp.test.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Envío de prueba (Evolution)">
+                <group>
+                    <field name="configuration_id" readonly="1"/>
+                    <field name="destination_phone"/>
+                    <field name="message_to_send"/>
+                </group>
+                <footer>
+                    <button name="action_run_test" string="Enviar" type="object" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

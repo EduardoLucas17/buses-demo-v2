@@ -1,0 +1,2322 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dev_bus_booking_management_system
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-02 15:05+0000\n"
+"PO-Revision-Date: 2026-02-02 15:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/js/bus_dashboard.js:0
+msgid " Passenger Detail"
+msgstr " Detalle del Pasajero"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "#REF12345"
+msgstr "#REF12345"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.report,print_report_name:dev_bus_booking_management_system.action_trip_information_pdf_template
+msgid "'%s Trip' % (object.route_id.name)"
+msgstr "'Viaje %s' % (object.route_id.name)"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.report,print_report_name:dev_bus_booking_management_system.menu_bus_ticket_report
+msgid "'Ticket - %s' % (object.ticket_number or \"\")"
+msgstr "'Boleto - %s' % (object.ticket_number or \"\")"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "* Boarding time is 30 mins before departure"
+msgstr "* La hora de embarque es 30 min antes de la salida"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "* Cancellation charges apply as per policy"
+msgstr "* Aplican cargos por cancelación según políticas"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "* Please carry this e-ticket and valid ID proof during journey"
+msgstr "* Por favor lleve este boleto electrónico y DNI vigente durante el viaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__1-1
+msgid "1-1"
+msgstr "1-1"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__1-2
+msgid "1-2"
+msgstr "1-2"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__2-1
+msgid "2-1"
+msgstr "2-1"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__2-2
+msgid "2-2"
+msgstr "2-2"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__2-3
+msgid "2-3"
+msgstr "2-3"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "2025-05-01"
+msgstr "2025-05-01"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__row_layout__3-2
+msgid "3-2"
+msgstr "3-2"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tDropping Point\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tPunto de Llegada\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tMobile\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tCelular\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tPassenger Name\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tNombre del Pasajero\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tPick Up Point\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tPunto de Embarque\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tSeat No\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tN° Asiento\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tTicket No\n"
+"\t\t\t\t\t\t\t\t</b>"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\t\t\tN° Boleto\n"
+"\t\t\t\t\t\t\t\t</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\tDate\n"
+"\t\t\t\t\t\t</b>\n"
+"\t\t\t\t\t\t :"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\tFecha\n"
+"\t\t\t\t\t\t</b>\n"
+"\t\t\t\t\t\t :"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid ""
+"<b>\n"
+"\t\t\t\t\t\t\tTrip Name\n"
+"\t\t\t\t\t\t</b>\n"
+"\t\t\t\t\t\t :"
+msgstr ""
+"<b>\n"
+"\t\t\t\t\t\t\tNombre del Viaje\n"
+"\t\t\t\t\t\t</b>\n"
+"\t\t\t\t\t\t :"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Bus</b> :"
+msgstr "<b>Bus</b> :"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Dropping Point</b>"
+msgstr "<b>Punto de Llegada</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Journey Date</b> :"
+msgstr "<b>Fecha de Viaje</b> :"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Mobile</b>"
+msgstr "<b>Celular</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Passenger Name</b>"
+msgstr "<b>Nombre del Pasajero</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Pickup Point</b>"
+msgstr "<b>Punto de Embarque</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Route</b> :"
+msgstr "<b>Ruta</b> :"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Seat No</b>"
+msgstr "<b>N° Asiento</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "<b>Ticket Number</b>"
+msgstr "<b>Número de Boleto</b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid ""
+"<br/>\n"
+"\n"
+"                            <b invisible=\"textlocal_allow != True\">\n"
+"                                Textlocal API Key    \n"
+"                            </b>"
+msgstr ""
+"<br/>\n"
+"\n"
+"                            <b invisible=\"textlocal_allow != True\">\n"
+"                                Clave API Textlocal    \n"
+"                            </b>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid ""
+"<br/><br/>\n"
+"\n"
+"                            <b invisible=\"textlocal_allow != True\">\n"
+"                                Description    \n"
+"                            </b>"
+msgstr ""
+"<br/><br/>\n"
+"\n"
+"                            <b invisible=\"textlocal_allow != True\">\n"
+"                                Descripción    \n"
+"                            </b>"
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,body_html:dev_bus_booking_management_system.mail_template_bus_ticket_confirmation
+msgid ""
+"<div>\n"
+"            <p>Hello <strong><t t-out=\"object.partner_id\"/></strong>,</p>\n"
+"            <p>Your ticket number <strong><t t-out=\"ctx.get('ticket_number')\"/></strong> has been successfully confirmed.</p>\n"
+"            <p>\n"
+"                Route: <t t-out=\"ctx.get('route_name')\"/> <br/>\n"
+"                Departure: <t t-out=\"ctx.get('start_time')\"/> <br/>\n"
+"                From: <t t-out=\"ctx.get('pickup')\"/> <br/>\n"
+"                To: <t t-out=\"ctx.get('drop')\"/> <br/>\n"
+"               Seats: <t t-out=\"ctx.get('booking_lines_text')\"/>\n"
+"            </p>\n"
+"            <p>Thank you for choosing us!</p>\n"
+"        </div>\n"
+"        \n"
+"    "
+msgstr ""
+"<div>\n"
+"            <p>Hola <strong><t t-out=\"object.partner_id\"/></strong>,</p>\n"
+"            <p>Tu número de boleto <strong><t t-out=\"ctx.get('ticket_number')\"/></strong> ha sido confirmado con éxito.</p>\n"
+"            <p>\n"
+"                Ruta: <t t-out=\"ctx.get('route_name')\"/> <br/>\n"
+"                Salida: <t t-out=\"ctx.get('start_time')\"/> <br/>\n"
+"                Desde: <t t-out=\"ctx.get('pickup')\"/> <br/>\n"
+"                Hacia: <t t-out=\"ctx.get('drop')\"/> <br/>\n"
+"               Asientos: <t t-out=\"ctx.get('booking_lines_text')\"/>\n"
+"            </p>\n"
+"            <p>¡Gracias por elegirnos!</p>\n"
+"        </div>\n"
+"        \n"
+"    "
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-chair\"/> Select Seats"
+msgstr "<i class=\"fa fa-chair\"/> Seleccionar Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-dot-circle-o text-danger me-2\"/> Drop-off Points"
+msgstr "<i class=\"fa fa-dot-circle-o text-danger me-2\"/> Puntos de Llegada"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-file-text me-1\"/> Cancellation policy"
+msgstr "<i class=\"fa fa-file-text me-1\"/> Política de cancelación"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-location-arrow text-primary me-2\"/> Pick-up Points"
+msgstr "<i class=\"fa fa-location-arrow text-primary me-2\"/> Puntos de Embarque"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-map-marker me-1\"/> Pick-up &amp; Drop-off"
+msgstr "<i class=\"fa fa-map-marker me-1\"/> Recojo y Llegada"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-picture-o me-1\"/> Image Gallery"
+msgstr "<i class=\"fa fa-picture-o me-1\"/> Galería de Fotos"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "<i class=\"fa fa-print\"/> Print Ticket"
+msgstr "<i class=\"fa fa-print\"/> Imprimir Boleto"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-search me-2\"/> Search Buses"
+msgstr "<i class=\"fa fa-search me-2\"/> Buscar Buses"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.fleet_vehicle_form_inherit_add_photo_tab
+msgid "<i class=\"fa fa-times\" title=\"Close\"/>"
+msgstr "<i class=\"fa fa-times\" title=\"Cerrar\"/>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "<i class=\"fa fa-weibo me-1\"/> Amenities"
+msgstr "<i class=\"fa fa-weibo me-1\"/> Servicios"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid ""
+"<i class=\"fas fa-exclamation-triangle me-1\"/> Partial cancellations are "
+"allowed."
+msgstr ""
+"<i class=\"fas fa-exclamation-triangle me-1\"/> Se permiten cancelaciones parciales."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid ""
+"<i class=\"fas fa-info-circle me-2\"/> Cancellation charges may apply based "
+"on timing."
+msgstr ""
+"<i class=\"fas fa-info-circle me-2\"/> Aplican cargos por cancelación según anticipación."
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,body_html:dev_bus_booking_management_system.email_template_cancel_ticket
+msgid ""
+"<p>Hello <strong><t t-out=\"object.customer\"/></strong>,</p>\n"
+"            <p>Your booking with Ticket Number <strong> <t t-out=\"object.ticket_number\"/></strong> has been successfully cancelled.</p>\n"
+"            <p>If this was a mistake, please contact support.</p>\n"
+"            <p>Thank you!</p>\n"
+"        \n"
+msgstr ""
+"<p>Hola <strong><t t-out=\"object.customer\"/></strong>,</p>\n"
+"            <p>Tu reserva con Número de Boleto <strong> <t t-out=\"object.ticket_number\"/></strong> ha sido cancelada con éxito.</p>\n"
+"            <p>Si fue un error, contáctanos.</p>\n"
+"            <p>¡Gracias!</p>\n"
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,body_html:dev_bus_booking_management_system.email_template_trip_booking_line1
+msgid ""
+"<p>Hello <strong><t t-out=\"object.customer\"/></strong>,</p>\n"
+"        <p>Your booking for seat  <strong><t t-out=\"object.seat_id.name\"/></strong> is confirmed.</p>\n"
+"        <p>Pickup: <strong> <t t-out=\"object.pickup.name\"/></strong></p>\n"
+"        <p>Drop:  <strong><t t-out=\"object.drop.name\"/></strong></p>\n"
+"        <p>Ticket Number: <strong> <t t-out=\"object.ticket_number\"/></strong></p>\n"
+"        <p>Thank you for choosing us!</p>\n"
+"        \n"
+msgstr ""
+"<p>Hola <strong><t t-out=\"object.customer\"/></strong>,</p>\n"
+"        <p>Tu reserva del asiento <strong><t t-out=\"object.seat_id.name\"/></strong> está confirmada.</p>\n"
+"        <p>Embarque: <strong> <t t-out=\"object.pickup.name\"/></strong></p>\n"
+"        <p>Llegada:  <strong><t t-out=\"object.drop.name\"/></strong></p>\n"
+"        <p>Número de Boleto: <strong> <t t-out=\"object.ticket_number\"/></strong></p>\n"
+"        <p>¡Gracias por elegirnos!</p>\n"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid ""
+"<span class=\"font-bold\">Total Amount:</span>\n"
+"                                    <span class=\"font-bold\" id=\"total-amount\">S/ 0</span>"
+msgstr ""
+"<span class=\"font-bold\">Monto Total:</span>\n"
+"                                    <span class=\"font-bold\" id=\"total-amount\">S/ 0</span>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid ""
+"<span style=\"display: inline-block; font-size: 14px; vertical-align: middle;\">✂️</span>\n"
+"                                <span style=\"display: inline-block; width: 95%; border-top: 1px dotted #000; vertical-align: middle;\"/>"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "<span>Available</span>"
+msgstr "<span>Disponible</span>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "<span>Booked</span>"
+msgstr "<span>Vendido</span>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "<span>Selected</span>"
+msgstr "<span>Seleccionado</span>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Bus Type:</strong>"
+msgstr "<strong>Tipo de Bus:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Email:</strong>"
+msgstr "<strong>Email:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Journey Date:</strong>"
+msgstr "<strong>Fecha de Viaje:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Journey From:</strong>"
+msgstr "<strong>Origen:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Journey To:</strong>"
+msgstr "<strong>Destino:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Name:</strong>"
+msgstr "<strong>Nombre:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>PNR Number:</strong>"
+msgstr "<strong>N° PNR:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Phone:</strong>"
+msgstr "<strong>Teléfono:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Seat No:</strong>"
+msgstr "<strong>N° Asiento:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Ticket Price:</strong>"
+msgstr "<strong>Precio Pasaje:</strong>"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "<strong>Time:</strong>"
+msgstr "<strong>Hora:</strong>"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "AC Express"
+msgstr "Servicio Especial"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_needaction
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_needaction
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_needaction
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_needaction
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_needaction
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_needaction
+msgid "Action Needed"
+msgstr "Acción Requerida"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__active
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_exception_decoration
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_exception_decoration
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_exception_decoration
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_exception_decoration
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Actividad Excepcional"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_state
+msgid "Activity State"
+msgstr "Estado de Actividad"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_type_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_type_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_type_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_type_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_type_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de Tipo de Actividad"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__bus_ids_already_assigned
+msgid "Already Assigned Buses"
+msgstr "Buses ya Asignados"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_fleet_vehicle__amenity_ids
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.fleet_vehicle_form_inherit_add_photo_tab
+msgid "Amenities"
+msgstr "Servicios"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_bus_amenities_kanban_view
+msgid "Amenity image"
+msgstr "Imagen del servicio"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_attachment_count
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_attachment_count
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_attachment_count
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_attachment_count
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_attachment_count
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_attachment_count
+msgid "Attachment Count"
+msgstr "Conteo de adjuntos"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Available"
+msgstr "Disponible"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_line_tree_with_book_button
+msgid "Available Buses"
+msgstr "Buses Disponibles"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "BUS-TICKET"
+msgstr "BOLETO-BUS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__boarding_point
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Boarding Point"
+msgstr "Punto de Embarque"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_line_tree_with_book_button
+msgid "Book Bus"
+msgstr "Reservar Bus"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_bus_ticket_book_wizard
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_ticket_wizard_form
+msgid "Book Bus Ticket"
+msgstr "Vender Boleto"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "Book Bus Tickets"
+msgstr "Venta de Pasajes"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Book Now"
+msgstr "Comprar Ahora"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__booked
+msgid "Booked"
+msgstr "Vendido"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__booked_seat
+msgid "Booked Seat"
+msgstr "Asiento Vendido"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.trip_information_menu
+msgid "Booking Information"
+msgstr "Información de Reservas"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__booking_line_ids
+msgid "Booking Lines"
+msgstr "Líneas de Venta"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Booking Ref:"
+msgstr "Ref. Venta:"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_information_form
+msgid "Bookings"
+msgstr "Ventas"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__bus_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__bus_id
+msgid "Bus"
+msgstr "Bus"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_dev_bus_amenities
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_amenities
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_action_dev_bus_amenities_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "Bus Amenities"
+msgstr "Servicios a bordo"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_bus_amenities_form_view
+msgid "Bus Amenities Form"
+msgstr "Formulario de servicios"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_bus_amenities_kanban_view
+msgid "Bus Amenities Kanban"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_bus_amenities_tree_view
+msgid "Bus Amenities Tree"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.module.category,name:dev_bus_booking_management_system.category_bus_booking
+#: model:website.menu,name:dev_bus_booking_management_system.website_bus_search_menu
+msgid "Bus Booking"
+msgstr "Gestión de Transportes"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_bus_booking_management_config
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.bus_booking_main_menu
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Bus Booking Management"
+msgstr "Sistema de Transporte"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Bus Company Logo"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.client,name:dev_bus_booking_management_system.dev_bus_booking_management_action
+msgid "Bus Dashboard"
+msgstr "Tablero de Control"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Bus Name"
+msgstr "Bus"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_point
+msgid "Bus Point"
+msgstr "Terminal"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_bus_point
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.bus_point_menu
+msgid "Bus Points"
+msgstr "Paraderos / Terminales"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.report,name:dev_bus_booking_management_system.menu_bus_trip_history_report
+msgid "Bus Route Trip Information Report"
+msgstr "Reporte de Rutas"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_seat_layout
+msgid "Bus Seat Layout"
+msgstr "Distribución de Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.report,name:dev_bus_booking_management_system.menu_bus_ticket_report
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "Bus Ticket"
+msgstr "Boleto de Pasaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_ticket_wizard
+msgid "Bus Ticket Booking Wizard"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,name:dev_bus_booking_management_system.mail_template_bus_ticket_confirmation
+#: model:mail.template,subject:dev_bus_booking_management_system.mail_template_bus_ticket_confirmation
+msgid "Bus Ticket Confirmation Mail"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_report_report_trip_ticket_template
+msgid "Bus Ticket Report"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_type
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__bus_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__bus_type
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__bus_type
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__bus_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__bus_type
+msgid "Bus Type"
+msgstr "Categoría de Bus"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_bus_type
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.bus_type_menu
+msgid "Bus Types"
+msgstr "Categorías de Bus"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__route_route__state__cancel
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_wizard_view
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_ticket_wizard_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_passenger_detail_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_search
+msgid "Cancel Date"
+msgstr "Fecha de Cancelación"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__cancel_reason
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__cancel_reason
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_wizard
+msgid "Cancel Reason"
+msgstr "Motivo"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_route_form
+msgid "Cancel Route"
+msgstr "Cancelar Ruta"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_cancel_ticket_wizard
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_cancel_ticket
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_wizard
+msgid "Cancel Ticket"
+msgstr "Anular Pasaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_cancel_ticket_history
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_cancel_ticket_history_sub
+msgid "Cancel Ticket History"
+msgstr "Historial de Anulaciones"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_cancel_ticket_wizard
+msgid "Cancel Ticket Wizard"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_cancellation_policy
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancellation_policy_tree
+msgid "Cancellation Policies"
+msgstr "Políticas de Cancelación"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_cancellation_policy
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_cancellation_policy
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancellation_policy_form
+msgid "Cancellation Policy"
+msgstr "Políticas de Cancelación"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__is_cancelled
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__cancel_date
+msgid "Cancelled On"
+msgstr "Anulado el"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__booking_line_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__cancel_seat
+msgid "Cancelled Seat"
+msgstr "Asiento Anulado"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.cancel_ticekt_menu_id
+msgid "Cancelled Ticket"
+msgstr "Boleto Anulado"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_cancel_ticket_history
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_tree
+msgid "Cancelled Ticket History"
+msgstr "Historial de Boletos Anulados"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "Carry a valid ID proof while traveling."
+msgstr "Llevar DNI o pasaporte vigente para viajar."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.actions.act_window,help:dev_bus_booking_management_system.textlocal_sms_action_file
+msgid "Click here to create new Message Template."
+msgstr "Click aquí para nueva plantilla."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_wizard
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.form_trip_history_report
+msgid "Close Window"
+msgstr "Cerrar"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__column
+msgid "Column"
+msgstr "Columna"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__company_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__company_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__company_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__company_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__company_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuración"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.configuration_menu
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__state__confirm
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__route_route__state__confirm
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__trip_booking_line__status__confirm
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_type_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_route_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_ticket_wizard_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_passenger_detail_wizard_form
+msgid "Confirm Booking"
+msgstr "Confirmar Venta"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Contact Detail"
+msgstr "Datos de Contacto"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.actions.act_window,help:dev_bus_booking_management_system.action_bus_whatsapp_template
+msgid "Create WhatsApp templates to be used when sending booking messages."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__create_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__create_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__partner_id
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms__message_send_by__customer
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_bus_management_dashboard
+msgid "Dashboard"
+msgstr "Tablero"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "Date of Journey"
+msgstr "Fecha de Viaje"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_whatsapp_template_form
+msgid "Dear {name}, your seat is booked for route {route}."
+msgstr "Estimado(a) {name}, su asiento está reservado para la ruta {route}."
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Delhi - Jaipur"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Dept Time:"
+msgstr "Hora Salida:"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__description
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__description
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_res_config_textlocal
+msgid "Description"
+msgstr "Descripción"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__display_name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__display_name
+msgid "Display Name"
+msgstr "Nombre"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__bus_type__state__draft
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__route_route__state__draft
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__drop
+msgid "Drop Point"
+msgstr "Llegada"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_droping_point
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__drop_point
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Dropping Point"
+msgstr "Lugar de Llegada"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__dropping_point
+msgid "Dropping Points"
+msgstr "Puntos de Llegada"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__duration
+msgid "Duration"
+msgstr "Duración"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__email
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__email
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__email
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__email
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Email"
+msgstr "Email"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Email address"
+msgstr "Correo electrónico"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__email_cc
+msgid "Email cc"
+msgstr "Email CC"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__enable_email
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__enable_email
+msgid "Enable Email"
+msgstr "Habilitar Email"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__enable_sms
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__enable_sms
+msgid "Enable SMS"
+msgstr "Habilitar SMS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__enable_whatsapp
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__enable_whatsapp
+msgid "Enable WhatsApp"
+msgstr "Habilitar WhatsApp"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Enable sending messages via Email."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Enable sending messages via SMS."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Enable sending messages via WhatsApp."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__end_date_time
+msgid "End DateTime"
+msgstr "Fecha/Hora Fin"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__end_point
+msgid "End Point"
+msgstr "Destino"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__end_time
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__end_time
+msgid "End Time"
+msgstr "Hora Fin"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_wizard
+msgid "Enter the reason for cancellation..."
+msgstr "Ingrese el motivo de anulación..."
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms_history__state__failed
+msgid "Failed"
+msgstr "Falló"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__price
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Fare"
+msgstr "Tarifa"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__passenger_detail_info__gender__female
+msgid "Female"
+msgstr "Femenino"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_fleet_vehicle_under_configuration
+msgid "Fleet"
+msgstr "Flota"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_fleet_vehicle_from_custom_menu
+msgid "Fleet Vehicles"
+msgstr "Vehículos de la Flota"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_follower_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_follower_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_follower_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_follower_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_follower_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_partner_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_partner_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_partner_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_partner_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_partner_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__activity_type_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__activity_type_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__activity_type_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_type_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__activity_type_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "For best results, use Chrome or Edge browser"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__from_point
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "From"
+msgstr "De"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__gender
+msgid "Gender"
+msgstr "Género"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__has_message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__has_message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__has_message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__has_message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__has_message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_exception_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_exception_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_exception_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_exception_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_exception_icon
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__activity_exception_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__activity_exception_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__activity_exception_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_exception_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__activity_exception_icon
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad excepcional."
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__message_needaction
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__message_needaction
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__message_needaction
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__message_needaction
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__message_needaction
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los nuevos mensajes requieren su atención."
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__message_has_sms_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__message_has_sms_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__message_has_sms_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_sms_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__message_has_sms_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__message_has_error
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen errores de entrega."
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__image
+msgid "Image"
+msgstr "Imagen"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_dev_image_gallery
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_fleet_vehicle__gallery_ids
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.fleet_vehicle_form_inherit_add_photo_tab
+msgid "Image Gallery"
+msgstr "Galería de Fotos"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "Important Information"
+msgstr "Información Importante"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__trip_booking_line__status__in_process
+msgid "In Process"
+msgstr "En Proceso"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_is_follower
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_is_follower
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_is_follower
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_is_follower
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_is_follower
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__journey_date
+msgid "Jouney Date"
+msgstr "Fecha de Viaje"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__journey_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__journey_date
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Journey Date"
+msgstr "Fecha de Viaje"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Journey Date:"
+msgstr "Fecha de Viaje:"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Journey Point:"
+msgstr "Destino:"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__write_uid
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__write_uid
+msgid "Last Updated by"
+msgstr "Actualizado por"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__write_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__write_date
+msgid "Last Updated on"
+msgstr "Última Actualización"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__passenger_detail_info__gender__male
+msgid "Male"
+msgstr "Masculino"
+
+#. module: dev_bus_booking_management_system
+#: model:res.groups,name:dev_bus_booking_management_system.group_bus_manager
+msgid "Manager"
+msgstr "Administrador"
+
+#. module: dev_bus_booking_management_system
+#: model:res.groups,comment:dev_bus_booking_management_system.group_bus_manager
+msgid "Manager will access all Bus Booking Details."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__maximum
+msgid "Maximum Seats"
+msgstr "Máximo Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__sms_template_id
+msgid "Mesage Template"
+msgstr "Plantilla de Mensaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__message
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__message
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_sms_view
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_has_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_has_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_has_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_has_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__message_send_by
+msgid "Message Send By"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__mobile
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__mobile
+msgid "Mobile"
+msgstr "Celular"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__mobile_number
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms__message_send_by__mobile
+msgid "Mobile Number"
+msgstr "Número celular"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__my_activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Vencimiento Actividad"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_droping_point__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__fleet_vehicle_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__name
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_wizard__name
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancellation_policy_form
+msgid "Name"
+msgstr "Nombre"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_calendar_event_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_calendar_event_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_calendar_event_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_calendar_event_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_calendar_event_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento en calendario"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_date_deadline
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Próxima fecha límite"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_summary
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_summary
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_summary
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_summary
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_summary
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de próxima actividad"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_type_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de próxima actividad"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "No Trip Information found for selected Route and Journey Date."
+msgstr "No hay datos para la ruta y fecha seleccionada."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.actions.act_window,help:dev_bus_booking_management_system.action_cancel_ticket_history
+msgid "No cancelled tickets yet."
+msgstr "No hay boletos anulados."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "No seats selected"
+msgstr "Sin asientos seleccionados"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "None"
+msgstr "Ninguno"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_needaction_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_needaction_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_needaction_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_needaction_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_needaction_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_has_error_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_has_error_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_has_error_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_error_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_has_error_counter
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_has_error_counter
+msgid "Number of errors"
+msgstr "N° errores"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__message_needaction_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__message_needaction_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__message_needaction_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__message_needaction_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__message_needaction_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__message_has_error_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__message_has_error_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__message_has_error_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_error_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__message_has_error_counter
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__passenger_detail_info__gender__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_information_form
+msgid "Other Info"
+msgstr "Información Adicional"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "PNR Number"
+msgstr "N° PNR"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__partner_id
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_account_payment__passenger
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__passenger_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__partner_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail_info__passenger_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__customer
+msgid "Passenger"
+msgstr "Pasajero"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Passenger Booking Information"
+msgstr "Datos del Pasajero"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_passenger_detail_wizard
+#: model:ir.model,name:dev_bus_booking_management_system.model_passenger_detail
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_passenger_detail_wizard_form
+msgid "Passenger Detail"
+msgstr "Detalle del Pasajero"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_passenger_detail_info
+msgid "Passenger Detail Information"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "Passenger Information"
+msgstr "Datos del Pasajero"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.bus_booking_payment_action
+#: model:ir.model,name:dev_bus_booking_management_system.model_account_payment
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.bus_booking_payment_menu
+msgid "Payments"
+msgstr "Cobros"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__phone
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__phone
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Phone number"
+msgstr "Celular"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__pickup
+msgid "Pickup Point"
+msgstr "Embarque"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "Please report at the boarding point 30 minutes prior to departure."
+msgstr "Por favor, presentarse en el terminal 30 min antes de la salida."
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_cancellation_policy__policy_html
+msgid "Policy Details"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__price
+msgid "Price"
+msgstr "Precio"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.form_trip_history_report
+msgid "Print PDF"
+msgstr "Imprimir PDF"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_booking_line_information_form
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_booking_line_information_tree
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_information_form
+msgid "Print Ticket"
+msgstr "Imprimir Pasaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__image
+msgid "Reference Image"
+msgstr "Foto Referencial"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__remaining_seat
+msgid "Remaining Seat"
+msgstr "Asientos Libres"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_report_id
+msgid "Reporting"
+msgstr "Reportes"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__activity_user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__activity_user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__activity_user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__activity_user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model,name:dev_bus_booking_management_system.model_route_route
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_account_payment__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__route_line_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_trip_history__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__route_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__route_line_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_search
+msgid "Route"
+msgstr "Ruta"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model,name:dev_bus_booking_management_system.model_route_line
+msgid "Route Line"
+msgstr "Segmento"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_route_line
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__route_ids
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_route_form
+msgid "Route Lines"
+msgstr "Itinerario"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_route_route
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.route_route_menu
+msgid "Route Management"
+msgstr "Gestión de Rutas"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.route_trip_history_report
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.form_trip_history_report
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_route_trip_history_tmpl
+msgid "Route Trip History"
+msgstr "Historial"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_route_trip_history
+msgid "Route Trip History Report"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_route_trip_report
+msgid "Route Trip Information"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__row
+msgid "Row"
+msgstr "Fila"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__row_layout
+msgid "Row Layout"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "SMS"
+msgstr "SMS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__balance
+msgid "SMS Balance"
+msgstr "Saldo SMS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__message_has_sms_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__message_has_sms_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__message_has_sms_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__message_has_sms_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__message_has_sms_error
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error envío SMS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__failed_message_count
+msgid "SMS Failed"
+msgstr "SMS Fallidos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.open_failed_message
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.open_send_message
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.open_sms_history
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_sms_view
+msgid "SMS History"
+msgstr "Historial SMS"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__logs
+msgid "SMS Logs"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__send_message_count
+msgid "SMS Send"
+msgstr "SMS Enviados"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_search
+msgid "Search Cancelled Ticket History"
+msgstr "Buscar anulaciones"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_trip_booking_line_information
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.trip_booking_information_menu
+msgid "Seat Booking"
+msgstr "Gestión de Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__seat_layout_ids
+msgid "Seat Layout"
+msgstr "Mapa de Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_seat_layout__name
+msgid "Seat Name"
+msgstr "Asiento"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_ticket_wizard__seat_no
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__seat_id
+msgid "Seat No"
+msgstr "N° Asiento"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Seat No."
+msgstr "N° Asiento"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Seats"
+msgstr "Asientos"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Seats:"
+msgstr "Asientos:"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Select Bus Type"
+msgstr "Categoría"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Select End Point"
+msgstr "Destino"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Select Start Point"
+msgstr "Origen"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Selected"
+msgstr "Seleccionado"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "Selected Seats: <span id=\"selected-seats-count\">0</span>"
+msgstr "Seleccionados: <span id=\"selected-seats-count\">0</span>"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms_history__state__sent
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_information_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields.selection,name:dev_bus_booking_management_system.selection__textlocal_sms__state__sent
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_sms_view
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_wizard_view
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "Send Message"
+msgstr "Enviar"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Service Class:"
+msgstr "Servicio:"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_route_route_form
+msgid "Set To Draft"
+msgstr "Regresar a Borrador"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.setting_menu_bus_booking_mangement_id
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__trip_date
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__start_state_time
+msgid "Start DateTime"
+msgstr "Fecha/Hora Inicio"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__start_point
+msgid "Start Point"
+msgstr "Origen"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__start_time
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__start_time
+msgid "Start Time"
+msgstr "Hora Inicio"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__status
+msgid "State"
+msgstr "Estado"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms__state
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__activity_state
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__activity_state
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__activity_state
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_state
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__activity_state
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Status:"
+msgstr "Estado:"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__name
+msgid "Template Name"
+msgstr "Plantilla"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__textlocal_api_key
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__textlocal_api_key
+msgid "TextLocal API key"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_company__textlocal_allow
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_res_config_settings__textlocal_allow
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "TextLocal SMS Gateway"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_res_config_textlocal
+msgid "Textlocal Api Key"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.dev_res_config_textlocal
+msgid "Textlocal Configuration"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_textlocal_wizard
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_textlocal_sms_history__textlocal_sms_id
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.textlocal_menu
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.textlocal_sub_menu
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_sms_view
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_wizard_view
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_textlocal_sms_tree
+msgid "Textlocal SMS"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_textlocal_sms_history
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.textlocal_history_menu
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_textlocal_sms_history_tree
+msgid "Textlocal SMS History"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.textlocal_sms_action_file
+msgid "Textlocal Sms"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "The ticket is non-transferable."
+msgstr "El boleto es intransferible."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.report_trip_ticket_body
+msgid "This ticket is valid only for the seat number and bus mentioned."
+msgstr "Válido solo para el bus y asiento indicados."
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_cancel_ticket_history_search
+msgid "Ticket"
+msgstr "Boleto"
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,name:dev_bus_booking_management_system.email_template_cancel_ticket
+msgid "Ticket Cancellation Email"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_history__ticket_number
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_cancel_ticket_wizard__ticket_number
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__ticket_number
+msgid "Ticket Number"
+msgstr "Número de Pasaje"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_ticket_template_id
+msgid "Time :"
+msgstr "Hora :"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_line__to_point
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "To"
+msgstr "A"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Total Fare:"
+msgstr "Costo Total:"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__total_row
+msgid "Total Rows"
+msgstr "Total Filas"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__total_seat
+msgid "Total Seat"
+msgstr "Total Asientos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__trip_id
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_booking_line_search
+msgid "Trip"
+msgstr "Viaje"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_trip_information
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.trip_information_sub_menu
+msgid "Trip Booking"
+msgstr "Venta de Boletos"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_trip_booking_line
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_booking_line_information_form
+msgid "Trip Booking Line"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,name:dev_bus_booking_management_system.email_template_trip_booking_line1
+msgid "Trip Booking Line Email"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_information__trip_booking_line
+msgid "Trip Bookings"
+msgstr "Pasajes Vendidos"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_trip_booking_line_search
+msgid "Trip Date"
+msgstr "Fecha"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__trip_days
+msgid "Trip Days"
+msgstr "Días"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.report,name:dev_bus_booking_management_system.action_trip_information_pdf_template
+#: model:ir.model,name:dev_bus_booking_management_system.model_trip_information
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.main_trip_pdf_template
+msgid "Trip Information"
+msgstr "Manifiesto de Pasajeros"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__activity_exception_decoration
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__activity_exception_decoration
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__activity_exception_decoration
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__activity_exception_decoration
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__activity_exception_decoration
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__user_id
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_trip_booking_line__user_id
+#: model:res.groups,name:dev_bus_booking_management_system.group_bus_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_fleet_vehicle
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_dev_image_gallery__fleet_id
+msgid "Vehicle"
+msgstr "Vehículo"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid ""
+"View bus details\n"
+"                                    <i class=\"fa fa-chevron-up\"/>"
+msgstr ""
+"Ver detalles\n"
+"                                    <i class=\"fa fa-chevron-up\"/>"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_amenities__website_message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_point__website_message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_type__website_message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_bus_whatsapp_template__website_message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_passenger_detail__website_message_ids
+#: model:ir.model.fields,field_description:dev_bus_booking_management_system.field_route_route__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_amenities__website_message_ids
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_point__website_message_ids
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_type__website_message_ids
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_bus_whatsapp_template__website_message_ids
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_passenger_detail__website_message_ids
+#: model:ir.model.fields,help:dev_bus_booking_management_system.field_route_route__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "Welcome to your Bus Dashboard."
+msgstr "Sistema de Transporte"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_dev_bus_booking_management_config_form
+msgid "WhatsApp"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.view_bus_whatsapp_template_form
+msgid "WhatsApp Template"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.actions.act_window,name:dev_bus_booking_management_system.action_bus_whatsapp_template
+#: model:ir.ui.menu,name:dev_bus_booking_management_system.menu_lead_whatsapp_template_main
+msgid "WhatsApp Templates"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,subject:dev_bus_booking_management_system.email_template_trip_booking_line1
+msgid "Your Ticket Booking Confirmation"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:mail.template,subject:dev_bus_booking_management_system.email_template_cancel_ticket
+msgid "Your Ticket {{ object.ticket_number }} Has Been Cancelled"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "amenity"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_bus_whatsapp_template
+msgid "bus.whatsapp.template"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "from_location"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.form_trip_history_report
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.textlocal_wizard_view
+msgid "or"
+msgstr "o"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_report_dev_bus_booking_management_system_trip_history_tmpl
+msgid "report.dev_bus_booking_management_system.trip_history_tmpl"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_report_dev_bus_booking_management_system_trip_pdf_template1
+msgid "report.dev_bus_booking_management_system.trip_pdf_template1"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "seats left"
+msgstr "libres"
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_textlocal_sms
+msgid "textlocal.sms"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_textlocal_sms_history
+msgid "textlocal.sms.history"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:ir.model,name:dev_bus_booking_management_system.model_textlocal_wizard
+msgid "textlocal.wizard"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_template_id
+msgid "to_location"
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model:res.groups,comment:dev_bus_booking_management_system.group_bus_user
+msgid "user will have access Bus Booking Details."
+msgstr ""
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "| Arrival:"
+msgstr "| Llegada:"
+
+#. module: dev_bus_booking_management_system
+#: model_terms:ir.ui.view,arch_db:dev_bus_booking_management_system.bus_seat_template_id
+msgid "| Departure:"
+msgstr "| Salida:"
+
+#. module: dev_bus_booking_management_system
+#. odoo-javascript
+#: code:addons/dev_bus_booking_management_system/static/src/xml/bus_dashboard_template.xml:0
+msgid "🚫 No Route found."
+msgstr "🚫 No hay rutas."

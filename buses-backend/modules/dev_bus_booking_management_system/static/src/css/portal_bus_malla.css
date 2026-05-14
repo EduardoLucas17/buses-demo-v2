@@ -1,0 +1,13 @@
+/**
+ * Portal /my/bus — misma malla que el dashboard: clics activos en asientos.
+ */
+.portal-malla-wrap .o_bus_malla_table.o_bus_dashboard_malla_table {
+    pointer-events: auto;
+    user-select: auto;
+    opacity: 1;
+}
+
+.portal-malla-wrap .o_m_cell_inner.bus-dash-seat-unlinked {
+    opacity: 0.45;
+    pointer-events: none;
+}

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_route_route_form" model="ir.ui.view">
+        <field name="name">route.route.form</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_move_confirm"  string="Confirm"
+                            class="btn-primary" type="object"
+                            invisible="state not in ['draft']"
+                            />
+                    
+                    <button name="action_move_cancel"  string="Cancel Route"
+                            class="btn-primary" type="object"
+                             invisible="state not in ['confirm']"
+                            />
+                    <button name="action_move_draft"  string="Set To Draft"
+                            class="btn-primary" type="object"
+                            invisible="state not in ['cancel']"
+                            />
+                    
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="state in ['confirm','cancel']"/>
+                            <field name="boarding_point" required='1' readonly="state in ['confirm','cancel']"/>
+                            <field name="drop_point" required='1' readonly="state in ['confirm','cancel']"/>
+
+                            <field name="bus_ids_already_assigned" invisible="1"/>
+                            
+
+                        </group>
+                        <group>
+                            <field name="bus_id" readonly="state in ['confirm','cancel']"/>
+                            <field name="seatmap_template_id" readonly="1"
+                                   options="{'no_open': False}"
+                                   invisible="not bus_id"/>
+                            <field name="bus_type_id" readonly="state in ['confirm','cancel']" force_save="1" />
+                            <field name="start_time" widget="float_time" readonly="state in ['confirm','cancel']"/>
+                            <field name="end_time" widget="float_time" readonly="state in ['confirm','cancel']"/>
+                            <field name="duration" readonly="1"/>
+                            
+                            <field name="trip_days" readonly="state in ['confirm','cancel']"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Itinerario" name="route_lines_page">
+                            <field name="route_ids" readonly="state in ['confirm','cancel']"
+                                   context="{'default_route_id': id}">
+                                <list editable="bottom" string="Tramos">
+                                    <button name="action_open_route_seatmap_tariffs" type="object"
+                                            string="Ver mapa" icon="fa-th"
+                                            title="Abrir malla de asientos con tarifas de este tramo (como la plantilla)"/>
+                                    <field name="from_point"/>
+                                    <field name="to_point"/>
+                                    <field name="start_time" widget="float_time" optional="show"/>
+                                    <field name="end_time" widget="float_time" optional="show"/>
+                                    <field name="price_first_floor" optional="show"/>
+                                    <field name="price_second_floor" optional="show"/>
+                                    <field name="price" string="Ref. (promedio)" optional="hide" readonly="1"/>
+                                </list>
+                                <form string="Malla de asientos y tarifas">
+                                    <sheet>
+                                        <group string="Malla de asientos y tarifas" colspan="2"
+                                               invisible="not parent.seatmap_template_id">
+                                            <field name="route_tariff_malla_interactiva" nolabel="1" colspan="2"
+                                                   widget="bus_route_tariff_malla"
+                                                   readonly="parent.state in ('confirm','cancel')"
+                                                   class="w-100 o_bus_malla_page"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                           <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_route_route_tree" model="ir.ui.view">
+        <field name="name">route.route.tree</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="bus_id"/>
+                <field name="boarding_point"/>
+                <field name="drop_point"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+                <field name="state"/> 
+            </list>
+        </field>
+    </record>
+
+    <record id="view_route_route_search" model="ir.ui.view">
+        <field name="name">route.route.search</field>
+        <field name="model">route.route</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="boarding_point"/>
+                <field name="drop_point"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_route_line_seatmap_tariffs_form" model="ir.ui.view">
+        <field name="name">route.line.form.seatmap.tariffs.popup</field>
+        <field name="model">route.line</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <form string="Mapa de asientos y tarifas del tramo" class="o_route_seatmap_tariffs_popup">
+                <sheet>
+                    <field name="route_id" invisible="1"/>
+                    <field name="route_bus_id" invisible="1"/>
+                    <group string="Malla de asientos y tarifas"
+                           colspan="2"
+                           invisible="not route_has_seatmap_template">
+                        <field name="route_tariff_malla_interactiva" nolabel="1" colspan="2"
+                               widget="bus_route_tariff_malla"
+                               readonly="route_id.state in ('confirm','cancel')"
+                               class="w-100 o_bus_malla_page"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_route_route" model="ir.actions.act_window">
+        <field name="name">Route Management</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">route.route</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+    <menuitem id="route_route_menu" name="Route Management" parent="bus_booking_main_menu" sequence="2" action="action_route_route" groups="dev_bus_booking_management_system.group_bus_manager" />
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rapitech_ai_configuration_manager,rapitech.ai.configuration.manager,model_rapitech_ai_configuration,rapitech_ai.group_rapitech_ai_manager,1,1,1,1
+access_rapitech_ai_playground_wizard_manager,rapitech.ai.playground.wizard.manager,model_rapitech_ai_playground_wizard,rapitech_ai.group_rapitech_ai_manager,1,1,1,1

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rapitech_whatsapp_configuration_form_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.configuration.form</field>
+        <field name="model">rapitech.whatsapp.configuration</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Evolution">
+                <header>
+                    <field name="connection_state" widget="statusbar"
+                           statusbar_visible="connecting,open,close,logged_out"/>
+                    <button
+                        name="action_refresh_connection_state"
+                        type="object"
+                        string="Refrescar estado"
+                        class="btn-secondary"
+                        invisible="not id"
+                        help="Consulta a Evolution API el estado actual de la instancia. Útil cuando los webhooks connection.update no están configurados."
+                    />
+                    <button
+                        name="action_pull_qr_code"
+                        type="object"
+                        string="Generar QR"
+                        class="btn-secondary"
+                        invisible="not id or connection_state == 'open'"
+                        help="Solicita a Evolution un QR fresco para reescanear y reconectar la sesión WhatsApp. Solo disponible si la sesión no está abierta."
+                    />
+                    <button
+                        name="action_open_test_wizard"
+                        type="object"
+                        string="Envío de prueba"
+                        class="btn-primary"
+                        invisible="not id"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="active"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="evolution_base_url"/>
+                        <field name="evolution_api_key" password="True"/>
+                        <field name="evolution_instance_name"/>
+                    </group>
+                    <group string="Webhook">
+                        <field name="webhook_path_token"/>
+                        <field name="webhook_url" readonly="1"/>
+                        <field name="webhook_secret" password="True"/>
+                        <field name="webhook_rate_limit_per_minute"/>
+                    </group>
+                    <group string="Estado operativo">
+                        <field name="last_connection_at"/>
+                        <field name="last_disconnect_at"/>
+                        <field name="last_qr_at"/>
+                    </group>
+                    <group string="QR para re-pairear" invisible="not last_qr_code">
+                        <field name="last_qr_image" widget="image"
+                               nolabel="1" colspan="2"
+                               options="{'size': [320, 320]}"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="rapitech_whatsapp_configuration_list_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.configuration.list</field>
+        <field name="model">rapitech.whatsapp.configuration</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp">
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="evolution_instance_name"/>
+            </list>
+        </field>
+    </record>
+    <record id="rapitech_whatsapp_configuration_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp</field>
+        <field name="res_model">rapitech.whatsapp.configuration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="rapitech_whatsapp_root_menu"
+        name="WhatsApp"
+        parent="base.menu_custom"
+        sequence="81"
+        groups="rapitech_whatsapp.group_rapitech_whatsapp_user"
+    />
+    <menuitem
+        id="rapitech_whatsapp_configuration_menu"
+        name="Configuración"
+        parent="rapitech_whatsapp_root_menu"
+        action="rapitech_whatsapp_configuration_action"
+        groups="rapitech_whatsapp.group_rapitech_whatsapp_manager"
+        sequence="5"
+    />
+</odoo>

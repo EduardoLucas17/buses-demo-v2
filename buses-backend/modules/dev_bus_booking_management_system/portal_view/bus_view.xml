@@ -1,0 +1,1070 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="bus_template_id" name="bus_booking">
+        <t t-call="website.layout">
+            <style>
+                .banner {
+                    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.3)), url('/dev_bus_booking_management_system/static/src/img/public-bus-with-no-people-covid19-worldwide-epidemic.jpg');
+                    background-size: cover;
+                    background-position: center;
+                    height: 300px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    position: relative;
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+                }
+            
+                .banner h1 {
+                    font-size: 3rem;
+                    font-weight: 700;
+                    text-align: center;
+                    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+                    animation: fadeInDown 1.2s ease-out;
+                    background-color: rgba(0, 0, 0, 0.3);
+                    padding: 10px 25px;
+                    border-radius: 10px;
+                }
+            
+                @keyframes fadeInDown {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            
+                .search-box {
+                    background-color: rgba(255, 255, 255, 0.95);
+                    padding: 30px;
+                    border-radius: 15px;
+                    animation: fadeInDown 1.2s ease-out;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                    margin-top: 20px;
+                }
+            
+                .search-box label {
+                    color: #333;
+                    font-weight: 600;
+                }
+            
+                .btn-search {
+                    background-color: #ff6b6b;
+                    color: white;
+                    font-weight: 600;
+                    height: 100%;
+                    width: 100%;
+                    transition: all 0.3s ease;
+                }
+            
+                .btn-search:hover {
+                    background-color: #e74c3c;
+                    transform: scale(1.03);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                }
+            
+                .form-control:focus {
+                    border-color: #ff6b6b;
+                    box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+                }
+
+                /* Bus Info Block Styles */
+                .bus-card {
+                    border-radius: 10px;
+                    overflow: hidden;
+                    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                    margin-bottom: 20px;
+                    transition: transform 0.3s;
+                    border: 1px solid #eee;
+                }
+                
+                .bus-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+                }
+                
+                .bus-header {
+                    background-color: #f8f9fa;
+                    padding: 15px;
+                    border-bottom: 1px solid #eee;
+                }
+                
+                .bus-body {
+                    padding: 20px;
+                }
+                
+                .bus-type {
+                    font-weight: 600;
+                    color: #ff6b6b;
+                }
+                
+                .bus-seats {
+                    background-color: #f1f8ff;
+                    border-radius: 5px;
+                    padding: 10px;
+                    margin-top: 10px;
+                }
+                
+                .bus-price {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: #ff6b6b;
+                }
+                
+                .amenities i {
+                    margin-right: 8px;
+                    color: #6c757d;
+                }
+                
+                .btn-book {
+                    background-color: #ff6b6b;
+                    color: white;
+                    font-weight: 600;
+                    width: 100%;
+                }
+                
+                .btn-book:hover {
+                    background-color: #ff5252;
+                }
+                
+                .time {
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                }
+                
+                <!-- .duration {
+                    color: #6c757d;
+                    font-size: 0.9rem;
+                } -->
+                
+                .route-dot {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background-color: #ff6b6b;
+                    display: inline-block;
+                    margin-right: 5px;
+                }
+                
+                .route-line {
+                    width: 2px;
+                    height: 30px;
+                    background-color: #dee2e6;
+                    margin-left: 4px;
+                    margin-bottom: 5px;
+                }
+
+                                <!-- matching route -->
+                .bus-block {
+                    border: 1px solid #ddd;
+                    border-radius: 8px;
+                    padding: 15px;
+                    margin-bottom: 20px;
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                }
+                .bus-name {
+                    font-weight: bold;
+                    font-size: 1.2rem;
+                    margin-bottom: 5px;
+                }
+                .bus-type {
+                    color: #666;
+                    font-size: 0.9rem;
+                    margin-bottom: 15px;
+                }
+                .time-block {
+                    text-align: center;
+                    position: relative;
+                }
+                .departure-time, .arrival-time {
+                    font-weight: bold;
+                    font-size: 1.3rem;
+                }
+                .departure-city, .arrival-city {
+                    font-size: 0.9rem;
+                    color: #666;
+                }
+                <!-- .duration {
+                    text-align: center;
+                    padding-top: 15px;
+                    color: #666;
+                    font-size: 0.9rem;
+                    position: relative;
+                }
+                .duration:before, .duration:after {
+                    content: "";
+                    position: absolute;
+                    top: 50%;
+                    width: 45%;
+                    height: 1px;
+                    border-top: 2px dotted #666;
+                }
+                .duration:before {
+                    left: 0;
+                }
+                .duration:after {
+                    right: 0;
+                } -->
+                .price {
+                    color: #28a745;
+                    font-weight: bold;
+                    font-size: 1.2rem;
+                    text-align: center;
+                }
+                .seats-available {
+                    color: #666;
+                    font-size: 0.9rem;
+                    text-align: center;
+                }
+                .select-seats-btn {
+                    width: 100%;
+                    background-color: #ff6b00;
+                    color: white;
+                    border: none;
+                    padding: 8px;
+                    border-radius: 4px;
+                    font-weight: bold;
+                }
+                .select-seats-btn:hover {
+                    background-color: #e05d00;
+                }
+                .divider {
+                    border-top: 1px dashed #ccc;
+                    margin: 10px 0;
+                }
+
+                :root {
+                    --primary-color: #00aaff;
+                    --secondary-color: #2dbf87;
+                    --dark-color: #222;
+                    --light-color: #f8f9fa;
+                    --gray-color: #6c757d;
+                    --light-gray: #e9ecef;
+                    --danger-color: #dc3545;
+                }
+                
+                body {
+                    font-family: 'Poppins', sans-serif;
+                    background-color: #f5f7fa;
+                    color: var(--dark-color);
+                }
+                
+                .bus-card {
+                    background-color: white;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                    overflow: hidden;
+                    margin: 20px auto;
+                    max-width: 900px;
+                    border: none;
+                }
+                
+                .bus-header {
+                    padding: 1.25rem;
+                    border-bottom: 1px solid var(--light-gray);
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                }
+                
+                .bus-info {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    flex-wrap: wrap;
+                }
+                
+                .bus-rating {
+                    background-color: var(--secondary-color);
+                    color: white;
+                    border-radius: 6px;
+                    padding: 0.25rem 0.5rem;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.25rem;
+                }
+                
+                .rating-count {
+                    background-color: rgba(0, 0, 0, 0.1);
+                    border-radius: 4px;
+                    padding: 0.25rem 0.5rem;
+                    margin-left: 0.5rem;
+                }
+                
+                .bus-name {
+                    font-weight: 600;
+                    font-size: 1.25rem;
+                    color: var(--dark-color);
+                    margin: 0;
+                }
+                
+                .bus-type {
+                    font-size: 0.875rem;
+                    color: var(--gray-color);
+                    margin-left: 0.5rem;
+                }
+                
+                .bus-price {
+                    font-weight: 700;
+                    font-size: 1.5rem;
+                    color: var(--dark-color);
+                }
+                
+                .timing-section {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 1.25rem;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                    background-color: rgba(0, 170, 255, 0.05);
+                }
+                
+                .time-block {
+                    text-align: center;
+                    min-width: 90px;
+                }
+                
+                .time {
+                    font-weight: 600;
+                    font-size: 1.25rem;
+                    color: var(--dark-color);
+                    margin-bottom: 0.25rem;
+                }
+                
+                .date {
+                    font-size: 0.875rem;
+                    color: var(--gray-color);
+                }
+                
+                .duration {
+                    background-color: white;
+                    border: 1px solid var(--light-gray);
+                    border-radius: 20px;
+                    padding: 0.5rem 1rem;
+                    font-weight: 600;
+                    color: var(--dark-color);
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+                
+                .duration i {
+                    color: var(--primary-color);
+                }
+                
+                .action-section {
+                    padding: 1rem 1.25rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    border-bottom: 1px solid var(--light-gray);
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+                
+                .view-details {
+                    color: var(--primary-color);
+                    font-weight: 500;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    transition: all 0.3s ease;
+                }
+                
+                .view-details:hover {
+                    color: #0077cc;
+                }
+                
+                .seats-left {
+                    color: var(--danger-color);
+                    font-weight: 500;
+                }
+                
+                .btn-select {
+                    background-color: var(--primary-color);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    padding: 0.5rem 1.5rem;
+                    font-weight: 500;
+                    transition: all 0.3s ease;
+                }
+                
+                .btn-select:hover {
+                    background-color: #0088cc;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(0, 170, 255, 0.2);
+                }
+                
+                .nav-tabs {
+                    border-bottom: none;
+                    padding: 0 1.25rem;
+                    display: flex;
+                    gap: 1.5rem;
+                }
+                
+                .nav-tabs .nav-link {
+                    color: var(--gray-color);
+                    border: none;
+                    padding: 0.75rem 0;
+                    font-weight: 500;
+                    position: relative;
+                }
+                
+                .nav-tabs .nav-link.active {
+                    color: var(--primary-color);
+                    background: transparent;
+                }
+                
+                .nav-tabs .nav-link.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 3px;
+                    background-color: var(--primary-color);
+                    border-radius: 3px 3px 0 0;
+                }
+
+                .nav-tabs, .tab-content {
+                    display: none;
+                }
+                
+                .tab-content {
+                    padding: 1.5rem;
+                }
+                
+                .points-card {
+                    background-color: white;
+                    border-radius: 10px;
+                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+                    padding: 1.25rem;
+                    height: 100%;
+                }
+                
+                .points-title {
+                    font-weight: 600;
+                    margin-bottom: 1rem;
+                    color: var(--dark-color);
+                    font-size: 1.1rem;
+                }
+                
+                .points-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                }
+                
+                .points-list li {
+                    padding: 0.5rem 0;
+                    border-bottom: 1px dashed var(--light-gray);
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .points-list li:last-child {
+                    border-bottom: none;
+                }
+                
+                .point-time {
+                    font-size: 0.875rem;
+                    color: var(--gray-color);
+                    white-space: nowrap;
+                    margin-left: 1rem;
+                }
+                
+                @media (max-width: 768px) {
+                    .bus-header {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    
+                    .timing-section {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    
+                    .duration {
+                        margin: 1rem 0;
+                    }
+                    
+                    .nav-tabs {
+                        overflow-x: auto;
+                        flex-wrap: nowrap;
+                        padding-bottom: 5px;
+                    }
+                    
+                    .points-card {
+                        margin-bottom: 1.5rem;
+                    }
+                }
+                
+                /* Animation */
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                
+                .tab-pane {
+                    animation: fadeIn 0.3s ease-out;
+                }
+                
+                /* Hover effects */
+                .points-list li:hover {
+                    background-color: rgba(0, 170, 255, 0.05);
+                    border-radius: 6px;
+                    padding-left: 0.5rem;
+                    transition: all 0.2s ease;
+                }
+
+                .amenity-card {
+                    padding: 20px;
+                    border: 1px solid #e0e0e0;
+                    border-radius: 10px;
+                    transition: transform 0.3s, box-shadow 0.3s;
+                }
+                
+                .amenity-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                }
+                
+                .amenity-card img {
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                }
+                
+                .amenity-card h5 {
+                    font-size: 1rem;
+                    margin: 0;
+                    color: #333;
+                }
+
+            </style>
+            <div>
+                <div class="banner">
+                    <div class="container">
+                        <div class="row justify-content-center">
+
+                            <h1 class="text-center mb-4 text-white" style="background-color: rgba(0, 0, 0, 0.103); width: fit-content;">Book Bus Tickets</h1>
+                            <div class="col-lg-10">
+
+                                <div class="search-box">
+
+                                    <form method="get" action="/my/bus">
+
+                                        <div class="row g-3">
+                                            <div class="col-md-3">
+                                                <label for="from_point" class="form-label">From</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="fa fa-location-arrow"></i>
+                                                    </span>
+
+                                                    <select class="form-control" id="from_location_id" aria-label="from_location" name="from_location_id" required="">
+                                                        <option></option>
+                                                        <t t-foreach="from_ids or []" t-as="from_id">
+                                                            <option t-att-value="from_id.id" t-att-selected="from_id.id == selected_from">
+                                                                <t t-esc="from_id.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="to_point" class="form-label">To</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="fa fa-location-arrow"></i>
+                                                    </span>
+                                                    <select class="form-control" id="to_location_id" aria-label="to_location" name="to_location_id" required="">
+                                                        <option></option>
+                                                        <t t-foreach="to_ids or []" t-as="to_id">
+                                                            <option t-att-value="to_id.id" t-att-selected="to_id.id == selected_to">
+                                                                <t t-esc="to_id.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label for="journey_date" class="form-label">Date of Journey</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text">
+                                                        <i class="fa fa-calendar"></i>
+                                                    </span>
+                                                    <input type="date" class="form-control" id="journey_date" name="journey_date" required="1" t-att-value="journey_date"></input>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 d-flex align-items-end">
+                                                <button type="submit" class="btn btn-search ">
+                                                    <i class="fa fa-search me-2"></i> Search Buses
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <t t-if="matched_routes">
+                <t t-foreach="matched_routes" t-as="bus">
+                    <div class="container py-4">
+                        <div class="bus-card">
+                            <!-- Header Section -->
+                            <div class="bus-header">
+                                <div class="bus-info">
+                                    <span class="bus-rating">
+                                        <!-- <i class="fas fa-star"></i>  -->
+                                        <t t-esc="bus['bus_type_id']"/>
+                                        <!-- <span class="rating-count">9</span> -->
+                                    </span>
+
+                                    <h2 class="bus-name"><t t-esc="bus.get('journey_label') or bus['route_name']"/></h2>
+                                    <!-- <span class="bus-type"><t t-esc="bus['row_layout']"/></span> -->
+                                </div>
+                                <div class="bus-price"><t t-esc="currency_id"/><t t-esc="bus['total_price']"/></div>
+                            </div>
+                            
+                            <!-- Timing Section -->
+                            <div class="timing-section">
+                                <div class="time-block">
+                                    <div class="time"><t t-esc="float_to_time_str(bus['start_times'])"/></div>
+                                    <div class="date"><t t-esc="formatted_journey_date"/></div>
+                                </div>
+                                
+                                <div class="duration">
+                                    <i class="fa fa-clock-o"></i>
+                                    <span><t t-esc="bus['duration']"/></span>
+                                </div>
+                                
+                                <div class="time-block">
+                                    <div class="time"><t t-esc="float_to_time_str(bus['end_times'])"/></div>
+                                    <div class="date"><t t-esc="formatted_journey_end_date"/></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Section -->
+                            <div class="action-section">
+                                <a href="#" class="view-details">
+                                    View bus details
+                                    <i class="fa fa-chevron-up"></i>
+                                </a>
+                                <div class="seats-left">
+                                    <i class="fa fa-exclamation-circle"></i>
+                                    <t t-if="bus['remaining_seats'] > 0">
+                                        <t t-esc="bus['remaining_seats']"/> seats left
+                                    </t>
+                                    <t t-else="">
+                                        <t t-esc="bus['seat_total']"/> seats left
+                                    </t> 
+                                </div>
+                                <!-- <button class="btn btn-select select-seats-btn">
+                                    <i class="fas fa-chair"></i> Select Seats
+                                </button> -->
+                                <form id="bus_id" method="POST" t-attf-action="/my/bus/#{bus['route_id']}">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" name="journey_date" t-att-value="journey_date"/>
+                                    <input type="hidden" name="select_from_id" t-att-value="selected_from"/>
+                                    <input type="hidden" name="select_to_id" t-att-value="selected_to"/>
+                                    <input type="hidden" name="route_name" t-att-value="bus['route_name']"/>
+                                    <input type="hidden" name="from_point" t-att-value="bus['from_point']"/>
+                                    <input type="hidden" name="to_point" t-att-value="bus['to_point']"/>
+                                    <input type="hidden" name="bus_type_id" t-att-value="bus['bus_type_id']"/>
+                                    <input type="hidden" name="start_time" t-att-value="bus['start_time']"/>
+                                    <input type="hidden" name="end_time" t-att-value="bus['end_time']"/>
+                                    <input type="hidden" name="total_price" t-att-value="bus['total_price']"/>
+
+                                    <button class="select-seats-btn" style="background-color: #03AAFF;">
+                                        <i class="fa fa-chair"></i> Select Seats
+                                    </button>
+
+                                    <!-- <div class="col-md-12">
+                                        <button class="select-seats-btn">Select Seats</button>
+                                    </div> -->
+                                </form>
+                            </div>
+                            
+                            <!-- Tabs Navigation -->
+                             
+                            <!-- <ul class="nav nav-tabs" id="busTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="pickup-tab" data-bs-toggle="tab" data-bs-target="#pickup" type="button" role="tab" aria-controls="pickup" aria-selected="true">
+                                        <i class="fa fa-map-marker me-1"></i> Pick-up &amp; Drop-off
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="image-tab" data-bs-toggle="tab" data-bs-target="#image" type="button" role="tab" aria-controls="image" aria-selected="false">
+                                        <i class="fa fa-picture-o me-1"></i> Image Gallery
+                                        
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="policy-tab" data-bs-toggle="tab" data-bs-target="#policy" type="button" role="tab" aria-controls="policy" aria-selected="false">
+                                        <i class="fa fa-file-text me-1"></i> Cancellation policy
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="amenities-tab" data-bs-toggle="tab" data-bs-target="#amenities" type="button" role="tab" aria-controls="amenities" aria-selected="false">
+                                        <i class="fa fa-weibo me-1"></i> Amenities
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">
+                                        <i class="fa fa-star-half-empty me-1"></i> Reviews
+                                    </button>
+                                </li>
+                            </ul> -->
+                            <ul class="nav nav-tabs" t-attf-id="busTabs_#{bus['route_id']}" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" t-attf-id="pickup-tab-#{bus['route_id']}" data-bs-toggle="tab" t-attf-data-bs-target="#pickup-#{bus['route_id']}" type="button" role="tab" t-attf-aria-controls="pickup-#{bus['route_id']}" aria-selected="true">
+                                        <i class="fa fa-map-marker me-1"></i> Pick-up &amp; Drop-off
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" t-attf-id="image-tab-#{bus['route_id']}" data-bs-toggle="tab" t-attf-data-bs-target="#image-#{bus['route_id']}" type="button" role="tab" t-attf-aria-controls="image-#{bus['route_id']}" aria-selected="false">
+                                        <i class="fa fa-picture-o me-1"></i> Image Gallery
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" t-attf-id="policy-tab-#{bus['route_id']}" data-bs-toggle="tab" t-attf-data-bs-target="#policy-#{bus['route_id']}" type="button" role="tab" t-attf-aria-controls="policy-#{bus['route_id']}" aria-selected="false">
+                                        <i class="fa fa-file-text me-1"></i> Cancellation policy
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" t-attf-id="amenities-tab-#{bus['route_id']}" data-bs-toggle="tab" t-attf-data-bs-target="#amenities-#{bus['route_id']}" type="button" role="tab" t-attf-aria-controls="amenities-#{bus['route_id']}" aria-selected="false">
+                                        <i class="fa fa-weibo me-1"></i> Amenities
+                                    </button>
+                                </li>
+                                <!-- <li class="nav-item" role="presentation">
+                                    <button class="nav-link" t-attf-id="reviews-tab-#{bus['route_id']}" data-bs-toggle="tab" t-attf-data-bs-target="#reviews-#{bus['route_id']}" type="button" role="tab" t-attf-aria-controls="reviews-#{bus['route_id']}" aria-selected="false">
+                                        <i class="fa fa-star-half-empty me-1"></i> Reviews
+                                    </button>
+                                </li> -->
+                            </ul>
+
+                            <div class="tab-content p-0" t-attf-id="busTabsContent_#{bus['route_id']}">
+                                <div class="tab-pane fade show active" t-attf-id="pickup-#{bus['route_id']}" role="tabpanel" t-attf-aria-labelledby="pickup-tab-#{bus['route_id']}">
+                                    <div class="tab-pane fade show active" id="pickup" role="tabpanel" aria-labelledby="pickup-tab">
+                                        <div class="container-fluid p-4">
+                                            <div class="row g-4">
+                                                <div class="col-md-6">
+                                                    <div class="points-card">
+                                                        <h3 class="points-title">
+                                                            <i class="fa fa-location-arrow text-primary me-2"></i> Pick-up Points
+                                                        </h3>
+                                                        <ul class="points-list">
+                                                            <t t-foreach="pick_up_point.dropping_point" t-as="pick_up">
+                                                                <li>
+                                                                    <span><t t-esc="pick_up.name"/></span>
+                                                                    <span class="point-time"><t t-esc="float_to_time_str(bus['start_time'])"/></span>
+                                                                </li>
+                                                            </t>
+                                                            
+                                                        
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="points-card">
+                                                        <h3 class="points-title">
+                                                            <i class="fa fa-dot-circle-o text-danger me-2"></i> Drop-off Points
+                                                        </h3>
+                                                        <ul class="points-list">
+                                                            <t t-foreach="drop_point.dropping_point" t-as="drop">
+                                                            <li>
+                                                                <span><t t-esc="drop.name"/></span>
+                                                                <span class="point-time"><t t-esc="float_to_time_str(bus['end_time'])"/></span>
+                                                            </li>
+                                                            </t>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div class="tab-pane fade" t-attf-id="image-#{bus['route_id']}" role="tabpanel" t-attf-aria-labelledby="image-tab-#{bus['route_id']}">
+                                    <div class="p-4">
+                                        <t t-foreach="bus['bus_image']" t-as="image">
+                                            <img t-att-src="image_data_uri(image.image)"  style="width:49%;"/>
+                                        </t> 
+                                    </div>
+                                </div>
+                            
+                                <div class="tab-pane fade" t-attf-id="policy-#{bus['route_id']}" role="tabpanel" t-attf-aria-labelledby="policy-tab-#{bus['route_id']}">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Cancellation Policy</h4>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i> Cancellation charges may apply based on timing.
+                                        </div>
+                                        <ul class="list-group list-group-flush mb-4">
+                                            <t t-foreach="cancellation_policy" t-as="policy">
+                                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                    <span><t t-esc="policy.policy_html"/></span>
+                                                    <span class="badge bg-success"><t t-esc="policy.name"/></span>
+                                                </li>
+                                            </t>
+                                            
+                                            
+                                        </ul>
+                                        <p class="text-muted small">
+                                            <i class="fas fa-exclamation-triangle me-1"></i> Partial cancellations are allowed.
+                                        </p>
+                                    </div>
+                                </div>
+                            
+                                <div class="tab-pane fade" t-attf-id="amenities-#{bus['route_id']}" role="tabpanel" t-attf-aria-labelledby="amenities-tab-#{bus['route_id']}">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Bus Amenities</h4>
+                                        <div class="row g-3">
+                                            <t t-foreach="bus['bus_amenities']" t-as="amenity">
+
+                                                    <div class="col-6 col-md-4 col-lg-4 mb-4">
+                                                        <div class="amenity-card text-center">
+                                                            <img t-if="amenity.image" 
+                                                                t-att-src="image_data_uri(amenity.image)" 
+                                                                alt="amenity" 
+                                                                class="img-fluid rounded-circle mb-3"/>
+                                                            <div t-else="" 
+                                                                class="img-fluid rounded-circle mb-3 bg-light d-flex align-items-center justify-content-center" 
+                                                                style="width: 100px; height: 100px; margin: 0 auto;">
+                                                                <i class="fa fa-image text-muted fa-2x"></i>
+                                                            </div>
+                                                            <h5><t t-esc="amenity.name"/></h5>
+                                                        </div>
+                                                    </div>
+                                                
+                                            </t>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <!-- <div class="tab-pane fade" t-attf-id="reviews-#{bus['route_id']}" role="tabpanel" t-attf-aria-labelledby="reviews-tab-#{bus['route_id']}">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Customer Reviews</h4>
+                                        <div class="d-flex align-items-center mb-4">
+                                            <div class="display-4 fw-bold me-3">3.7</div>
+                                            <div>
+                                                <div class="star-rating mb-1">
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star-half-empty text-warning"></i>
+                                                    <i class="fa fa-star-o text-warning"></i>
+                                                </div>
+                                                <div class="text-muted small">Based on 9 reviews</div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                </div> -->
+                            </div>
+                            
+                            
+                            <!-- Tab Content -->
+                            <!-- <div class="tab-content p-0" id="busTabsContent">
+                                <div class="tab-pane fade show active" id="pickup" role="tabpanel" aria-labelledby="pickup-tab">
+                                    <div class="container-fluid p-4">
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="points-card">
+                                                    <h3 class="points-title">
+                                                        <i class="fa fa-location-arrow text-primary me-2"></i> Pick-up Points
+                                                    </h3>
+                                                    <ul class="points-list">
+                                                        <t t-foreach="pick_up_point.dropping_point" t-as="pick_up">
+                                                            <li>
+                                                                <span><t t-esc="pick_up.name"/></span>
+                                                                <span class="point-time"><t t-esc="float_to_time_str(bus['start_time'])"/></span>
+                                                            </li>
+                                                        </t>
+                                                        
+                                                    
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="points-card">
+                                                    <h3 class="points-title">
+                                                        <i class="fa fa-dot-circle-o text-danger me-2"></i> Drop-off Points
+                                                    </h3>
+                                                    <ul class="points-list">
+                                                        <t t-foreach="drop_point.dropping_point" t-as="drop">
+                                                        <li>
+                                                            <span><t t-esc="drop.name"/></span>
+                                                            <span class="point-time"><t t-esc="float_to_time_str(bus['end_time'])"/></span>
+                                                        </li>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade" id="image" role="tabpanel" aria-labelledby="image-tab">
+                                    <div class="p-4">
+                                        <t t-foreach="bus_image" t-as="image">
+                                            <img t-att-src="image_data_uri(image.image)"  style="width:49%;"/>
+                                        </t> 
+                                    </div>
+                                </div>
+                                
+                                <div class="tab-pane fade" id="policy" role="tabpanel" aria-labelledby="policy-tab">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Cancellation Policy</h4>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i> Cancellation charges may apply based on timing.
+                                        </div>
+                                        <ul class="list-group list-group-flush mb-4">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>Before 24 hours of departure</span>
+                                                <span class="badge bg-success">Free cancellation</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>6-24 hours before departure</span>
+                                                <span class="badge bg-warning text-dark">20% charges</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>Less than 6 hours before departure</span>
+                                                <span class="badge bg-danger">50% charges</span>
+                                            </li>
+                                        </ul>
+                                        <p class="text-muted small">
+                                            <i class="fas fa-exclamation-triangle me-1"></i> Partial cancellations are not allowed.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="tab-pane fade" id="amenities" role="tabpanel" aria-labelledby="amenities-tab">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Bus Amenities</h4>
+                                        <div class="row g-3">
+                                            <t t-foreach="amenities" t-as="amenity">
+                                                
+                                                    <div class="col-6 col-md-4 col-lg-4 mb-4">
+                                                        <div class="amenity-card text-center">
+                                                            <img t-att-src="image_data_uri(amenity.image)" alt="amenity" class="img-fluid rounded-circle mb-3"></img>
+                                                            <h5><t t-esc="amenity.name"/></h5>
+                                                        </div>
+                                                    </div>
+                                                
+                                            </t>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+                                    <div class="p-4">
+                                        <h4 class="mb-3">Customer Reviews</h4>
+                                        <div class="d-flex align-items-center mb-4">
+                                            <div class="display-4 fw-bold me-3">3.7</div>
+                                            <div>
+                                                <div class="star-rating mb-1">
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star text-warning"></i>
+                                                    <i class="fa fa-star-half-empty text-warning"></i>
+                                                    <i class="fa fa-star-o text-warning"></i>
+                                                </div>
+                                                <div class="text-muted small">Based on 9 reviews</div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </t>
+            </t>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Loop through each bus card
+                    document.querySelectorAll('.bus-card').forEach(busCard => {
+                        const viewDetailsBtn = busCard.querySelector('.view-details');
+                        const tabsSection = busCard.querySelector('.nav-tabs');
+                        const tabsContent = busCard.querySelector('.tab-content');
+                        const icon = viewDetailsBtn.querySelector('i');
+                
+                        // Set initial icon
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                
+                        // Hide tabs by default
+                        tabsSection.style.display = 'none';
+                        tabsContent.style.display = 'none';
+                
+                        // Handle click event
+                        viewDetailsBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                
+                            const isVisible = tabsSection.style.display === 'flex';
+                
+                            tabsSection.style.display = isVisible ? 'none' : 'flex';
+                            tabsContent.style.display = isVisible ? 'none' : 'block';
+                
+                            icon.classList.toggle('fa-chevron-down', isVisible);
+                            icon.classList.toggle('fa-chevron-up', !isVisible);
+                
+                            this.innerHTML = isVisible
+                                ? '<i class="fa fa-chevron-down"></i> View bus details'
+                                : '<i class="fa fa-chevron-up"></i> Hide bus details';
+                        });
+                
+                        // Animate tab content on tab click
+                        const tabLinks = busCard.querySelectorAll('[data-bs-toggle="tab"]');
+                        tabLinks.forEach(link => {
+                            link.addEventListener('click', function () {
+                                const target = busCard.querySelector(this.getAttribute('data-bs-target'));
+                                if (target) {
+                                    target.style.animation = 'none';
+                                    setTimeout(() => {
+                                        target.style.animation = 'fadeIn 0.3s ease-out';
+                                    }, 10);
+                                }
+                            });
+                        });
+                    });
+                });
+             </script>
+                    
+        </t>
+        <!-- <t t-else="">
+        <div class="container mt-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <i class="fa fa-bus fa-2x" style="color: #FF6B6B;"></i> <h4 style="color: #FF6B6B;">No Bus Available</h4>
+                </div>
+            </div>
+        </div>
+    </t> -->
+
+
+
+    <!-- </t> -->
+</template>
+</odoo>

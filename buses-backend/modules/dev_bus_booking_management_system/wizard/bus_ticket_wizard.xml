@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_bus_ticket_wizard_form" model="ir.ui.view">
+        <field name="name">bus.ticket.wizard.form</field>
+        <field name="model">bus.ticket.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Book Bus Ticket">
+                <group>
+                    <group>
+                        <field name="route_id" readonly="1"/>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="email"/>
+                        <field name="phone"/>
+                         <field name="seat_no"/>
+                        <field name="journey_date"/>
+                        <field name="bus_type"/> 
+                        <!-- <field name="selected_seats"/> -->
+                    </group>
+                    <!-- <field name="seat_table_html" readonly="1"/> -->
+                    <!-- <field name="generated_seat_ids" widget="many2many_checkboxes"/>
+                    <field name="seat_preview" readonly="1" nolabel="1"/> -->
+
+                </group>
+                <footer>
+                    <button string="Confirm Booking" type="object" name="action_confirm_booking" context="{
+            'default_route_id': route_id,
+            'default_journey_date': context.get('journey_date')
+        }" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_bus_ticket_book_wizard" model="ir.actions.act_window">
+        <field name="name">Book Bus Ticket</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bus.ticket.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

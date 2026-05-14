@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!--
+    Demo data para Perú: ciudades (bus.point) con paraderos (bus.droping.point)
+    reales, buses de flota + bus.type (en borrador — asigna la plantilla de
+    mapa de asientos en la UI y confirma), y rutas con itinerarios ida/vuelta.
+    noupdate="1" → solo se carga en instalación / primera actualización; no
+    sobrescribe ediciones manuales posteriores.
+  -->
+  <data noupdate="1">
+
+    <!-- ========================================================= -->
+    <!-- PARADEROS (bus.droping.point) - nombres de terminales reales -->
+    <!-- ========================================================= -->
+
+    <!-- Lima -->
+    <record id="dp_pe_lima_plaza_norte" model="bus.droping.point">
+      <field name="name">Plaza Norte</field>
+    </record>
+    <record id="dp_pe_lima_yerbateros" model="bus.droping.point">
+      <field name="name">Terminal Yerbateros</field>
+    </record>
+    <record id="dp_pe_lima_javier_prado" model="bus.droping.point">
+      <field name="name">Terminal Javier Prado</field>
+    </record>
+    <record id="dp_pe_lima_atocongo" model="bus.droping.point">
+      <field name="name">Terminal Atocongo</field>
+    </record>
+
+    <!-- Arequipa -->
+    <record id="dp_pe_arequipa_terrapuerto" model="bus.droping.point">
+      <field name="name">Terrapuerto Arequipa</field>
+    </record>
+    <record id="dp_pe_arequipa_terminal_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Arequipa</field>
+    </record>
+
+    <!-- Trujillo -->
+    <record id="dp_pe_trujillo_terminal" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Trujillo</field>
+    </record>
+    <record id="dp_pe_trujillo_plaza_norte" model="bus.droping.point">
+      <field name="name">Plaza Norte Trujillo</field>
+    </record>
+
+    <!-- Cusco -->
+    <record id="dp_pe_cusco_terminal" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Cusco</field>
+    </record>
+    <record id="dp_pe_cusco_interregional" model="bus.droping.point">
+      <field name="name">Terminal Interregional Cusco</field>
+    </record>
+
+    <!-- Tacna -->
+    <record id="dp_pe_tacna_collasuyo" model="bus.droping.point">
+      <field name="name">Terminal Internacional Collasuyo</field>
+    </record>
+    <record id="dp_pe_tacna_manuel_odria" model="bus.droping.point">
+      <field name="name">Terminal Manuel A. Odría (Nacional)</field>
+    </record>
+    <record id="dp_pe_tacna_bolognesi" model="bus.droping.point">
+      <field name="name">Terminal Bolognesi</field>
+    </record>
+
+    <!-- Moquegua -->
+    <record id="dp_pe_moquegua_centro" model="bus.droping.point">
+      <field name="name">Terminal Moquegua Centro</field>
+    </record>
+    <record id="dp_pe_moquegua_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Moquegua</field>
+    </record>
+
+    <!-- Ica -->
+    <record id="dp_pe_ica_soyuz" model="bus.droping.point">
+      <field name="name">Terminal Soyuz Ica</field>
+    </record>
+    <record id="dp_pe_ica_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Ica</field>
+    </record>
+
+    <!-- Chiclayo -->
+    <record id="dp_pe_chiclayo_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Chiclayo</field>
+    </record>
+    <record id="dp_pe_chiclayo_epsel" model="bus.droping.point">
+      <field name="name">Terminal Epsel Chiclayo</field>
+    </record>
+
+    <!-- Piura -->
+    <record id="dp_pe_piura_gechisa" model="bus.droping.point">
+      <field name="name">Terminal Gechisa Piura</field>
+    </record>
+    <record id="dp_pe_piura_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Piura</field>
+    </record>
+
+    <!-- Puno -->
+    <record id="dp_pe_puno_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Puno</field>
+    </record>
+    <record id="dp_pe_puno_zonal" model="bus.droping.point">
+      <field name="name">Terminal Zonal Puno</field>
+    </record>
+
+    <!-- Huancayo -->
+    <record id="dp_pe_huancayo_terrestre" model="bus.droping.point">
+      <field name="name">Terminal Terrestre Huancayo</field>
+    </record>
+
+    <!-- Ayacucho -->
+    <record id="dp_pe_ayacucho_libertadores" model="bus.droping.point">
+      <field name="name">Terminal Libertadores Ayacucho</field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- CIUDADES (bus.point) con sus paraderos asociados -->
+    <!-- ========================================================= -->
+
+    <record id="bp_pe_lima" model="bus.point">
+      <field name="name">Lima</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_lima_plaza_norte'),
+        ref('dp_pe_lima_yerbateros'),
+        ref('dp_pe_lima_javier_prado'),
+        ref('dp_pe_lima_atocongo'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_arequipa" model="bus.point">
+      <field name="name">Arequipa</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_arequipa_terrapuerto'),
+        ref('dp_pe_arequipa_terminal_terrestre'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_trujillo" model="bus.point">
+      <field name="name">Trujillo</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_trujillo_terminal'),
+        ref('dp_pe_trujillo_plaza_norte'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_cusco" model="bus.point">
+      <field name="name">Cusco</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_cusco_terminal'),
+        ref('dp_pe_cusco_interregional'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_tacna" model="bus.point">
+      <field name="name">Tacna</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_tacna_collasuyo'),
+        ref('dp_pe_tacna_manuel_odria'),
+        ref('dp_pe_tacna_bolognesi'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_moquegua" model="bus.point">
+      <field name="name">Moquegua</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_moquegua_centro'),
+        ref('dp_pe_moquegua_terrestre'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_ica" model="bus.point">
+      <field name="name">Ica</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_ica_soyuz'),
+        ref('dp_pe_ica_terrestre'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_chiclayo" model="bus.point">
+      <field name="name">Chiclayo</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_chiclayo_terrestre'),
+        ref('dp_pe_chiclayo_epsel'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_piura" model="bus.point">
+      <field name="name">Piura</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_piura_gechisa'),
+        ref('dp_pe_piura_terrestre'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_puno" model="bus.point">
+      <field name="name">Puno</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_puno_terrestre'),
+        ref('dp_pe_puno_zonal'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_huancayo" model="bus.point">
+      <field name="name">Huancayo</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_huancayo_terrestre'),
+      ])]"/>
+    </record>
+
+    <record id="bp_pe_ayacucho" model="bus.point">
+      <field name="name">Ayacucho</field>
+      <field name="dropping_point" eval="[(6, 0, [
+        ref('dp_pe_ayacucho_libertadores'),
+      ])]"/>
+    </record>
+
+
+  </data>
+</odoo>

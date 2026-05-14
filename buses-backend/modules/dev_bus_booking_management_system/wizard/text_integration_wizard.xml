@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="textlocal_wizard_view" model="ir.ui.view">
+        <field name="name">textlocal.wizard.view</field>
+        <field name="model">textlocal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Textlocal SMS">
+                <group>
+                        <field name="name" />
+                        <field name="sms_template_id" />
+                        <field name="message" widget="sms_widget" />
+                        <field name="company_id" invisible="1" />
+                </group>
+                <footer>
+                    <button name="send_message" string="Send Message" type="object" class="btn-primary"/>
+                    or
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+     <record id="action_textlocal_wizard" model="ir.actions.act_window">
+        <field name="name">Textlocal SMS</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">textlocal.wizard</field>
+    	<field name="view_id" ref="textlocal_wizard_view"/>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+    </record>
+</odoo>

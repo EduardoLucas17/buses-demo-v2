@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking Management System | Odoo Apps</title>
+    <meta name="description" content="Bus Booking Management System | Odoo Apps">
+    <meta name="keywords" content="Bus Booking Management System | Odoo Apps">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <!-- heading & description -->
+        <section id="dev_intro" class="mt-2">
+            <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                <div class="card-body text-center mt-3">
+                    <h2 class="card-title" style="color: #015d65;">
+                        Bus Booking Management System in Odoo
+                    </h2>
+                    <img src="images/seprator.png" alt="seprator" width=250 />
+                    <p class="card-text description mt-2"
+                        style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px; text-align: justify;">
+                        In Odoo a Bus Booking Management System where portal users can book buses based on their
+                        selected route, bus type, and preferred date and time. Only buses matching the selected criteria
+                        are loaded, and users can select seats that are available; already booked seats are disabled and
+                        displayed in a different color. The seat status is visually represented—booked seats, available
+                        seats, and selected seats all have distinct colors. For every selected seat, passenger details
+                        must be entered before proceeding. Once the booking is confirmed and the payment is successfully
+                        completed, the trip is marked as confirmed. At that point, a downloadable ticket is generated,
+                        and booking confirmation is sent to the passenger via email, SMS, and WhatsApp, based on the
+                        configured messaging settings. If a trip does not already exist for the selected route and date,
+                        a new trip is automatically created; otherwise, the booking is linked to the existing trip.
+                        After payment, a record is saved in the payment logs. This entire booking flow also works
+                        through the admin dashboard, where the route and date selection dynamically loads matching
+                        buses, and only unbooked seats can be selected. Upon booking confirmation, passenger details are
+                        required, notifications are sent, entries are created in both the trip and payment records, and
+                        users can print or email tickets. Additionally, tickets can be canceled based on the ticket
+                        number, and detailed reports can be generated to track seat bookings by route.
+
+
+                    </p>
+
+                    <div class="row my-3 text-center">
+                        <div class="col">
+                            <span class='btn btn-primary'
+                                style="position: relative; overflow: hidden; border: 1px solid transparent; padding: .375rem .75rem; font-size: 1rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65; border-color: #015d65;">
+                                <i class='fa fa-check'></i>
+                                <span>Community</span>
+                            </span>
+                            <span class='btn btn-primary'
+                                style="position: relative; overflow: hidden; border: 1px solid transparent; padding: .375rem .75rem; font-size: 1rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65; border-color: #015d65;">
+                                <i class='fa fa-check'></i>
+                                <span>Enterprise</span>
+                            </span>
+                            <span class='btn btn-primary'
+                                style="position: relative; overflow: hidden; border: 1px solid transparent; padding: .375rem .75rem; font-size: 1rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65; border-color: #015d65;">
+                                <i class='fa fa-check'></i>
+                                <span>Odoo.sh</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- related modules  -->
+
+        <section id="dev_features" class="mt-5">
+            <div class="text-center">
+                <p class="mb-0" style="color: #015d65; font-weight: 600; font-size: 25px;">FEATURES</p>
+                <img src="images/seprator.png" alt="seprator" width=150 />
+            </div>
+            <div class="row">
+                <div class="col-12 col-lg-6">
+                    <ul class="list-unstyled">
+
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/6065481.png" alt="dashboard-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;">Cabin Officer Dashboard</h4>
+                                    <p class="mb-0">
+                                        In the booking dashboard, when I select the start point, end point, and date,
+                                        the available routes and buses are loaded. After selecting a bus, its seat
+                                        layout is displayed with options for available, booked, and selected seats. From
+                                        there, I can proceed with the booking
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/13330944.png" alt="team-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;"> Bus Booking Website </h4>
+                                    <p class="mb-0">
+                                        On the booking website, when I select the start point, end point, and date, the
+                                        buses available for that route are loaded. After selecting a bus, its seat
+                                        layout is displayed, showing available, booked, and selected seats — and I can
+                                        proceed to book directly from there
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+
+
+
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/forbidden.png" alt="sign-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;">Booking Cancellation</h4>
+                                    <p class="mb-0">
+                                        Users can cancel their bus booking by entering their ticket number. Once
+                                        verified, the system processes the cancellation, sends a confirmation via email
+                                        (and optionally via SMS or WhatsApp), and immediately marks the canceled seats
+                                        as available for the same trip. The seat layout updates in real time, and any
+                                        applicable cancellation policy (like charges or time limits) is applied and
+                                        shown to the user. This ensures smooth and efficient seat management.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <ul class="list-unstyled">
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/4599281.png" alt="email-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;"> Bus Booking Trip</h4>
+                                    <p class="mb-0">
+                                        Easily book bus trips by selecting your route, date, and preferred bus. View
+                                        real-time seat availability and confirm your booking.
+
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/work-process.png" alt="time-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;">Bus Booking Configuration</h4>
+                                    <p class="mb-0">
+                                        You can configure routes, start and end points, fleet details, cancellation
+                                        policies, and onboard amenities. Define bus types, seat layouts, and timings
+                                        with full flexibility.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/whatsapp.png" alt="sign-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;">SMS/Mail and whatsapp Configuration</h4>
+                                    <p class="mb-0">
+                                        Passengers receive their ticket and booking confirmation via SMS, email, and
+                                        WhatsApp, so they are immediately informed of their booking details
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+
+
+
+                        <li class="shadow-lg rounded"
+                            style="padding:20px; margin-bottom:20px; display:block; border-radius:0.25rem">
+                            <div class="row">
+                                <div class="col-md-2 col-12">
+                                    <img src="images/icons/document.png" alt="notification-icon" style="height:85px;" />
+                                </div>
+                                <div class="col-md-10 col-12">
+                                    <h4 style="color: #015d65;">Bus Booking Reporting<sup></sup> </h4>
+                                    <p class="mb-0">
+                                        In the reporting section, when a route and date are selected, the report
+                                        displays details of all trips for that route on the selected date
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- tabs -->
+        <section id="tabs" class="mt-5">
+            <ul class="nav nav-tabs justify-content-center pb-2" role="tablist">
+                <li class="nav-item rounded mx-1"
+                    style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px;">
+                    <a class="nav-link active rounded"
+                        style="color:#015d65;cursor: pointer; border: 1px solid #015d65 !important; padding: 10px 20px; display: block; text-decoration: none;"
+                        data-bs-toggle="tab" type="button" href="#Configurations">
+                        Setup
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style="cursor: pointer; text-decoration: none;  background-color: #d4f2f5; font-weight: 600; font-size: 14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65;cursor: pointer; border: 1px solid #015d65 !important; padding: 10px 20px; display: block; text-decoration: none;"
+                        data-bs-toggle="tab" type="button" href="#Release">
+                        Releases
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65; cursor: pointer; border: 1px solid #015d65 !important; padding: 10px 20px; display: block; text-decoration: none;"
+                        data-bs-toggle="tab" type="button" href="#faqs">
+                        FAQs
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style=" cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65; cursor: pointer; border: 1px solid #015d65 !important; padding: 10px 20px; display: block; text-decoration: none;"
+                        data-bs-toggle="tab" type="button" href="#support">
+                        Support
+                    </a>
+                </li>
+            </ul>
+            <!-- demo videos  -->
+
+            <section id="dev_related_apps_videos" class="mt-4">
+                <div class="text-center">
+                    <h3 class="mb-0" style="color: #015d65;">Demo Videos</h3>
+                    <img src="images/seprator.png" alt="seprator" width=200 />
+                </div>
+                <div class="row g-2 mt-1">
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=KHVDzrIJxbM/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow  d-flex "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex;">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Bus Booking website </h6>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=i70DJlUT8Z0/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex;">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Cabin Officer Dashboard </h6>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=wXSrR-k4bXo/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex;">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Bus Booking Trip</h6>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="row g-2 mt-1">
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=5Bu5dKc2Kbc/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex; ">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Booking Cancellation</h6>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=kjtYbXYWS9c/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex; ">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    SMS , eMail and whatsapp
+                                </h6>
+                            </div>
+                        </a>
+                    </div>
+
+
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=Xf4NhHdeZdM/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow"
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex; ">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Bus Booking Reporting</h6>
+
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-lg-4 col-sm-4 col-12">
+                        <a href="https://www.youtube.com/watch?v=XwLOhfEUW4w/" target="_blank"
+                            style="text-decoration:none;">
+                            <div class="box p-3 shadow "
+                                style="margin-bottom: 0px; background-color: #015d65; border-radius: 0.25rem; padding: 1rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); display: flex; ">
+                                <span class="fa fa-play"
+                                    style="font-size: 20px; color: aliceblue; margin-right: 8px;margin-left: 10px;"></span>
+                                <h6 class="mb-0 font-weight-bold mr-2"
+                                    style="color: aliceblue; font-family: sans-serif; ">
+                                    Bus Booking Configuration </h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+
+            </section>
+
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="Configurations" role="tabpanel">
+                    <section id="dev_configuration" style="margin-top: 20px;">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <ul class="nav nav-tabs " role="tablist"
+                                    style="padding-bottom: 10px; background-color: transparent; display:block;">
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link active rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab1">
+                                            Bus Booking Website
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab2">
+                                            Cabin Officer Dashboard
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab3">
+                                            Bus Booking Trip
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab4">
+                                            Booking Cancellation
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab5">
+                                            SMS , eMail and whatsapp
+                                        </span>
+                                    </li>
+
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab7">
+                                            Bus Booking Reporting
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor: pointer; text-decoration: none; background-color: #d4f2f5; font-weight: 600; font-size: 14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor: pointer; border: 1px solid #015d65; padding: 10px 20px; display: block; text-decoration: none;"
+                                            data-bs-toggle="tab" href="#subtab8">
+                                            Bus Booking Configuration
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!------aindex 1------>
+                            <div class="col-md-9">
+                                <div class="tab-content" style="background-color: transparent;padding-bottom: 30px;">
+                                    <!--------newindex 1----->
+                                    <div id="subtab1" class="tab-pane active">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Bus Booking Website
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    On the booking website, when the user selects the start point, end
+                                                    point, and date, available buses for that route are loaded. After
+                                                    choosing a bus, the seat layout appears, showing available, booked,
+                                                    and selected seats.
+
+                                                    Users can select seats and must fill in passenger details for each.
+                                                    Once confirmed and payment is done, a ticket is generated, and
+                                                    confirmation is sent via SMS, email, and WhatsApp. The booking is
+                                                    recorded, and if no trip exists for that date and route, a new trip
+                                                    is automatically created.
+                                                    <br />
+                                                    <br />
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Dynamic Route and Bus Loading
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Passenger-wise Detail Entry
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Ticket Download Option
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Confirmation sent via Email, SMS, and WhatsApp
+                                                        </span>
+                                                    </li>
+
+                                                </ul>
+                                                </p>
+                                                <hr>
+                                                <!-------------------Screen Short----------- -->
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Bus Booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus1.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Choose Bus For Seat Booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus2.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Choose Seat and fill the passenger details form
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus3.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Payment
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus4.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Booking in seat Boking state : Inprogress
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus5.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+
+                                                            Ticket
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus6.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus7.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Booking in seat Boking state : Confirm
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus8.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Payment
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus9.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Sens SMS to the passenger
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus10.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Boooking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus11.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Bus Booking Website
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus12.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+
+
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!----------new index 2------->
+                                    <div id="subtab2" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Cabin Officer Dashboard
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    On the Cabin Officer Dashboard, users first select the start point,
+                                                    end point, and journey date. Based on this, the system loads all
+                                                    available buses and routes for that day, showing key details like
+                                                    bus name, timings, fare, seat availability, and amenities.
+
+                                                    Clicking on a bus shows its seat layout, with color-coded seats:
+                                                    green (available), red/grey (booked), and blue (selected). Users can
+                                                    easily choose their seats, view fare, and proceed to enter passenger
+                                                    details.
+
+                                                    After seat selection and filling in details, users can confirm
+                                                    booking. A ticket is generated with all info (bus name, seat
+                                                    numbers, timing, etc.) and sent via email, SMS, or WhatsApp. The
+                                                    process is fast, user-friendly, and fully interactive.
+
+
+
+                                                    <br><br>
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Route-based Bus Filtering
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Instant Booking Confirmation
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Ticket Delivery via Email, SMS, or WhatsApp
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Real-time Bus Listings
+
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Multi-passenger Details Entry per seat
+
+                                                        </span>
+                                                    </li>
+                                                </ul>
+                                                </p>
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Cabin Officer Dashboard
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus13.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Passenger detail
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus14.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Passenger detail
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus32.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Payment
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus37.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Send SMS to the Passenger
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus39.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <!----------new index 3------->
+                                    <div id="subtab3" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Bus Booking Trip
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    Users can quickly book bus trips by selecting their start point,
+                                                    destination, and journey date. The system then displays a list of
+                                                    active trips for that day, with real-time seat availability.
+
+                                                    Each trip is tied to a specific bus and route, showing a seat layout
+                                                    where: Available,Booked,Selected
+
+                                                    After selecting seats, users fill in passenger details and confirm
+                                                    the booking.
+
+                                                    Once booked:
+
+                                                    A ticket is generated with complete trip and passenger info.
+
+                                                    The ticket can be printed or sent via WhatsApp, SMS, or Email.
+
+                                                    Admins can also print trip reports showing seat bookings and
+                                                    passenger lists.
+                                                    <br><br>
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Search trips by route and date
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Dynamic trip generation
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Send ticket via Email
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Print ticket & trip-wise booking reports</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Real-time booking and seat status tracking
+                                                        </span>
+                                                    </li>
+
+                                                </ul>
+                                                </p>
+
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus16.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Send email to the passenger
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus40.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Print Ticket
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus41.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            List view of Trip Booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus17.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            List View of seat Booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus18.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Print Trip Information
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus35.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Report : Trip wise booking Information
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus36.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <!----------new index 4 ------->
+                                    <div id="subtab4" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Ticket Cancellation
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    Users can easily cancel their bus booking by entering their ticket
+                                                    number in the cancellation section. Once the ticket number is
+                                                    verified, the system checks the booking status and allows the
+                                                    cancellation to proceed. After a successful cancellation, a
+                                                    confirmation message is sent to the user via email, and optionally
+                                                    through SMS or WhatsApp. The canceled seats instantly become
+                                                    available again for the same trip and route, allowing others to book
+                                                    them in real time. The seat layout is automatically updated to
+                                                    reflect this change, with the seats shown as available (usually in
+                                                    green). If a cancellation policy is in place—such as deduction
+                                                    charges or time limits—it is applied and shown to the user during
+                                                    the cancellation process. This ensures efficient seat management and
+                                                    a smooth experience for both users and operators.
+                                                    <br><br>
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Ticket Number-Based Cancellation
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Cancellation confirmation is sent via email, with
+                                                            optional SMS or WhatsApp alerts.
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Canceled seats instantly become available for others to
+                                                            book.
+                                                        </span>
+                                                    </li>
+                                                </ul>
+                                                </p>
+
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Booking View
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus19.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Cancel Ticket Based on ticekt Number
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus21.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Cancel Ticket Mail send to the passenger
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus38.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+
+                                                    </div>
+
+
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Trip Booking View
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus22.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div><br>
+
+                                                    </div>
+
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Cancel Seat Available for booking
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus23.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Cancelled Ticket History
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus42.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!----------new index 5 ------->
+                                    <div id="subtab5" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    SMS , eMail and whatsapp
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    he system allows you to automatically send booking information to
+                                                    passengers through SMS, WhatsApp, and Email, based on the configured
+                                                    communication preferences. As soon as a booking is confirmed, the
+                                                    system checks the configured settings and sends the ticket details
+                                                    accordingly.
+
+                                                    This includes important information such as passenger name, bus
+                                                    name, route, travel date and time, seat numbers, and ticket number.
+                                                    The message format is fully customizable and can be tailored to
+                                                    match your business needs. Whether the message is to be sent via
+                                                    email, SMS, WhatsApp, or a combination, the system handles it
+                                                    automatically based on your setup.
+
+
+
+                                                    <br><br>
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Choose to send booking info via SMS, WhatsApp, Email, or
+                                                            all three.
+
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Messages are sent automatically after booking
+                                                            confirmation, without manual effort.
+
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Messages include bus name, route, seat numbers, travel
+                                                            date/time, and ticket number.
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Passengers receive their booking details instantly
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Integrated with popular SMS gateways, WhatsApp APIs, and
+                                                            email servers.
+                                                        </span>
+                                                    </li>
+
+                                                </ul>
+                                                </p>
+
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Whatapp configuration
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus43.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Send Ticket details via Whatapp to the passenger
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus44.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Email Configuration
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus45.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Send Ticket Details via eMail
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus46.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            TextLocal Configuration
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus47.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Send Ticket Details via SMS
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus48.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <!----------new index 7------->
+                                    <div id="subtab7" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Reporting
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    In the bus booking system, you can generate and print detailed
+                                                    booking reports based on selected routes and dates. When the user
+                                                    selects a specific start point, end point, and journey date, the
+                                                    system fetches all the trips scheduled for that route on the
+                                                    selected day. It then compiles a report that includes all booked
+                                                    seats, along with passenger details like name, contact, seat number,
+                                                    and ticket number.
+
+                                                    This report is particularly useful for conductors or on-ground
+                                                    staff, as it provides a complete list of passengers for each route
+                                                    and trip, ensuring smooth boarding and verification. The report is
+                                                    formatted clearly, grouped route and date-wise, and can be printed
+                                                    directly from the system.
+
+                                                    This functionality helps improve coordination, enables better
+                                                    passenger management, and ensures every trip is backed by a clear,
+                                                    route-specific manifest that can be handed over to the conductor for
+                                                    confirmation.
+                                                    <br><br>
+                                                    <b>Main Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Route & Date-Based Filtering</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Includes full details like passenger names, seat numbers,
+                                                            ticket numbers, and contact info.
+
+
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Reports are clearly organized route-wise and trip-wise for
+                                                            easy review and printing.
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Reports are available in a clean, printable layout, ready
+                                                            to be handed over to conductors or staff.
+                                                        </span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Easily accessible from the admin panel
+                                                        </span>
+                                                    </li>
+
+                                                </ul>
+                                                </p>
+
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Route Trip Information
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus33.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Report : Route Trip Information
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus34.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!----------new index 8------->
+                                    <div id="subtab8" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color: #015d65; font-size: 25px; font-weight: 500;">
+                                                    Bus Booking Configuration
+                                                </p>
+                                                <p class="card-text description mt-2"
+                                                    style="color: #5a5a5a; font-size: 18px; letter-spacing: 0.6px; text-align: justify;">
+                                                    You can configure routes, start and end points, fleet details,
+                                                    cancellation policies, and onboard amenities. Define bus types, seat
+                                                    layouts, and timings with full flexibility.
+
+                                                    <br><br>
+                                                    <b>Key Features:</b>
+                                                <ul
+                                                    style="text-align: start !important; color: #5a5a5a; letter-spacing: 0.6px; padding-left: 15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Define and manage routes with clear start and end points
+                                                            for each journey.</span>
+
+
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Maintain a complete record of bus fleet, including bus
+                                                            name, number, capacity, and other specifications.
+                                                        </span>
+
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Configure custom seat layouts per bus type (e.g., 2+2,
+                                                            2+3,etc..) for accurate seat</span>
+
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Define custom cancellation rules, such as time-based
+                                                            restrictions and refund deductions
+
+                                                        </span>
+
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Add and manage amenities like Wi-Fi, charging ports,
+                                                            water bottles, blankets, etc., to enhance user experience.
+
+                                                        </span>
+
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding: 3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span> Centralized, admin-friendly interface to configure all
+                                                            operational elements.
+
+
+                                                        </span>
+
+                                                    </li>
+
+
+                                                </ul>
+                                                </p>
+
+                                                <hr>
+                                                <section id="screenshot" class="text-center"
+                                                    style="background-color: transparent;">
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Whatapp,SMS and Email Configuration
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus24.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Bus Amenities
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus25.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Bus Types
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus26.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Bus Points
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus27.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Whatapp Template
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus28.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Fleet(Bus) vehicles
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus29.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Cancellation Policy
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus30.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Route set up
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus31.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p style="font-size: 30px; margin: auto; letter-spacing: .5px">
+                                                            Configuration : Route set up form view
+                                                        </p>
+
+                                                        <div class="col-md-12">
+                                                            <img class="img-responsive rounded shadow-lg"
+                                                                src="screens/bus49.png"
+                                                                alt="Helpdesk Management Workflow" style="width:100%">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    </section>
+
+                </div>
+
+
+                <div class="tab-pane fade" id="Release" role="tabpanel">
+                    <section id="release" class="mt-2">
+                        <div class="shadow-lg rounded bg-white" style="padding:20px; margin-bottom:15px">
+                            <h4
+                                style="font-size:16px; margin:0; color:#212121; text-decoration:none; font-weight:600; letter-spacing:1px; display:block">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>Version 1.0</span> | <span style="color:#015d65">Released on : 13<sup>th</sup>
+                                    July 2025</span>
+                            </h4>
+                            <div style="font-size:16px; padding-left:32px; color:#555; margin:0; padding-top:15px">
+                                <div style="font-weight:normal" class="d-flex align-items-center">
+                                    <span class="fa fa-arrow-right"
+                                        style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                    <span style="vertical-align:middle; font-size:17px; font-weight: 600; ">
+                                        Initial Release.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="tab-pane fade" id="faqs" role="tabpanel">
+                    <section id="faq">
+                        <ul class="list-unstyled">
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Is this app compatible with Odoo Enterprise?</b>
+                                </span>
+                                <br>
+                                <ul style="color: black; font-size: 16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, our app works with Odoo Enterprise as well as
+                                            Community.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>If need of customization in this app, How can i contact ?</b>
+                                </span>
+                                <br>
+                                <ul style="color: black; font-size: 16px;">
+                                    <li>
+                                        <span class="pl-4">Please contact us on <b>odoo@devintellecs.com</b></span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do i get free support?</b>
+                                </span>
+                                <br>
+                                <ul style="color: black; font-size: 16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, you will get free support for 90days.</b></span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do i get free updates?</b>
+                                </span>
+                                <br>
+                                <ul style="color: black; font-size: 16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, you will get free updates for lifetime.</b></span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do i have to buy this module for each version ?</b>
+                                </span>
+                                <br>
+                                <ul style="color: black; font-size: 16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, you have to buy this module for each version.</b></span>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="tab-pane fade" id="support" role="tabpanel">
+                    <section id="support" class="mt-4">
+                        <div class="text-center">
+                            <h3 class="mb-0" style="color: #015d65;">Support</h3>
+                            <img src="images/seprator.png" alt="seprator" width=150 />
+                        </div>
+                        <div class="product-card shadow-lg p-2" style="border-radius: 14px;">
+                            <div class="row">
+                                <div class="col-lg-2 col-sm-12 text-center">
+                                    <img src="images/tube.png" alt="support" height=100>
+                                </div>
+                                <div class="col-lg-10 col-sm-12 pt-3" style="font-size: 20px; font-weight: 400;">
+                                    DevIntelle will provide FREE 90 days support for any doubt, queries, and bug fixing
+                                    (excluding
+                                    data recovery) or any
+                                    type of issues related to this app. This is applicable from the date of purchase.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- whyus  -->
+        <section id="whyus" class="mt-5">
+            <div class="text-center">
+                <h3 class="mb-0" style="color: #015d65;">Why Us?</h3>
+                <img src="images/seprator.png" alt="seprator" width=120 />
+            </div>
+            <div class="shadow-lg p-3" style="border-radius: 14px;">
+                <div class="row mt-3">
+                    <div class="col-lg-4 col-md-12 col-sm-12 text-center my-auto">
+                        <img src='images/logo.png' alt='logo' style="width: 250px;">
+                    </div>
+                    <div class="col-lg-8 col-md-12 col-sm-12 mt-1"
+                        style="font-size: 20px; font-weight: 400; color: #364546; text-align: justify !important;">
+                        DevIntelle Consulting Services Pvt Ltd is an Odoo service provider India/USA based
+                        consulting
+                        company with <b>12+ years of experience</b>. We provide a wide range of services, including
+                        implementation, customization, migration, support, and training. Devintellecs experienced
+                        team
+                        of Odoo can help you get the most out of your Odoo ERP system and achieve your business
+                        goals.
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-lg-6 col-12 d-flex justify-content-lg-end justify-content-center">
+                        <a href="https://apps.odoo.com/apps/modules/browse?author=DevIntelle%20Consulting%20Service%20Pvt.Ltd"
+                            style="text-decoration: none;">
+                            <span class='btn btn-primary px-5 py-3 ml-auto'
+                                style="position: relative; overflow: hidden; border: 1px solid transparent; font-size: 1.3rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65;border-color: #015d65;"><i
+                                    class='fa fa-cube' style="padding-right: 9px;"></i>More Apps</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-6 col-12 d-flex justify-content-lg-start justify-content-center mt-lg-0 mt-3">
+                        <a href="mailto:odoo@devintellecs.com" style="text-decoration: none;">
+                            <span class='btn btn-primary py-3 px-5'
+                                style="position: relative; overflow: hidden; border: 1px solid transparent; font-size: 1.3rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65;border-color: #015d65;"><i
+                                    class='fa fa-desktop' style="padding-right: 9px;"></i>Ask for Demo</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- app you like  -->
+        <section id="dev_similarapps" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">You May Also Like</h3>
+                <img src="images/seprator.png" alt="seprator" width=230 />
+            </div>
+            <div class="row my-3">
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_history/" target="_blank">
+                        <img src="banners/dev_purchase_history.png" alt="Product Purchase History" width="320"
+                            style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_order_status/" target="_blank">
+                        <img src="banners/dev_purchase_order_status.png" alt="Purchase Order Status" width="320"
+                            style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_odoo_purchase_report_bundle/" target="_blank">
+                        <img src="banners/dev_odoo_purchase_report_bundle.png" alt="All in One Purchase Reports"
+                            width="320" style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_pricelist/" target="_blank">
+                        <img src="banners/dev_purchase_pricelist.png" alt="Purchase Pricelist" width="320"
+                            style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_shipment_by_date/" target="_blank">
+                        <img src="banners/dev_purchase_shipment_by_date.png" alt="Purchase Shipment By Dates"
+                            width="320" style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 text-center mb-2">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_revision/" target="_blank">
+                        <img src="banners/dev_purchase_revision.png" alt="Purchase Revision Number" width="320"
+                            style="border: solid 1px #12757e;">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- most Demandend apps  -->
+        <section id="dev_demandedapps" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">Most Demandend Apps</h3>
+                <img src="images/seprator.png" alt="seprator" width=230 />
+            </div>
+            <div class="row my-3">
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_picking_cancel/" target="_blank">
+                        <img src="banners/dev_picking_cancel.gif" alt="All in one Cancel" height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_loan_management/" target="_blank">
+                        <img src="banners/dev_loan_management.gif" alt="Customer / Supplier Loan Management"
+                            height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_customer_credit_limit/" target="_blank">
+                        <img src="banners/dev_customer_credit_limit.gif" alt="Customer Credit Limit" height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_inventory_ageing_report/" target="_blank">
+                        <img src="banners/dev_inventory_ageing_report.gif" alt="Stock Inventory Aging Report PDF/Excel"
+                            height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_hr_loan/" target="_blank">
+                        <img src="banners/dev_hr_loan.gif" alt="Employee Loan Management" height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_export_excel/" target="_blank">
+                        <img src="banners/dev_export_excel.gif"
+                            alt="Dynamic / Global Export Excel Report For all Application-xls" height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_customer_account_statement/" target="_blank">
+                        <img src="banners/dev_customer_account_statement.gif" alt="Customer Statement & Aging"
+                            height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_purchase_down_payment/" target="_blank">
+                        <img src="banners/dev_purchase_down_payment.gif" alt="Purchase Advance Payment" height="180">
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-2 text-center">
+                    <a href="https://apps.odoo.com/apps/modules/16.0/dev_invoice_multi_payment/" target="_blank">
+                        <img src="banners/dev_invoice_multi_payment.gif" alt="Multiple Invoice Payment" height="180">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- services  -->
+
+        <section id="services" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">Devintelle Odoo Services</h3>
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="row mt-3">
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #0090e9; background-color:#d1edff; width:90%; margin:auto;">
+                            <span class="fa fa-cloud-upload" style="font-size:40px; color:#0090e9"></span> <br>
+                            <span> Odoo Implementation </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #6bcf00; background-color:#ecfcda; width:90%; margin:auto;">
+                            <span class="fa fa-gear" style="font-size:40px; color:#6bcf00"></span> <br>
+                            <span> Odoo Customization </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #e90065; background-color:#ffcde3; width:90%; margin:auto;">
+                            <span class="fa fa-link" style="font-size:40px; color:#e90065"></span> <br>
+                            <span> Odoo Intergration </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #c3c903; background-color:#feffdd; width:90%; margin:auto;">
+                            <span class="fa fa-rocket" style="font-size:40px; color:#c3c903"></span> <br>
+                            <span> Odoo Migration </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #e96100; background-color:#f9ddc9; width:90%; margin:auto;">
+                            <span class="fa fa-desktop" style="font-size:40px; color:#e96100"></span> <br>
+                            <span> Odoo Training </span>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <a href="#" style="text-decoration: none;">
+                        <div class="shadow-lg rounded btn-lg btn-block p-4 mb-2"
+                            style="font-size:25px; font-weight:bold; color: #03b19f; background-color:#cafffa; width:90%; margin:auto;">
+                            <span class="fa fa-comments" style="font-size:40px; color:#03b19f"></span> <br>
+                            <span> Odoo Support </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer  -->
+        <section id="footer" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">Connect Us</h3>
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="text-center row">
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 d-flex justify-content-center align-items-center mb-2"
+                        style="border-width: 1px;border-style: solid;border-color: #4FCE5D;color: #fff;position: relative; overflow: hidden;text-decoration: none;border-radius: 0px;font-size: 20px;font-weight: bold;width: 100%;background-color: #4FCE5D;border-radius: 0.25rem !important;"
+                        href="https://web.whatsapp.com/send?phone=+918780543446&text=Hi" target="_blank"><span
+                            class="fa fa-whatsapp mr-3" style="font-size: 30px;color: #fff;"></span><span
+                            class="align-middle px-2">+91 87805 43446</span></a>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 d-flex justify-content-center align-items-center mb-2"
+                        style="border-width: 1px;border-style: solid;border-color: #4ca9e3;color: #fff;position: relative; overflow: hidden;text-decoration: none;border-radius: 0px;font-size: 20px;font-weight: bold;width: 100%;background-color: #4ca9e3;border-radius: 0.25rem !important;"
+                        href="skype:devintelle?chat" target="_blank"><span class="fa fa-skype mr-3"
+                            style="font-size: 30px;color: #fff;"></span><span
+                            class="align-middle px-2">@devintelle</span></a>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 d-flex justify-content-center align-items-center mb-2"
+                        style="border-width: 1px;border-style: solid;border-color: #ce493b;color: #fff;position: relative; overflow: hidden;text-decoration: none;border-radius: 0px;font-size: 20px;font-weight: bold;width: 100%;background-color: #ce493b;border-radius: 0.25rem !important;"
+                        href="mailto:odoo@devintellecs.com" target="_blank"><span class="fa fa-envelope mr-3"
+                            style="font-size: 30px;color: #fff;"></span><span
+                            class="align-middle px-2">odoo@devintellecs.com</span></a>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="row mt-4 mb-4">
+                <div class="col-12 text-center">
+                    <img src="images/logo.png" alt="Devintelle Consulting Services" height="100">
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col text-center mt-3">
+                    <a class="mx-2" href="https://www.instagram.com/devintelle_odoo/" target="_blank"><img
+                            src="images/instagram.png" alt="instagram" height="45"></a>
+                    <a class="mx-2" href="https://www.facebook.com/Odoodevintellecs/" target="_blank"><img
+                            src="images/fb.png" alt="facebook" height="45"></a>
+                    <a class="mx-2" href="https://www.youtube.com/channel/UCrmu-T0c8rhMXGuB44bH7gA" target="_blank"><img
+                            src="images/youtube.png" alt="youtube" height="45"></a>
+                    <a class="mx-2" href="https://twitter.com/devintelle" target="_blank"><img src="images/twitter.png"
+                            alt="twitter" height="45" style="border-radius: 5px;"></a>
+                    <a class="mx-2" href="https://www.linkedin.com/in/devintelle-odoo-service-provide-34785b144/"
+                        target="_blank"><img src="images/in.png" alt="linkedin" height="45"></a>
+                    <a class="mx-2" href="https://in.pinterest.com/devintellecs_odoo_expert/" target="_blank"><img
+                            src="images/pinterest.png" alt="pinterest" height="45"></a>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

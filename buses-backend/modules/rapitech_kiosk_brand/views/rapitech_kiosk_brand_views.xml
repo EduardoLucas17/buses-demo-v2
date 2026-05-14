@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_kiosk_brand_list" model="ir.ui.view">
+        <field name="name">rapitech.kiosk.brand.list</field>
+        <field name="model">rapitech.kiosk.brand</field>
+        <field name="arch" type="xml">
+            <list string="Identidad visual del kiosk">
+                <field name="company_id"/>
+                <field name="bot_name"/>
+                <field name="bot_personality"/>
+                <field name="font_display"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rapitech_kiosk_brand_form" model="ir.ui.view">
+        <field name="name">rapitech.kiosk.brand.form</field>
+        <field name="model">rapitech.kiosk.brand</field>
+        <field name="arch" type="xml">
+            <form string="Brand contract kiosk">
+                <header>
+                    <button name="bump_version_action"
+                            type="object"
+                            string="Aplicar al kiosk ahora"
+                            class="btn-primary"
+                            help="Push instantáneo al frontend kiosk sin
+                                  esperar refresh automático. Útil tras
+                                  subir logo nuevo o múltiples cambios."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="company_id"/>
+                        <h1>
+                            <field name="company_id" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Persona del bot">
+                            <field name="bot_name"/>
+                            <field name="bot_voice_locale"/>
+                            <field name="bot_personality"/>
+                        </group>
+                        <group string="Activo">
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group string="Colores de marca (sRGB hex)">
+                        <group>
+                            <field name="color_primary" widget="color"/>
+                            <field name="color_secondary" widget="color"/>
+                            <field name="color_neutral" widget="color"/>
+                        </group>
+                        <group>
+                            <field name="color_tertiary" widget="color"/>
+                            <field name="color_neutral_variant" widget="color"/>
+                            <field name="color_error" widget="color"/>
+                        </group>
+                    </group>
+
+                    <group string="Assets de marca">
+                        <group>
+                            <field name="logo_image" widget="image" options="{'size': [200, 200]}"/>
+                            <field name="favicon_image" widget="image" options="{'size': [64, 64]}"/>
+                        </group>
+                        <group>
+                            <field name="splash_background_color" widget="color"/>
+                        </group>
+                    </group>
+
+                    <group string="Typography">
+                        <field name="font_display"/>
+                    </group>
+
+                    <group string="Densidad táctil (px)">
+                        <group>
+                            <field name="touch_target_min_px"/>
+                        </group>
+                        <group>
+                            <field name="touch_target_primary_px"/>
+                        </group>
+                    </group>
+
+                    <group string="Idle attractor + IA visual">
+                        <group>
+                            <field name="attractor_dim_night"/>
+                            <field name="attractor_idle_seconds"/>
+                        </group>
+                        <group>
+                            <field name="ai_visual_intensity"/>
+                        </group>
+                    </group>
+
+                    <group string="Idiomas">
+                        <field name="languages_enabled" placeholder="es-PE,en-US,qu-PE"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rapitech_kiosk_brand" model="ir.actions.act_window">
+        <field name="name">Identidad visual kiosk</field>
+        <field name="res_model">rapitech.kiosk.brand</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea la identidad visual del kiosk
+            </p>
+            <p>
+                Define nombre del bot, colores de marca, logo, fonts y
+                densidad táctil. El frontend kiosk lo fetchea al boot.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_rapitech_kiosk_brand"
+        name="Identidad kiosk"
+        parent="base.menu_administration"
+        action="action_rapitech_kiosk_brand"
+        sequence="50"/>
+</odoo>

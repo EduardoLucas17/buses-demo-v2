@@ -1,0 +1,326 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="bus_ticket_template_id" name="bus_print_ticket">
+        <t t-call="website.layout">
+        
+        <style>
+            /* Screen styles */
+            .ticket-container {
+                max-width: 500px;
+                margin: 20px auto;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            }
+            .ticket-header {
+                background-color: #ff6b6b;
+                color: white;
+                padding: 15px;
+            }
+            .ticket-body {
+                background-color: white;
+                padding: 20px;
+            }
+            .company-logo {
+                width: 80px;
+                height: auto;
+            }
+            .seat-number {
+                font-size: 22px;
+                <!-- font-weight: bold; -->
+                color: #ff6b6b;
+            }
+            .barcode {
+                font-family: 'Libre Barcode 128', cursive;
+                font-size: 40px;
+                text-align: center;
+                margin-top: 15px;
+            }
+            .ticket-divider {
+                border-top: 2px dashed #ccc;
+                margin: 15px 0;
+                position: relative;
+            }
+            .ticket-divider:after {
+                content: "✂";
+                position: absolute;
+                top: -15px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: white;
+                padding: 0 10px;
+                color: #ccc;
+            }
+            .terms {
+                font-size: 10px;
+                color: #666;
+            }
+            .print-btn-container {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            
+            /* Print styles */
+            <!-- @media print {
+                body {
+                    margin: 0;
+                    padding: 0;
+                    background: white;
+                }
+                .no-print {
+                    display: none !important;
+                }
+                .ticket-container {
+                    max-width: 100%;
+                    margin: 0;
+                    box-shadow: none;
+                    border-radius: 0;
+                    page-break-after: always;
+                    page-break-inside: avoid;
+                }
+                .ticket-header, .ticket-body {
+                    padding: 15px;
+                }
+                /* Ensure colors print correctly */
+                .ticket-header {
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                    background-color: #ff6b6b !important;
+                    color: white !important;
+                }
+                /* Fix for Bootstrap text-muted in print */
+                .text-muted {
+                    color: #6c757d !important;
+                }
+                /* Make sure barcode is visible */
+                .barcode {
+                    font-size: 36px;
+                }
+                /* Remove unnecessary spacing in print */
+                .mb-1, .mb-2, .mb-3, .mb-4, .mb-5 {
+                    margin-bottom: 0.5rem !important;
+                }
+                /* Ensure proper scaling */
+                @page {
+                    size: auto;
+                    margin: 5mm;
+                }
+            } -->
+
+            @media print {
+                /* Hide everything by default */
+                body * {
+                    visibility: hidden;
+                }
+            
+                /* Show only the printable area */
+                #printable, #printable * {
+                    visibility: visible;
+                }
+            
+                /* Position the printable area at the top-left */
+                #printable {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right:0;
+                    bottom:0;
+                }
+
+                body {
+                    margin: 0;
+                    padding: 0;
+                    background: white;
+                }
+                
+                .ticket-container {
+                    max-width: 100%;
+                    margin: 0;
+                    box-shadow: none;
+                    border-radius: 0;
+                    page-break-after: always;
+                    page-break-inside: avoid;
+                }
+                .ticket-header, .ticket-body {
+                    padding: 15px;
+                }
+                
+                /* Ensure colors print correctly */
+                .ticket-header {
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                    background-color: #ff6b6b !important;
+                    color: white !important;
+                }
+                /* Fix for Bootstrap text-muted in print */
+                .text-muted {
+                    color: #6c757d !important;
+                }
+                /* Make sure barcode is visible */
+                .barcode {
+                    font-size: 36px;
+                }
+                /* Remove unnecessary spacing in print */
+                .mb-1, .mb-2, .mb-3, .mb-4, .mb-5 {
+                    margin-bottom: 0.5rem !important;
+                }
+                /* Ensure proper scaling */
+                @page {
+                    size: auto;
+                    margin: 5mm;
+                }
+            }
+        </style>
+        
+        
+        <div class="container mt-3 no-print">
+            <div class="print-btn-container">
+<!--                <button onclick="window.print()" class="btn btn-primary btn-lg">-->
+<!--                    <i class="fa fa-print"></i> Print Ticket-->
+<!--                </button>-->
+                <p class="text-muted mt-2">For best results, use Chrome or Edge browser</p>
+            </div>
+        </div>
+        <div>
+        <div class="container mt-3 " id="printable">
+            <div class="ticket-container">
+                <div class="ticket-header text-center ">
+                    <h2 class="mb-0">BUS-TICKET</h2>
+                </div>
+                
+                <div class="ticket-body">
+                    <!-- <div class="row mb-3">
+                        <div class="col-6">
+                            <img src="https://via.placeholder.com/80x40?text=BusLogo" alt="Bus Company Logo" class="company-logo"></img>
+                        </div>
+                        <div class="col-6 text-end">
+                            <div class="text-muted">Journey Date</div>
+                            <div class="fw-bold"><t t-esc="journey_date"/></div>
+                        </div>
+                    </div> -->
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <img t-att-src="image_data_uri(logo)" alt="Bus Company Logo" class="company-logo" style="width:100px;"></img>
+                        </div>
+                        <div class="col-6 text-end">
+                            <div class="text-muted">Journey Date</div>
+                            <div class="fw-bold"><t t-esc="journey_date"/></div>
+                            <div class="fw-bold" style="color: green;">
+								<t t-esc="abc"/>
+							</div>
+
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">Boarding Point</div>
+                                <div class="fw-bold"><t t-esc="select_from"/></div>
+                                <div class="small text-muted">Time :<t t-esc="start_time"/> </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">Dropping Point</div>
+                                <div class="fw-bold"><t t-esc="select_to"/></div>
+                                <div class="small text-muted">Time :<t t-esc="end_time"/> </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="mb-2">
+                                    <div class="text-muted small">PNR Number</div>
+                                    <div class="seat-number fw-bold"><t t-esc="ticket_number"/></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">Seat No.</div>
+                                <t t-foreach="all_tickets" t-as="seat">
+                                    <span class="seat-number fw-bold"><t t-esc="seat['seat_id']"/></span>,
+                                </t>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">PNR Number</div>
+                                <div class="fw-bold"><t t-esc="ticket_number"/></div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                    
+
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">Bus Name</div>
+                                <div class="fw-bold"><t t-esc="route_id.bus_id.fleet_vehicle_id.name"/></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <div class="text-muted small">Fare</div>
+                                <div class="h5 fw-bold"><t t-esc="currency_id"/><t t-esc="total_amount"/></div>
+                            </div> 
+                        </div>
+                        
+                    </div>
+
+                    
+                    <div class="terms mt-3">
+                        <p class="mb-1">* Please carry this e-ticket and valid ID proof during journey</p>
+                        <p class="mb-1">* Boarding time is 30 mins before departure</p>
+                        <p class="mb-1">* Cancellation charges apply as per policy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-3 no-print">
+            <div class="print-btn-container">
+                <button onclick="window.print()" class="btn btn-primary btn-lg">
+                    <i class="fa fa-print"></i> Print Ticket
+                </button>
+<!--                <p class="text-muted mt-2">For best results, use Chrome or Edge browser</p>-->
+            </div>
+        </div>
+
+        <script>
+            // Print optimization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set print media type when printing
+            const beforePrint = () => {
+                console.log('Functionality to run before printing.');
+            };
+            
+            const afterPrint = () => {
+                console.log('Functionality to run after printing');
+            };
+            
+            if (window.matchMedia) {
+                const mediaQueryList = window.matchMedia('print');
+                mediaQueryList.addListener((mql) => {
+                    if (mql.matches) {
+                        beforePrint();
+                    } else {
+                        afterPrint();
+                    }
+                });
+            }
+            
+            window.onbeforeprint = beforePrint;
+            window.onafterprint = afterPrint;
+        });
+        </script>
+    
+    </t>
+
+
+    </template>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="view_cancellation_policy_form" model="ir.ui.view">
+    <field name="name">bus.cancellation.policy.form</field>
+    <field name="model">bus.cancellation.policy</field>
+    <field name="arch" type="xml">
+        <form string="Cancellation Policy">
+            <sheet>
+            
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" default_focus="1" placeholder="Name" required="1"/>
+                        </h1>
+                    </div>
+                <group>
+                    <field name="policy_html"/>
+                    <!-- <field name="active"/> -->
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="view_cancellation_policy_tree" model="ir.ui.view">
+    <field name="name">bus.cancellation.policy.tree</field>
+    <field name="model">bus.cancellation.policy</field>
+    <field name="arch" type="xml">
+        <list string="Cancellation Policies">
+            <field name="name"/>
+            <!-- <field name="active"/> -->
+        </list>
+    </field>
+</record>
+
+<record id="action_cancellation_policy" model="ir.actions.act_window">
+    <field name="name">Cancellation Policies</field>
+    <field name="res_model">bus.cancellation.policy</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+<menuitem id="menu_cancellation_policy"
+          name="Cancellation Policy"
+          parent="configuration_menu"
+          sequence="10"
+          action="action_cancellation_policy"
+          groups="dev_bus_booking_management_system.group_bus_manager"/>
+
+</odoo>

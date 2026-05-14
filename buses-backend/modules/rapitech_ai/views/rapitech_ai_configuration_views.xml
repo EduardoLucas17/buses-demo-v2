@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_ai_configuration_form" model="ir.ui.view">
+        <field name="name">rapitech.ai.configuration.form</field>
+        <field name="model">rapitech.ai.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Configuración IA">
+                <sheet>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="provider"/>
+                        <field name="api_key" password="True"/>
+                    </group>
+                    <group string="Gemini" invisible="provider != 'gemini'">
+                        <field name="gemini_model"/>
+                    </group>
+                    <group string="OpenAI compatible" invisible="provider != 'openai_compatible'">
+                        <field name="openai_base_url"/>
+                        <field name="openai_model"/>
+                        <field name="openai_transcription_model"/>
+                    </group>
+                    <group string="Anthropic Claude" invisible="provider != 'anthropic'">
+                        <field name="anthropic_model"/>
+                    </group>
+                    <group string="Generación">
+                        <field name="temperature"/>
+                        <field name="max_output_tokens"/>
+                    </group>
+                    <group name="rapitech_ai_group_default_system_instruction" string="Instrucción por defecto">
+                        <field name="default_system_instruction" colspan="2" nolabel="1"/>
+                    </group>
+                    <group string="Prueba de conexión" groups="rapitech_ai.group_rapitech_ai_manager">
+                        <button
+                            name="action_open_playground_wizard"
+                            type="object"
+                            string="Probar si la IA responde"
+                            class="btn-secondary"
+                        />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_rapitech_ai_configuration_tree" model="ir.ui.view">
+        <field name="name">rapitech.ai.configuration.tree</field>
+        <field name="model">rapitech.ai.configuration</field>
+        <field name="arch" type="xml">
+            <list string="Configuración IA">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="provider"/>
+                <field name="gemini_model" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_rapitech_ai_configuration" model="ir.actions.act_window">
+        <field name="name">Configuración IA</field>
+        <field name="res_model">rapitech.ai.configuration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_rapitech_ai_configuration"
+        name="IA"
+        parent="base.menu_custom"
+        action="action_rapitech_ai_configuration"
+        groups="rapitech_ai.group_rapitech_ai_manager"
+        sequence="80"
+    />
+</odoo>

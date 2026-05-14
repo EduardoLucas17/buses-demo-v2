@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+	
+	
+	 <record id="view_textlocal_sms_history_tree" model="ir.ui.view">
+        <field name="name">view.textlocal.sms.history.tree</field>
+        <field name="model">textlocal.sms.history</field>
+        <field name="arch" type="xml">
+            <list string="Textlocal SMS History" decoration-danger="state=='failed'" >
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="state"/>
+                <field name="textlocal_sms_id" invisible="1"/>
+            </list>
+        </field>
+    </record>
+		
+
+		 
+	<record id="action_textlocal_sms_history" model="ir.actions.act_window">
+		<field name="name">Textlocal SMS History</field>
+		<field name="res_model">textlocal.sms.history</field>
+		<field name="view_mode">list</field>
+        <field name="context">{'create': False}</field>
+	</record>
+		
+
+</odoo>

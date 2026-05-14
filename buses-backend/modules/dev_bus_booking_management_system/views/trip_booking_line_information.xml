@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<record id="view_trip_booking_line_information_tree" model="ir.ui.view">
+		<field name="name">trip.booking.line.information.tree</field>
+		<field name="model">trip.booking.line</field>
+		<field name="arch" type="xml">
+			<list name="Trip Information">
+                <field name="trip_id" column_invisible="1"/>
+				<field name="seat_id" />
+				<field name="customer" />
+                <field name="paternal_surname" />
+                <field name="maternal_surname" />
+                <field name="document_type" />
+                <field name="document_number" />
+				<field name="phone" />
+				<field name="email" />
+				<field name="pickup" />
+				<field name="drop" />
+				<field name="ticket_number" />
+				<field name="booked" widget="boolean_toggle" readonly="1" />
+				<button name="print_line_ticket" string="Print Ticket" type="object" icon="fa-print" class="btn-primary" invisible="booked != True" />
+			</list>
+		</field>
+	</record>
+	<record id="view_trip_booking_line_information_form" model="ir.ui.view">
+    <field name="name">trip.booking.line.information.form</field>
+    <field name="model">trip.booking.line</field>
+    <field name="arch" type="xml">
+        <form string="Trip Booking Line">
+            <sheet>
+                <group>
+                   <group>
+                        <field name="trip_id" invisible="1" readonly="1"/>
+                        <field name="seat_id" readonly="1"/>
+                        <field name="customer" readonly="1"/>
+                        <field name="phone" readonly="1"/>
+                        <field name="email" readonly="1"/>
+
+                    </group>
+                    <group>
+                        <field name="pickup" readonly="1"/>
+                        <field name="drop" readonly="1"/>
+                        <field name="ticket_number" readonly="1"/>
+						<field name="booked" widget="boolean_toggle" readonly="1"/>
+                    </group>
+                
+                </group>
+                <footer>
+                    <button name="print_line_ticket" string="Print Ticket" type="object"
+                            icon="fa-print" class="btn-primary"
+							invisible="booked != True"
+                             />
+                </footer>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+    <record id="view_trip_booking_line_search" model="ir.ui.view">
+        <field name="name">trip.booking.line.search</field>
+        <field name="model">trip.booking.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="trip_id"/>
+				<field name="trip_date"/>
+                <filter name="group_by_trip_date" string="Trip Date" context="{'group_by': 'trip_date'}"/>
+            <filter name="group_by_trip" string="Trip" context="{'group_by': 'trip_id'}"/>
+
+
+            </search>
+        </field>
+    </record>
+
+	<record id="action_trip_booking_line_information" model="ir.actions.act_window">
+		<field name="name">Seat Booking</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">trip.booking.line</field>
+		<field name="view_mode">list,form</field>
+           <field name="context">
+        {
+            'search_default_group_by_trip_date': 1,
+            'search_default_group_by_trip': 1
+        }
+    </field>
+	</record>
+	<menuitem id="trip_booking_information_menu" name="Seat Booking" parent="trip_information_menu" sequence="1" action="action_trip_booking_line_information" />
+</odoo>

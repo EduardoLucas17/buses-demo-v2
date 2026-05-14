@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo etiquetas UI: el modelo sigue siendo bus.droping.point con un único campo name (dev_bus). -->
+<odoo>
+    <record id="view_bus_dropping_point_form_rapitech" model="ir.ui.view">
+        <field name="name">bus.droping.point.form.rapitech</field>
+        <field name="model">bus.droping.point</field>
+        <field name="inherit_id" ref="dev_bus_booking_management_system.view_bus_dropping_point_form"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="string">Nombre</attribute>
+                <attribute name="placeholder">Ej. Lima — Plaza Norte, Moquegua — Terminal…</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="view_bus_dropping_point_tree_rapitech" model="ir.ui.view">
+        <field name="name">bus.droping.point.tree.rapitech</field>
+        <field name="model">bus.droping.point</field>
+        <field name="inherit_id" ref="dev_bus_booking_management_system.view_bus_dropping_point_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="string">Nombre</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

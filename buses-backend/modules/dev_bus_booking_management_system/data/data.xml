@@ -1,0 +1,148 @@
+<odoo>
+  <data noupdate="1">
+
+
+
+    <record id="bus_amenities2" model="bus.amenities">
+      <field name="name">Air conditioning/heating controls</field>
+      <field file="dev_bus_booking_management_system/static/src/img/ac.png" name="image" type="base64"></field>
+    </record>
+
+    <record id="bus_amenities1" model="bus.amenities">
+      <field name="name">Wi-Fi</field>
+      <field file="dev_bus_booking_management_system/static/src/img/wi-fi.png" name="image" type="base64"></field>
+    </record>
+
+    <record id="bus_amenities3" model="bus.amenities">
+      <field name="name">USB charging port</field>
+      <field file="dev_bus_booking_management_system/static/src/img/usb_charging.jpeg" name="image" type="base64"></field>
+    </record>
+
+    <record id="vehicle_demo_1" model="fleet.vehicle">
+      <field name="license_plate">1-AUD-021</field>
+      <field name="vin_sn">455258985</field>
+      <field name="model_id" ref="fleet.model_a1"/>
+      <field name="category_id" ref="fleet.model_category_2"/>
+      <field name="color">White</field>
+      <field name="location">Grand-Rosiere</field>
+      <field name="doors">3</field>
+      <field name="driver_id" ref="base.res_partner_address_16" />
+      <field name="acquisition_date" eval="time.strftime('%Y-%m-%d 2:00:00')" />
+      <field name="state_id" ref="fleet.fleet_vehicle_state_registered"/>
+      <field name="odometer_unit">kilometers</field>
+      <field name="car_value">20000</field>
+      <field name="amenity_ids" eval="[(6, 0, [ref('dev_bus_booking_management_system.bus_amenities1'), ref('dev_bus_booking_management_system.bus_amenities2')])]"/>
+      
+
+    </record>
+
+    <record id="vehicle_demo_2" model="fleet.vehicle">
+      <field name="license_plate">1-AUD-022</field>
+      <field name="vin_sn">455258986</field>
+      <field name="model_id" ref="fleet.model_a5"/>
+      <field name="category_id" ref="fleet.model_category_3"/>
+      <field name="color">White</field>
+      <field name="location">Grand-Rosiere</field>
+      <field name="doors">3</field>
+      <field name="driver_id" ref="base.res_partner_address_16" />
+      <field name="acquisition_date" eval="time.strftime('%Y-%m-%d 2:00:00')" />
+      <field name="state_id" ref="fleet.fleet_vehicle_state_registered"/>
+      <field name="odometer_unit">kilometers</field>
+      <field name="car_value">20000</field>
+      <field name="amenity_ids" eval="[(6, 0, [ref('dev_bus_booking_management_system.bus_amenities1'), ref('dev_bus_booking_management_system.bus_amenities2'),ref('dev_bus_booking_management_system.bus_amenities3')])]"/>
+      
+
+    </record>
+
+    <record id="bus_category_1" model="fleet.vehicle.model.category">
+      <field name="name">Express</field>
+    </record>
+    <record id="bus_category_2" model="fleet.vehicle.model.category">
+      <field name="name">A-c Volvo</field>
+    </record>
+
+    <record id="bus_type_1" model="bus.type">
+      <field name="fleet_vehicle_id" ref="dev_bus_booking_management_system.vehicle_demo_1"></field>
+      <field name="row_layout">2-2</field>
+      <field name="bus_type" ref="bus_category_1"/>
+      <field name="total_row">8</field>
+      <field name="state">draft</field>
+    </record>
+
+    <record id="bus_type_2" model="bus.type">
+      <field name="fleet_vehicle_id" ref="dev_bus_booking_management_system.vehicle_demo_2"></field>
+      <field name="row_layout">1-1</field>
+      <field name="bus_type" ref="bus_category_2"/>
+      <field name="total_row">8</field>
+      <field name="state">draft</field>
+    </record>
+
+    <record id="dropping_point_1" model="bus.droping.point">
+      <field name="name">Ahmedabad-Nikol</field>
+    </record>
+
+    <record id="dropping_point_2" model="bus.droping.point">
+      <field name="name">Ahmedabad-Gitamandir</field>
+    </record>
+
+    <record id="dropping_point_3" model="bus.droping.point">
+      <field name="name">Ahmedabad-Iskon</field>
+    </record>
+
+    <record id="dropping_point_4" model="bus.droping.point">
+      <field name="name">Surat-Kamrej</field>
+    </record>
+
+    <record id="dropping_point_5" model="bus.droping.point">
+      <field name="name">Surat-Kadodara</field>
+    </record>
+
+    <record id="dropping_point_6" model="bus.droping.point">
+      <field name="name">Surat-Central-Busstand</field>
+    </record>
+
+    <record id="dropping_point_7" model="bus.droping.point">
+      <field name="name">Bagodara</field>
+    </record>
+
+    <record id="dropping_point_8" model="bus.droping.point">
+      <field name="name">Dhandhuka</field>
+    </record>
+
+
+
+    <record id="bus_point_1" model="bus.point">
+      <field name="name">Ahmedabad</field>
+      <field name="dropping_point" eval="[(6, 0, [ref('dev_bus_booking_management_system.dropping_point_1'), ref('dev_bus_booking_management_system.dropping_point_2'),ref('dev_bus_booking_management_system.dropping_point_3')])]"/>
+    </record>
+
+    <record id="bus_point_2" model="bus.point">
+      <field name="name">Surat</field>
+      <field name="dropping_point" eval="[(6, 0, [ref('dev_bus_booking_management_system.dropping_point_4'), ref('dev_bus_booking_management_system.dropping_point_5'),ref('dev_bus_booking_management_system.dropping_point_6')])]"/>
+    </record>
+
+    <record id="bus_point_3" model="bus.point">
+      <field name="name">Bagodara</field>
+      <field name="dropping_point" eval="[(6, 0, [ref('dev_bus_booking_management_system.dropping_point_7')])]"/>
+    </record>
+
+    <record id="bus_point_4" model="bus.point">
+      <field name="name">Dhandhuka</field>
+      <field name="dropping_point" eval="[(6, 0, [ref('dev_bus_booking_management_system.dropping_point_8')])]"/>
+    </record>
+
+    <record id="cancallation_policy_1" model="bus.cancellation.policy">
+      <field name="name">Free cancellation</field>
+      <field name="policy_html"><![CDATA[<p>Before 24 hours of departure</p>]]></field>
+    </record>
+    <record id="cancallation_policy_2" model="bus.cancellation.policy">
+      <field name="name">20% charges</field>
+      <field name="policy_html"><![CDATA[<p>6-24 hours before departure</p>]]></field>
+    </record>
+    <record id="cancallation_policy_3" model="bus.cancellation.policy">
+      <field name="name">50% charges</field>
+      <field name="policy_html"><![CDATA[<p>Less than 6 hours before departure</p>]]></field>
+    </record>
+
+  </data>
+</odoo>

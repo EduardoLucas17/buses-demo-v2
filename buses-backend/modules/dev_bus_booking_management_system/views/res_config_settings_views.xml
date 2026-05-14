@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_rapitech_kiosk" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.rapitech.kiosk</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dev_bus_booking_management_system.view_dev_bus_booking_management_config_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='dev_bus_booking_management_system']" position="inside">
+                <block title="Kiosco (tótem de venta)" name="rapitech_kiosk_block">
+                    <setting
+                        string="Ubicación de la máquina"
+                        help="Define en qué parada o terminal está el tótem. Esa parada será el origen inicial en el kiosco (se puede cambiar). Se listan todas las paradas del catálogo de transporte."
+                    >
+                        <field
+                            name="rapitech_kiosk_default_origin_id"
+                            options="{'no_create': True, 'no_open': True}"
+                            placeholder="Elegir parada de origen…"
+                        />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

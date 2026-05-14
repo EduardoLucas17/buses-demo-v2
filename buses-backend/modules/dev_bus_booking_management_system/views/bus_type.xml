@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="view_bus_type_form" model="ir.ui.view">
+        <field name="name">bus.type.form</field>
+        <field name="model">bus.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_move_confirm" string="Confirmar"
+                            class="btn-primary" type="object"
+                            invisible="state not in ['draft']"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Nombre">
+                            <field name="fleet_vehicle_id" string="Nombre"
+                                   readonly="state == 'confirm'"/>
+                            <field name="bus_type" string="Categoría de bus"
+                                   readonly="state == 'confirm'"/>
+                        </group>
+                        <group string="Plantilla">
+                            <field name="seatmap_template_id"
+                                   readonly="state == 'confirm'"
+                                   placeholder="Seleccione una plantilla publicada"/>
+                            <field name="maximum" string="Máximo asientos" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="seat_layout_ids" invisible="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_bus_type_tree" model="ir.ui.view">
+        <field name="name">bus.type.tree</field>
+        <field name="model">bus.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="fleet_vehicle_id"/>
+                <field name="bus_type"/>
+                <field name="seatmap_template_id"/>
+                <field name="maximum" readonly="state == 'confirm'"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_bus_type_search" model="ir.ui.view">
+        <field name="name">bus.type.search</field>
+        <field name="model">bus.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="fleet_vehicle_id"/>
+                <field name="bus_type"/>
+                <field name="seatmap_template_id"/>
+                <field name="state"/>
+                <separator/>
+                <filter name="draft" string="Borrador" domain="[('state','=','draft')]"/>
+                <filter name="confirm" string="Confirmados" domain="[('state','=','confirm')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bus_type" model="ir.actions.act_window">
+        <field name="name">Tipos de bus</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bus.type</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+
+    <menuitem id="bus_type_menu" name="Tipos de bus" parent="configuration_menu" action="action_bus_type" groups="dev_bus_booking_management_system.group_bus_manager"/>
+</odoo>

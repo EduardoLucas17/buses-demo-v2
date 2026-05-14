@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rapitech_theme_tree" model="ir.ui.view">
+        <field name="name">rapitech.theme.tree</field>
+        <field name="model">rapitech.theme</field>
+        <field name="arch" type="xml">
+            <list decoration-success="is_default and active"
+                  decoration-muted="not active">
+                <field name="is_default" widget="boolean_toggle"
+                       string="Default"/>
+                <field name="active" widget="boolean_toggle"
+                       string="Activo"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="color_primary" widget="color"/>
+                <field name="color_tertiary" widget="color"/>
+                <field name="color_surface" widget="color"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rapitech_theme_form" model="ir.ui.view">
+        <field name="name">rapitech.theme.form</field>
+        <field name="model">rapitech.theme</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_preset_cream_patito"
+                            string="Preset: Cream Patito" type="object"
+                            class="btn-secondary"/>
+                    <button name="action_apply_preset_blue_trust"
+                            string="Preset: MD3 Azul" type="object"
+                            class="btn-secondary"/>
+                    <button name="action_apply_preset_red_andean"
+                            string="Preset: MD3 Granate" type="object"
+                            class="btn-secondary"/>
+                    <button name="action_apply_preset_green_route"
+                            string="Preset: MD3 Verde" type="object"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Default actual"
+                            bg_color="text-bg-success"
+                            invisible="not is_default"/>
+                    <widget name="web_ribbon" title="Archivado"
+                            bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="is_default"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Descripción del tema..."/>
+                    <notebook>
+                        <page string="Vista previa" name="preview">
+                            <field name="preview_html" nolabel="1"/>
+                        </page>
+                        <page string="Light scheme" name="light">
+                            <group>
+                                <group string="Primary (acción principal)">
+                                    <field name="color_primary" widget="color"/>
+                                    <field name="color_on_primary" widget="color"/>
+                                    <field name="color_primary_container" widget="color"/>
+                                    <field name="color_on_primary_container" widget="color"/>
+                                </group>
+                                <group string="Secondary (acentos)">
+                                    <field name="color_secondary" widget="color"/>
+                                    <field name="color_on_secondary" widget="color"/>
+                                    <field name="color_secondary_container" widget="color"/>
+                                    <field name="color_on_secondary_container" widget="color"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Tertiary (CTA secundario / badges)">
+                                    <field name="color_tertiary" widget="color"/>
+                                    <field name="color_on_tertiary" widget="color"/>
+                                    <field name="color_tertiary_container" widget="color"/>
+                                    <field name="color_on_tertiary_container" widget="color"/>
+                                </group>
+                                <group string="Error">
+                                    <field name="color_error" widget="color"/>
+                                    <field name="color_on_error" widget="color"/>
+                                    <field name="color_error_container" widget="color"/>
+                                    <field name="color_on_error_container" widget="color"/>
+                                </group>
+                            </group>
+                            <group string="Surface (fondos)">
+                                <group>
+                                    <field name="color_surface" widget="color"/>
+                                    <field name="color_on_surface" widget="color"/>
+                                    <field name="color_surface_variant" widget="color"/>
+                                    <field name="color_on_surface_variant" widget="color"/>
+                                </group>
+                                <group>
+                                    <field name="color_surface_container_lowest" widget="color"/>
+                                    <field name="color_surface_container_low" widget="color"/>
+                                    <field name="color_surface_container" widget="color"/>
+                                    <field name="color_surface_container_high" widget="color"/>
+                                    <field name="color_surface_container_highest" widget="color"/>
+                                </group>
+                            </group>
+                            <group string="Outline (bordes)">
+                                <field name="color_outline" widget="color"/>
+                                <field name="color_outline_variant" widget="color"/>
+                            </group>
+                        </page>
+                        <page string="Dark scheme" name="dark">
+                            <group string="Dark — Primary + Surface">
+                                <group>
+                                    <field name="color_primary_dark" widget="color"/>
+                                    <field name="color_on_primary_dark" widget="color"/>
+                                    <field name="color_primary_container_dark" widget="color"/>
+                                    <field name="color_on_primary_container_dark" widget="color"/>
+                                </group>
+                                <group>
+                                    <field name="color_surface_dark" widget="color"/>
+                                    <field name="color_on_surface_dark" widget="color"/>
+                                    <field name="color_surface_container_dark" widget="color"/>
+                                    <field name="color_surface_container_high_dark" widget="color"/>
+                                    <field name="color_outline_dark" widget="color"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tokens semánticos" name="semantic">
+                            <group string="Asientos">
+                                <field name="semantic_seat_available" widget="color"/>
+                                <field name="semantic_seat_taken" widget="color"/>
+                                <field name="semantic_seat_selected" widget="color"/>
+                                <field name="semantic_seat_women" widget="color"/>
+                            </group>
+                            <group string="Status">
+                                <field name="semantic_status_success" widget="color"/>
+                                <field name="semantic_status_warning" widget="color"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rapitech_theme" model="ir.actions.act_window">
+        <field name="name">Temas visuales</field>
+        <field name="res_model">rapitech.theme</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea un tema visual para el frontend
+            </p>
+            <p>
+                Cada tema define una paleta MD3 completa (light + dark)
+                para el kiosko/web. Usa los presets como punto de
+                partida o crea uno custom desde cero. La previsualización
+                se actualiza en vivo.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_rapitech_theme"
+              name="Temas visuales (Kiosko/Web)"
+              parent="base.menu_custom"
+              action="action_rapitech_theme"
+              groups="base.group_system"
+              sequence="82"/>
+
+</odoo>

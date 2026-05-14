@@ -1,0 +1,7 @@
+Tenemos bus de 2 pisos:
+
+{% for f in floors -%}
+*Piso {{ f.floor }}*: {{ f.available_count }} libres{% if f.price_min %} · desde *S/{{ f.price_min }}*{% endif %}{% if f.status == 'full' %} (lleno){% endif %}
+
+{% endfor -%}
+¿Cuál prefieres?

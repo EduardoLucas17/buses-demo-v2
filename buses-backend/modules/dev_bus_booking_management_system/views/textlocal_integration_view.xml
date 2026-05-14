@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record model="ir.actions.act_window" id="open_sms_history">
+        <field name="name">SMS History</field>
+        <field name="res_model">textlocal.sms.history</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="dev_bus_booking_management_system.view_textlocal_sms_history_tree"/>
+        <field name="domain">[('textlocal_sms_id','=',active_id)]</field>
+    </record>
+    <record model="ir.actions.act_window" id="open_failed_message">
+        <field name="name">SMS History</field>
+        <field name="res_model">textlocal.sms.history</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="dev_bus_booking_management_system.view_textlocal_sms_history_tree"/>
+        <field name="domain">[('textlocal_sms_id','=',active_id),('state','=','failed')]</field>
+    </record>
+    <record model="ir.actions.act_window" id="open_send_message">
+        <field name="name">SMS History</field>
+        <field name="res_model">textlocal.sms.history</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="dev_bus_booking_management_system.view_textlocal_sms_history_tree"/>
+        <field name="domain">[('textlocal_sms_id','=',active_id),('state','=','sent')]</field>
+    </record>
+    
+
+
+		<record id="textlocal_sms_view" model="ir.ui.view">
+			<field name="name">textlocal.sms.view</field>
+			<field name="model">textlocal.sms</field>
+			<field name="arch" type="xml">
+				<form string="Textlocal SMS">
+					<header>
+	                    <button name="send_message" string="Send Message" invisible="state != 'draft'"  type="object" class="oe_highlight"/>
+<!--	                    states="draft"-->
+	                    <field name="state" widget="statusbar" statusbar_visible="draft,sent" />
+                	</header>
+					<sheet>
+					
+					<div class="oe_button_box" name="button_box">
+                        <button name="%(open_sms_history)d"
+                            type="action"
+                            class="oe_stat_button"
+                            icon="fa-book"
+                            string="SMS History" 
+                            invisible = "state == 'draft'">
+<!--                            attrs="{'invisible': [('state', '=', 'draft')]}"-->
+                        </button>
+                        
+                        <button 
+                            class="oe_stat_button"
+                            name="%(open_send_message)d"
+                            type="action"
+                            icon="fa-thumbs-up"
+                            invisible ="state == 'draft'"
+                            >
+<!--                            attrs="{'invisible': [('state', '=', 'draft')]}"-->
+                            <field name="send_message_count" widget="statinfo"  />
+                        </button>
+                        <button 
+                            class="oe_stat_button"
+                            icon="fa-thumbs-down"
+                            name="%(open_failed_message)d"
+                            type="action"
+                            invisible="state == 'draft'"
+                            >
+<!--                            attrs="{'invisible': [('state', '=', 'draft')]}"-->
+                            <field name="failed_message_count" widget="statinfo"  />
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name" required="1"  readonly="state == 'sent'"/>
+<!--                            attrs="{'readonly': [('state','=','sent')]}"-->
+                            <field name="message_send_by" widget="radio"  readonly="state == 'sent'"/>
+<!--                            attrs="{'readonly': [('state','=','sent')]}"-->
+                            <field name="company_id" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="balance" readonly="state == 'sent'"/>
+                            <field name="partner_id" widget="many2many_tags"  invisible="message_send_by == 'mobile'"  required="message_send_by != 'mobile'"  readonly="state == 'sent'"/>
+<!--                            attrs="{'invisible': [('message_send_by','=','mobile')],'required': [('message_send_by','!=','mobile')],'readonly': [('state','=','sent')]}"-->
+                            <field name="mobile_number"  invisible="message_send_by == 'customer'"  readonly="state == 'sent'" required="message_send_by != 'customer'"/>
+<!--                            attrs="{'invisible': [('message_send_by','=','customer')],'required': [('message_send_by','!=','customer')]}"-->
+                            <!-- <field name="sms_template_id" readonly="state == 'sent'" /> -->
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Message">
+                            <field name="message"  readonly="state == 'sent'"/>
+<!--                            attrs="{'readonly': [('state','=','sent')]}"-->
+                        </page>
+                	</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+		
+		 <record id="view_textlocal_sms_tree" model="ir.ui.view">
+        <field name="name">view.textlocal.sms.tree</field>
+        <field name="model">textlocal.sms</field>
+        <field name="arch" type="xml">
+            <list string="Textlocal SMS">
+                <field name="name"/>
+                <field name="balance"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+		
+
+		 
+		<record id="textlocal_sms_action_file" model="ir.actions.act_window">
+			<field name="name">Textlocal Sms</field>
+			<field name="res_model">textlocal.sms</field>
+			<field name="view_mode">list,form</field>
+			<field name="help" type="html">
+				<p class="oe_view_nocontent_create">Click here to create new Message Template.
+                </p>
+			</field>
+		</record>
+		<menuitem id="textlocal_menu"  name="Textlocal SMS" parent='bus_booking_main_menu'  groups="dev_bus_booking_management_system.group_bus_manager"/>
+		<menuitem id="textlocal_sub_menu" parent="textlocal_menu" action="textlocal_sms_action_file"  name="Textlocal SMS"   />
+		
+		<menuitem id="textlocal_history_menu" parent="dev_bus_booking_management_system.textlocal_menu" action="dev_bus_booking_management_system.action_textlocal_sms_history"  name="Textlocal SMS History"   />
+		
+		
+		
+</odoo>

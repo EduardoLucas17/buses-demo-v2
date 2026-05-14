@@ -1,0 +1,6 @@
+debugpy
+pydevd-odoo
+langgraph
+langchain-core
+langgraph-checkpoint-postgres
+pydantic

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="ticket_tcolor_form">
+            <field name="name">ticket.tcolor.form</field>
+            <field name="model">ticket.type</field>
+            <field name="inherit_id" ref="dev_movie_show_booking.ticket_type_form_view"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//group[1]" position="after">
+                    <group>
+                        <field name="color"/>
+                    </group>
+                    
+                    
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

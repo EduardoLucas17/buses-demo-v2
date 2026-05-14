@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="theme_cream_patito" model="rapitech.theme">
+        <field name="name">Rapitech Cream Patito (default actual)</field>
+        <field name="code">rapitech_cream_patito</field>
+        <field name="description">Paleta original del frontend Rapitech: amarillo patito brilloso + charcoal cálido + naranja vibrante + cream surface. Calidez peruana sin contrastes agresivos.</field>
+        <field name="is_default" eval="True"/>
+        <!-- Light scheme -->
+        <field name="color_primary">#F2C53A</field>
+        <field name="color_on_primary">#1A1815</field>
+        <field name="color_primary_container">#FFF1B8</field>
+        <field name="color_on_primary_container">#251A00</field>
+        <field name="color_secondary">#1A1815</field>
+        <field name="color_on_secondary">#FFFBEF</field>
+        <field name="color_secondary_container">#3D3933</field>
+        <field name="color_on_secondary_container">#FFFBEF</field>
+        <field name="color_tertiary">#FF9E1B</field>
+        <field name="color_on_tertiary">#FFFFFF</field>
+        <field name="color_tertiary_container">#FFDDB3</field>
+        <field name="color_on_tertiary_container">#2B1700</field>
+        <field name="color_error">#DC2626</field>
+        <field name="color_on_error">#FFFFFF</field>
+        <field name="color_surface">#FFFBEF</field>
+        <field name="color_on_surface">#1A1815</field>
+        <field name="color_surface_variant">#F4EDDC</field>
+        <field name="color_on_surface_variant">#4D4639</field>
+        <field name="color_surface_container_lowest">#FFFFFF</field>
+        <field name="color_surface_container_low">#FFF7E0</field>
+        <field name="color_surface_container">#FCF3D5</field>
+        <field name="color_surface_container_high">#F5ECCA</field>
+        <field name="color_surface_container_highest">#EEE5BF</field>
+        <field name="color_outline">#7F7768</field>
+        <field name="color_outline_variant">#D0C7B4</field>
+        <!-- Semantic -->
+        <field name="semantic_seat_available">#FFF1B8</field>
+        <field name="semantic_seat_taken">#D0C7B4</field>
+        <field name="semantic_seat_selected">#F2C53A</field>
+        <field name="semantic_seat_women">#FFDDB3</field>
+        <field name="semantic_status_success">#15803D</field>
+        <field name="semantic_status_warning">#D97706</field>
+    </record>
+
+    <record id="theme_md3_blue_trust" model="rapitech.theme">
+        <field name="name">MD3 Azul Confianza Ruta</field>
+        <field name="code">md3_blue_trust</field>
+        <field name="description">Material Design 3 con seed azul (#1B5E9C). Estándar transporte global. Reduce ansiedad en checkout. Rojo granate como tertiary preserva branding.</field>
+        <field name="color_primary">#1B5E9C</field>
+        <field name="color_on_primary">#FFFFFF</field>
+        <field name="color_primary_container">#D1E4FF</field>
+        <field name="color_on_primary_container">#001D36</field>
+        <field name="color_secondary">#535F70</field>
+        <field name="color_secondary_container">#D7E3F7</field>
+        <field name="color_on_secondary_container">#0E1D2A</field>
+        <field name="color_tertiary">#B3261E</field>
+        <field name="color_tertiary_container">#FFDAD6</field>
+        <field name="color_on_tertiary_container">#410002</field>
+        <field name="semantic_seat_selected">#1B5E9C</field>
+    </record>
+
+    <record id="theme_md3_red_andean" model="rapitech.theme">
+        <field name="name">MD3 Granate Andino</field>
+        <field name="code">md3_red_andean</field>
+        <field name="description">Material Design 3 con seed rojo granate (#B3261E). Mantiene rojo de la bandera peruana sin saturación dañina. Azul como tertiary para acciones secundarias.</field>
+        <field name="color_primary">#B3261E</field>
+        <field name="color_on_primary">#FFFFFF</field>
+        <field name="color_primary_container">#FFDAD6</field>
+        <field name="color_on_primary_container">#410002</field>
+        <field name="color_tertiary">#1B5E9C</field>
+        <field name="color_tertiary_container">#D1E4FF</field>
+        <field name="color_on_tertiary_container">#001D36</field>
+        <field name="color_surface">#FFFBFF</field>
+        <field name="color_on_surface">#201A1A</field>
+        <field name="semantic_seat_selected">#B3261E</field>
+        <field name="semantic_seat_women">#FFDAD6</field>
+    </record>
+
+    <record id="theme_md3_green_route" model="rapitech.theme">
+        <field name="name">MD3 Verde Ruta</field>
+        <field name="code">md3_green_route</field>
+        <field name="description">Material Design 3 con seed verde (#2E7D5B). Diferenciador. Asocia "viaje seguro / GO". Considerar contexto regional antes de aplicar.</field>
+        <field name="color_primary">#2E7D5B</field>
+        <field name="color_on_primary">#FFFFFF</field>
+        <field name="color_primary_container">#A8F0C6</field>
+        <field name="color_on_primary_container">#00210F</field>
+        <field name="color_tertiary">#B3261E</field>
+        <field name="color_surface">#FBFDF8</field>
+        <field name="color_on_surface">#191C1A</field>
+        <field name="semantic_seat_selected">#2E7D5B</field>
+        <field name="semantic_status_success">#2E7D5B</field>
+    </record>
+
+    <record id="theme_custom_blank" model="rapitech.theme">
+        <field name="name">Personalizado (vacío)</field>
+        <field name="code">custom_blank</field>
+        <field name="description">Punto de partida para crear una paleta desde cero. Cambia los colores en cada sección y verás la previsualización actualizada en vivo.</field>
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

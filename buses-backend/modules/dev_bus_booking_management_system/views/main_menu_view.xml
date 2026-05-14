@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+
+<odoo>
+    <menuitem id="bus_booking_main_menu" sequence="1" name="Bus Booking Management" groups="dev_bus_booking_management_system.group_bus_user"/>
+    <menuitem id="trip_information_menu" name="Booking Information" parent="bus_booking_main_menu" sequence="3" groups="dev_bus_booking_management_system.group_bus_user"/>
+    <menuitem name="Reporting" id="menu_report_id" parent="bus_booking_main_menu" sequence="6"  groups="dev_bus_booking_management_system.group_bus_manager"/>
+    <menuitem name="Cancelled Ticket" id="cancel_ticekt_menu_id" parent="bus_booking_main_menu" sequence="5" groups="dev_bus_booking_management_system.group_bus_user"/>
+    <menuitem name="Configuration" id="configuration_menu" parent="bus_booking_main_menu" sequence="15"  groups="dev_bus_booking_management_system.group_bus_manager"/>
+</odoo>

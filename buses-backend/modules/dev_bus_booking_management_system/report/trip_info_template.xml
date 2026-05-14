@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+-->
+<odoo>
+	<template id="main_trip_pdf_template">
+		<t t-call="web.external_layout">
+			<div class="page" style="font-size: 12px;">
+				<span style="font-size: 18px;font-weight: bold;">
+					<center>
+						Trip Information
+					</center>
+				</span>
+				<table width="100%" style="font-size: 14px;margin-top: 20px;">
+					<td>
+						<b>
+							Trip Name
+						</b>
+						&#160;:&#160;
+						<span t-field="o.route_id" />
+					</td>
+					<td style="text-align:right;">
+						<b>
+							Date
+						</b>
+						&#160;:&#160;
+						<span t-field="o.start_state_time" />
+					</td>
+				</table>
+				<div style="margin-top: 20px;">
+				</div>
+				<t t-if="o.trip_booking_line">
+					<table width="100%" style="table-layout: fixed;" class="table table-condensed">
+						<tr style="word-wrap: break-word;line-height: 12px;">
+							<td width="10%" style="text-left: center;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Seat No
+								</b>
+							</td>
+							<td width="25%" style="text-align: left;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Pick Up Point
+								</b>
+							</td>
+							<td width="25%" style="text-align: left;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Dropping Point
+								</b>
+							</td>
+							<td width="25%" style="text-align: left;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Passenger Name
+								</b>
+							</td>
+							<td width="15%" style="text-align: left;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Mobile
+								</b>
+							</td>
+							<td width="20%" style="text-align: right;border-bottom: 2px solid black;border-top: 1px solid white;">
+								<b>
+									Ticket No
+								</b>
+							</td>
+						</tr>
+						<tr t-foreach="o.trip_booking_line.filtered(lambda l: l.booked)" t-as="line"
+    style="word-wrap: break-word; line-height: 12px;">
+    <td style="text-align: left;">
+        <span t-field="line.seat_id" />
+    </td>
+    <td style="text-align: left;">
+        <span t-field="line.pickup" />
+    </td>
+    <td style="text-align: left;">
+        <span t-field="line.drop" />
+    </td>
+    <td style="text-align: left;">
+        <span t-field="line.customer" />
+    </td>
+    <td style="text-align: right;">
+        <span t-field="line.phone" />
+    </td>
+    <td style="text-align: right;">
+        <span t-field="line.ticket_number" />
+    </td>
+</tr>
+
+
+
+					</table>
+				</t>
+			</div>
+		</t>
+	</template>
+	<template id="trip_pdf_template1">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-call="dev_bus_booking_management_system.main_trip_pdf_template" />
+			</t>
+		</t>
+	</template>
+</odoo>

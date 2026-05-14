@@ -1,0 +1,49 @@
+<odoo>
+    <record id="view_cancel_ticket_wizard" model="ir.ui.view">
+        <field name="name">cancel.ticket.wizard.form</field>
+        <field name="model">cancel.ticket.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Ticket">
+                <group>
+                    <group>
+                    <field name="ticket_number"/>
+                </group>
+                <group></group>
+                </group>
+                   
+                    <field name="booking_line_ids" nolabel="1">
+                        <list editable="bottom" >
+                            <field name="seat_id"/>
+                            <field name="customer"/>
+                            <field name="phone"/> 
+                            <field name="email"/>
+                            <field name="pickup"/>
+                            <field name="drop"/>
+                            <field name="ticket_number"/> 
+                            <field name="booked" widget="boolean_toggle"/>
+                            </list>
+                        </field>
+                        <separator string="Cancel Reason"></separator>
+                            
+                                <field name="cancel_reason" placeholder="Enter the reason for cancellation..." nolabel="1"/>
+
+                <footer>
+                    <button string="Cancel Ticket" type="object" name="action_cancel_ticket" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_cancel_ticket_wizard" model="ir.actions.act_window">
+        <field name="name">Cancel Ticket</field>
+        <field name="res_model">cancel.ticket.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_cancel_ticket" name="Cancel Ticket" parent="cancel_ticekt_menu_id" 
+              action="action_cancel_ticket_wizard" sequence="1"/>
+</odoo>

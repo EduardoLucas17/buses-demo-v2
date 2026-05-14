@@ -1,0 +1,9 @@
+¡Listo! Reserva confirmada ✅
+
+Código: *{{ booking_code }}*
+Total: *S/{{ total_amount }}*
+
+{% for p in passengers -%}
+- Pasajero #{{ p.seq }}: {{ p.full_name }} · asiento *{{ p.seat_code }}*
+{% endfor %}
+{{ persona.closing_extras }}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+	<record id="view_dev_bus_booking_management_config_form" model="ir.ui.view">
+        <field name="name">view.dev.bus.booking.management.config.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="50"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+           <xpath expr="//form" position="inside">
+    <app data-string="Bus Booking Management" string="Bus Booking Management" name="dev_bus_booking_management_system">
+        <block title="Send Message" name="message_block">
+
+            <setting id="enable_whatsapp_setting" string="WhatsApp"
+                     help="Enable sending messages via WhatsApp.">
+                <field name="enable_whatsapp"/>
+            </setting>
+
+            <setting id="enable_sms_setting" string="SMS"
+                     help="Enable sending messages via SMS.">
+                <field name="enable_sms"/>
+            </setting>
+
+            <setting id="enable_email_setting" string="Email"
+                     help="Enable sending messages via Email.">
+                <field name="enable_email"/>
+            </setting>
+            </block>
+            
+            <block title="TextLocal SMS Gateway" name="message_block">
+
+            <!-- Start of Textlocal Configuration -->
+            
+                <div class="row mt16 o_settings_container">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="textlocal_allow"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="textlocal_allow"/><br/><br/>
+
+                            <b invisible="textlocal_allow != True"  >
+                                Description &#160;&#160;&#160;
+                            </b>
+                            <field name="description"
+                            invisible="textlocal_allow != True"
+                                  />
+
+                            <br/>
+
+                            <b  invisible="textlocal_allow != True">
+                                Textlocal API Key &#160;&#160;&#160;
+                            </b>
+                            <field name="textlocal_api_key"
+                            invisible="textlocal_allow != True" required="textlocal_allow != False"/>
+                        </div>
+                    </div>
+                </div>
+
+        </block>
+    </app>
+</xpath>
+
+		</field>
+	</record>
+
+    <record id="action_bus_booking_management_config" model="ir.actions.act_window">
+        <field name="name">Bus Booking Management</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="view_dev_bus_booking_management_config_form"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'dev_bus_booking_management_system'}</field>
+    </record>
+
+    <menuitem id="setting_menu_bus_booking_mangement_id" name="Settings" parent="dev_bus_booking_management_system.configuration_menu" action="action_bus_booking_management_config" sequence="-1" />
+
+
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ID histórico legacy: el record se llamaba `rapitech_context_kiosk_*`
+         antes de F-ARCH.6 que eliminó ese módulo. Lo dejamos así para no
+         romper instalaciones existentes (ir.model.data lo persiste con
+         el ID viejo). Cualquier migration script puede renombrarlo. -->
+    <record id="rapitech_context_kiosk_whatsapp_configuration_form_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.configuration.form.context.kiosk</field>
+        <field name="model">rapitech.whatsapp.configuration</field>
+        <field name="inherit_id" ref="rapitech_whatsapp.rapitech_whatsapp_configuration_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_open_test_wizard']" position="after">
+                <button
+                    name="action_purge_whatsapp_history"
+                    type="object"
+                    string="Vaciar historial de chats"
+                    class="btn-secondary"
+                    groups="rapitech_whatsapp.group_rapitech_whatsapp_manager"
+                    confirm="Se eliminarán todos los mensajes WhatsApp y los registros de cuota de consultas (DNI, etc.) de esta compañía. ¿Continuar?"
+                    invisible="not id"
+                />
+            </xpath>
+            <xpath expr="//group[field[@name='webhook_url']]" position="after">
+                <group string="Contexto para la IA (kiosco y reservas)">
+                    <field name="use_kiosk_business_context"/>
+                </group>
+                <group
+                    string="Override avanzado del prompt (solo técnico/admin)"
+                    groups="base.group_system"
+                    invisible="not use_kiosk_business_context"
+                >
+                    <field
+                        name="kiosk_system_prompt_override"
+                        colspan="2"
+                        placeholder="Dejá vacío para usar el prompt por defecto. Si pegás algo acá, REEMPLAZA todo el prompt — uso técnico, cuidado con la identidad de Moqi y las reglas de slot-filling."
+                    />
+                    <field
+                        name="kiosk_business_context_extra"
+                        colspan="2"
+                        placeholder="Texto libre que se suma al contexto de negocio que arma el bot (catálogo, precios, etc.). Ideal para notas del día: promociones, rutas bajo revisión, etc."
+                    />
+                </group>
+                <group string="Límites y retención (contexto kiosco / WhatsApp)">
+                    <field name="kiosk_whatsapp_message_retention_days"/>
+                    <field name="kiosk_lookup_quota_retention_days"/>
+                    <field name="kiosk_conversation_merge_hours"/>
+                    <field name="kiosk_conversation_merge_max_messages"/>
+                    <field name="kiosk_lookup_dni_max"/>
+                    <field name="kiosk_lookup_ticket_max"/>
+                    <field name="kiosk_lookup_ruc_max"/>
+                    <field name="kiosk_lookup_sensitive_window_hours"/>
+                    <field name="kiosk_lookup_sensitive_block_hours"/>
+                    <field name="kiosk_whatsapp_test_mobile"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_cancel_ticket_history_tree" model="ir.ui.view">
+        <field name="name">cancel.ticket.history.tree</field>
+        <field name="model">cancel.ticket.history</field>
+        <field name="arch" type="xml">
+            <list string="Cancelled Ticket History">
+                <field name="booking_line_id"/>
+                <field name="phone"/>
+                <field name="ticket_number"/>
+                <field name="cancel_date"/>
+                <field name="route_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_cancel_ticket_history_form" model="ir.ui.view">
+        <field name="name">cancel.ticket.history.form</field>
+        <field name="model">cancel.ticket.history</field>
+        <field name="arch" type="xml">
+            <form string="Cancelled Ticket History">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="route_id"/>
+                            <field name="booking_line_id"/>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="ticket_number"/>
+                            <field name="cancel_date"/>
+                        </group>
+                    </group>
+                    <group string="Cancel Reason" name="cancel_reason">
+                        <field name="cancel_reason"/>
+                        
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cancel_ticket_history_search" model="ir.ui.view">
+        <field name="name">cancel.ticket.history.search</field>
+        <field name="model">cancel.ticket.history</field>
+        <field name="arch" type="xml">
+            <search string="Search Cancelled Ticket History">
+                <field name="ticket_number"/>
+                <field name="route_id"/>
+                <field name="cancel_date"/>
+                <filter name="ticket_number" string="Ticket"/>
+                <filter name="route_id" string="Route"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_route" string="Route" context="{'group_by': 'route_id'}"/>
+                    <filter name="group_by_date" string="Cancel Date" context="{'group_by': 'cancel_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    
+
+    <!-- Action -->
+    <record id="action_cancel_ticket_history" model="ir.actions.act_window">
+        <field name="name">Cancel Ticket History</field>
+        <field name="res_model">cancel.ticket.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cancelled tickets yet.
+            </p>
+        </field>
+        <field name="context">{'group_by': 'route_id'}</field>
+    </record>
+
+    <!-- Menu -->
+
+    <menuitem id="menu_cancel_ticket_history_sub"
+              name="Cancel Ticket History"
+              parent="cancel_ticekt_menu_id"
+              action="action_cancel_ticket_history"
+              sequence="2"/>
+</odoo>

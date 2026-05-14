@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form que redirige al init_point de Mercado Pago via GET con hidden inputs. -->
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get" id="o_payment_mercado_pago_redirect_form" class="o_payment_redirect_form">
+            <t t-foreach="url_params" t-as="param">
+                <input type="hidden" t-att-name="param" t-att-value="url_params[param]"/>
+            </t>
+        </form>
+        <script type="text/javascript">
+            (function () {
+                var f = document.getElementById('o_payment_mercado_pago_redirect_form');
+                if (f) { f.submit(); }
+            })();
+        </script>
+        <script type="text/javascript">
+            (function() {
+                window.addEventListener('pageshow', function(ev) {
+                    if (ev.persisted || (document.referrer &amp;&amp; document.referrer.indexOf('mercadopago') !== -1)) {
+                        window.location.href = '/shop/payment';
+                    }
+                });
+            })();
+        </script>
+    </template>
+
+    <template id="payment_confirmation_status_redirect_cart" inherit_id="website_sale.payment_confirmation_status">
+        <xpath expr="//div[hasclass('oe_website_sale_tx_status')]" position="inside">
+            <div t-if="tx_sudo and tx_sudo.state in ('error', 'cancel')" class="alert alert-secondary mt-3" role="alert">
+                <p class="mb-0">
+                    <i class="fa fa-clock-o me-1"/> Redirigiendo al carrito en <span id="o_mp_confirmation_redirect_countdown">5</span> segundos…
+                </p>
+                <p class="mb-0 mt-1 small">
+                    <a href="/shop/cart">Ir al carrito ahora</a>
+                </p>
+            </div>
+            <script t-if="tx_sudo and tx_sudo.state in ('error', 'cancel')" type="text/javascript">
+                (function() {
+                    var count = 5;
+                    var el = document.getElementById('o_mp_confirmation_redirect_countdown');
+                    var iv = setInterval(function() {
+                        count--;
+                        if (el) el.textContent = count;
+                        if (count &lt;= 0) {
+                            clearInterval(iv);
+                            window.location.href = '/shop/cart';
+                        }
+                    }, 1000);
+                })();
+            </script>
+        </xpath>
+    </template>
+</odoo>

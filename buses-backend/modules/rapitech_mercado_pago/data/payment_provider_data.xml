@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <data noupdate="1">
+        <record id="payment_provider_rapitech_mercado_pago" model="payment.provider">
+            <field name="name">Mercado Pago (Rapitech)</field>
+            <field name="code">rapitech_mercado_pago</field>
+            <field name="module_id" ref="base.module_rapitech_mercado_pago"/>
+            <field name="redirect_form_view_id" ref="rapitech_mercado_pago.redirect_form"/>
+            <field name="payment_method_ids"
+                   eval="[(6, 0, [
+                         ref('payment.payment_method_card'),
+                         ref('payment.payment_method_bank_transfer'),
+                         ref('payment.payment_method_paypal'),
+                     ])]"/>
+        </record>
+    </data>
+</odoo>

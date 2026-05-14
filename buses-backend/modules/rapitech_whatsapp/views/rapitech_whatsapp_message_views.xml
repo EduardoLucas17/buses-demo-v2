@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rapitech_whatsapp_message_list_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.message.list</field>
+        <field name="model">rapitech.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <list string="Mensajes WhatsApp">
+                <field name="create_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="direction"/>
+                <field name="message_type"/>
+                <field name="remote_contact"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="rapitech_whatsapp_message_form_view" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.message.form</field>
+        <field name="model">rapitech.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <form string="Mensaje WhatsApp">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="direction"/>
+                        <field name="message_type"/>
+                        <field name="remote_contact"/>
+                        <field name="remote_message_id"/>
+                        <field name="state"/>
+                        <field name="trace_id"/>
+                    </group>
+                    <group string="Contenido">
+                        <field name="body" colspan="2" nolabel="1"/>
+                    </group>
+                    <group string="Adjunto" invisible="not attachment_id and not media_url">
+                        <field name="attachment_id"/>
+                        <field name="media_filename"/>
+                        <field name="media_mimetype"/>
+                        <field name="media_url"/>
+                        <field name="media_transcription_state"/>
+                    </group>
+                    <group string="Respuesta enviada" invisible="direction != 'incoming'">
+                        <field name="response_text" colspan="2" nolabel="1"/>
+                    </group>
+                    <group string="Confirmaciones de lectura" invisible="direction != 'outgoing'">
+                        <field name="delivered_at"/>
+                        <field name="read_at"/>
+                    </group>
+                    <group string="Error" invisible="state != 'error'">
+                        <field name="error_detail" colspan="2" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="rapitech_whatsapp_message_action" model="ir.actions.act_window">
+        <field name="name">Mensajes WhatsApp</field>
+        <field name="res_model">rapitech.whatsapp.message</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="rapitech_whatsapp_message_menu"
+        name="Mensajes"
+        parent="rapitech_whatsapp.rapitech_whatsapp_root_menu"
+        action="rapitech_whatsapp_message_action"
+        sequence="10"
+    />
+</odoo>

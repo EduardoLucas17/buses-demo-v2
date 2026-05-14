@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_ai_configuration_form_whatsapp" model="ir.ui.view">
+        <field name="name">rapitech.ai.configuration.form.whatsapp</field>
+        <field name="model">rapitech.ai.configuration</field>
+        <field name="inherit_id" ref="rapitech_ai.view_rapitech_ai_configuration_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='rapitech_ai_group_default_system_instruction']" position="after">
+                <group
+                    name="rapitech_whatsapp_ai_group_integration"
+                    string="Integración WhatsApp"
+                >
+                    <field name="whatsapp_automated_reply"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

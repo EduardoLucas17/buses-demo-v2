@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="rapitech_bus_seat_inherit" inherit_id="dev_bus_booking_management_system.bus_seat_template_id">
+        <xpath expr="//div[hasclass('steering-wheel')]" position="before">
+            <div t-if="rapitech_portal and rapitech_portal.get('use_tabs') and not (portal_malla and portal_malla.get('has_template'))" id="rapitech-portal-floor-switch" class="text-center mb-3">
+                <button type="button" class="btn btn-primary rapitech-portal-floor-btn" data-floor="1">Piso 1</button>
+                <button type="button" class="btn btn-outline-primary rapitech-portal-floor-btn" data-floor="2">Piso 2</button>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-foreach][contains(@t-foreach,'total_rows')]/parent::div" position="replace">
+            <div class="d-flex flex-column align-items-center">
+                <t t-if="portal_malla and portal_malla.get('has_template')">
+                    <t t-call="dev_bus_booking_management_system.portal_malla_mount"/>
+                </t>
+                <t t-elif="rapitech_portal and rapitech_portal.get('use_tabs')">
+                    <div id="rapitech-floor-panel-1" class="rapitech-floor-panel w-100">
+                        <t t-foreach="rapitech_portal['floor1_rows']" t-as="row_data">
+                            <div class="d-flex justify-content-center mb-2 w-100">
+                                <t t-foreach="row_data['left']" t-as="cell">
+                                    <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="cell['name']"/>
+                                    </div>
+                                </t>
+                                <div class="aisle mx-2"/>
+                                <t t-foreach="row_data['right']" t-as="cell">
+                                    <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="cell['name']"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                    <div id="rapitech-floor-panel-2" class="rapitech-floor-panel w-100" style="display: none;">
+                        <t t-foreach="rapitech_portal['floor2_rows']" t-as="row_data">
+                            <div class="d-flex justify-content-center mb-2 w-100">
+                                <t t-foreach="row_data['left']" t-as="cell">
+                                    <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="cell['name']"/>
+                                    </div>
+                                </t>
+                                <div class="aisle mx-2"/>
+                                <t t-foreach="row_data['right']" t-as="cell">
+                                    <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="cell['name']"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-elif="rapitech_portal and not rapitech_portal.get('use_tabs') and rapitech_portal.get('single_floor_rows')">
+                    <div class="mb-4"/>
+                    <t t-foreach="rapitech_portal['single_floor_rows']" t-as="row_data">
+                        <div class="d-flex justify-content-center mb-2 w-100">
+                            <t t-foreach="row_data['left']" t-as="cell">
+                                <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                    <t t-esc="cell['name']"/>
+                                </div>
+                            </t>
+                            <div class="aisle mx-2"/>
+                            <t t-foreach="row_data['right']" t-as="cell">
+                                <div t-attf-class="seat #{'booked' if cell['booked'] else 'available'}" t-att-data-total_price="total_price">
+                                    <t t-esc="cell['name']"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+                <t t-else="">
+                    <div class="mb-4"/>
+                    <t t-foreach="range(total_rows)" t-as="row">
+                        <div class="d-flex justify-content-center mb-2 w-100">
+                            <t t-foreach="range(left_seats)" t-as="col">
+                                <div t-attf-class="seat #{'booked' if seat_number in booked_seats else 'available'}" t-att-data-total_price="total_price">
+                                    <t t-esc="seat_number"/>
+                                </div>
+                                <t t-set="seat_number" t-value="seat_number + 1"/>
+                            </t>
+                            <div class="aisle mx-2"/>
+                            <t t-foreach="range(right_seats)" t-as="col">
+                                <div t-attf-class="seat #{'booked' if seat_number in booked_seats else 'available'}" t-att-data-total_price="total_price">
+                                    <t t-esc="seat_number"/>
+                                </div>
+                                <t t-set="seat_number" t-value="seat_number + 1"/>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </div>
+        </xpath>
+        <xpath expr="//script[contains(., 'DOMContentLoaded')]" position="after">
+            <script type="text/javascript"><![CDATA[
+                document.addEventListener('DOMContentLoaded', function () {
+                    var bar = document.getElementById('rapitech-portal-floor-switch');
+                    if (!bar) return;
+                    var p1 = document.getElementById('rapitech-floor-panel-1');
+                    var p2 = document.getElementById('rapitech-floor-panel-2');
+                    if (!p1 || !p2) return;
+                    bar.querySelectorAll('.rapitech-portal-floor-btn').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            var f = this.getAttribute('data-floor');
+                            p1.style.display = (f === '1') ? 'block' : 'none';
+                            p2.style.display = (f === '2') ? 'block' : 'none';
+                            bar.querySelectorAll('.rapitech-portal-floor-btn').forEach(function (b) {
+                                var active = b.getAttribute('data-floor') === f;
+                                b.classList.toggle('btn-primary', active);
+                                b.classList.toggle('btn-outline-primary', !active);
+                            });
+                        });
+                    });
+                });
+            ]]></script>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Cron: refresca el connection_state de cada instancia Evolution
+         cada 5 min consultando GET /instance/connectionState/{instance}.
+         Útil cuando Evolution NO envía webhooks connection.update. -->
+    <record id="ir_cron_refresh_connection_state" model="ir.cron">
+        <field name="name">Rapitech WhatsApp — refrescar estado de conexión</field>
+        <field name="model_id" ref="model_rapitech_whatsapp_configuration"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_refresh_connection_state()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

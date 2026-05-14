@@ -1,0 +1,400 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id="bus_seat_template_id" name="bus_seat">
+        <t t-call="website.layout">
+            <!-- Tailwind CSS -->
+            <script src="https://cdn.tailwindcss.com"></script>
+            <style>
+            .bus-container {
+                max-width: 80%;
+                margin: 0 auto;
+                background-color: #f8f9fa;
+                border-radius: 10px;
+                padding: 20px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            .steering-wheel {
+                width: 50px;
+                height: 50px;
+                background-color: #343a40;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                margin: 0 auto 10px;
+            }
+            .seat {
+                width: 40px;
+                height: 40px;
+                border-radius: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                cursor: pointer;
+                transition: all 0.2s;
+                margin: 5px;
+            }
+            .seat:hover:not(.booked):not(.selected) {
+                transform: scale(1.1);
+            }
+            .available {
+                background-color: #28a745;
+                color: white;
+            }
+            .booked {
+                background-color: #dc3545;
+                color: white;
+                cursor: not-allowed;
+            }
+            .selected {
+                background-color: #ffc107;
+                color: #212529;
+            }
+            .conductor-seat {
+                background-color: #6c757d;
+                color: white;
+                cursor: default;
+            }
+            .aisle {
+                width: 40px;
+                visibility: hidden;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                margin-right: 15px;
+            }
+            .legend-color {
+                width: 20px;
+                height: 20px;
+                border-radius: 3px;
+                margin-right: 5px;
+            }
+            .booking-form {
+                background-color: white;
+                border-radius: 8px;
+                padding: 20px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .form-header {
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+            }
+            .passenger-form {
+                border-bottom: 1px solid #dee2e6;
+                padding-bottom: 15px;
+                margin-bottom: 15px;
+            }
+            .passenger-header {
+                font-weight: bold;
+                margin-bottom: 10px;
+                color: #343a40;
+            }
+            </style>
+
+            <div class="container bus-container">
+                <div class="row">
+                    <!-- Left Side - Bus Layout -->
+                    <div class="col-md-6">
+                        <div class="text-center mb-4">
+                            <h2 class="text-2xl font-bold">
+                                <t t-esc="route_name"/>
+ -                                <t t-esc="bus_type_id"/>
+                            </h2>
+                            <p class="text-gray-600">
+                                <t t-esc="from_point"/>-<t t-esc="to_point"/>
+ | Departure: <t t-esc="start_time"/>
+ | Arrival: <t t-esc="end_time"/>
+                        </p>
+                    </div>
+
+                    <div>
+
+                   
+                    <div class="steering-wheel">
+                        <i class="fa fa-user"></i>
+                    </div>
+
+                    
+                    
+                    <t t-set="row_layout" t-value="bus_id.bus_id.row_layout or '2-2'"/>
+                    <t t-set="left_right" t-value="row_layout.split('-')"/>
+                    <t t-set="left_seats" t-value="int(left_right[0])"/>
+                    <t t-set="right_seats" t-value="int(left_right[1])"/>
+                    <t t-set="total_rows" t-value="bus_id.bus_id.layout_row_count or bus_id.bus_id.total_row or 1"/>
+                    <t t-set="seat_number" t-value="1"/>
+
+                    <div class="d-flex flex-column align-items-center">
+                        <!-- Conductor row -->
+                        <div class="mb-4">
+                            
+                        </div>
+
+
+                        <!-- Passenger rows -->
+                        <t t-foreach="range(total_rows)" t-as="row">
+                            <div class="d-flex justify-content-center mb-2 w-100">
+                                <!-- Left side seats -->
+                                <t t-foreach="range(left_seats)" t-as="col">
+                                    <div t-attf-class="seat #{'booked' if seat_number in booked_seats else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="seat_number"/>
+                                    </div>
+                                    <t t-set="seat_number" t-value="seat_number + 1"/>
+                                </t>
+
+                                <!-- Aisle -->
+                                <div class="aisle mx-2"></div>
+
+                                <!-- Right side seats -->
+                                <t t-foreach="range(right_seats)" t-as="col">
+                                    <div t-attf-class="seat #{'booked' if seat_number in booked_seats else 'available'}" t-att-data-total_price="total_price">
+                                        <t t-esc="seat_number"/>
+                                    </div>
+                                    <t t-set="seat_number" t-value="seat_number + 1"/>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="d-flex justify-content-center flex-wrap mt-4">
+                        <div class="legend-item">
+                            <div class="legend-color bg-green-600"></div>
+                            <span>Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color bg-yellow-400"></div>
+                            <span>Selected</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color bg-red-600"></div>
+                            <span>Booked</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                
+                    <div class="col-md-6 mt-2">
+                        <form action="/bus/confirm/booking" method="post">
+                        <div class="booking-form">
+                            <div class="form-header">
+                                <h2 class="font-bold text-center" style="font-size: 20px;">Passenger Booking Information</h2>
+                                <p class="text-gray-600 mb-0">
+                                    <t t-esc="bus_id.name"/>
+                                     - <t t-esc="bus_id.bus_type_id.name"/>
+                                </p>
+                                <p class="text-gray-600">
+                                    <t t-esc="start_time"/>
+                                     - <t t-esc="end_time"/>
+                                     <!-- ( <t t-esc="bus_id.duration"/> ) -->
+                                </p>
+                            </div>
+                
+                            <div id="selected-seats-info" style="border-bottom:1px solid #dee2e6; padding-bottom: 10px;">
+                                <h5 class="font-bold mb-3">Selected Seats: <span id="selected-seats-count">0</span></h5>
+                                <div id="selected-seats-list" class="mb-3">
+                                    <div class="text-muted">No seats selected</div>
+                                </div>
+                            </div>
+                
+                            <div id="passenger-forms-container">
+                                <!-- Passenger forms will be dynamically added here -->
+                            </div>
+
+                                <div class="passenger-form border p-3 mb-3 rounded shadow-sm">
+                                    <h6 class="mb-3 font-bold">Contact Detail</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Contact</label>
+                                            <input type="tel" class="form-control" placeholder="Phone number" name="contact" required="1"></input>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-control" placeholder="Email address" name="email" required="1"></input>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <span class="font-bold">Total Amount:</span>
+                                    <span class="font-bold" id="total-amount">S/.0</span>
+                                </div>
+                            </div>
+                            
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="trip_line_id" t-att-value="trip_line_id"/>
+                            <input type="hidden" name="trip_id" t-att-value="trip_id.id"/>
+                            <input type="hidden" id="selected_seats_input" name="selected_seats" value="" />
+                            <input type="hidden" name="select_from_id" t-att-value="select_from"/>
+                            <input type="hidden" name="select_to_id" t-att-value="select_to"/>
+                            <input type="hidden" name="start_time" t-att-value="start_time"/>
+                            <input type="hidden" name="end_time" t-att-value="end_time"/>
+                            <input type="hidden" name="journey_date" t-att-value="journey_date"/>
+                            <input type="hidden" name="total_amount" id="total_amount_input" value="0"></input>
+                            <input type="hidden" name="seat_price" t-att-value="total_price"/>
+
+                            <button class="w-100 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                Confirm Booking
+                            </button>
+                        
+                        
+                    </form>
+                    </div>
+                </div>
+            </div>
+        <!-- </div> -->
+    </t>
+
+    <script type="text/javascript"><![CDATA[
+        document.addEventListener('DOMContentLoaded', function () {
+            updateBookingDetails();
+    
+            // Attach click event to all available seats
+            document.querySelectorAll('.seat.available').forEach(seat => {
+                seat.addEventListener('click', function () {
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        this.classList.add('available');
+                    } else {
+                        this.classList.remove('available');
+                        this.classList.add('selected');
+                    }
+                    updateBookingDetails();
+                });
+            });
+        });
+    
+
+        function updateBookingDetails() {
+            const selectedSeats = document.querySelectorAll('.seat.selected');
+            let totalAmount = 0;
+
+            const seatsListContainer = document.getElementById('selected-seats-list');
+            seatsListContainer.innerHTML = '';
+
+            const selectedSeatValues = [];
+
+            selectedSeats.forEach(seat => {
+                const seatNumber = seat.textContent.trim();
+                const seatPrice = parseFloat(seat.getAttribute('data-total_price')) || 0;
+                totalAmount += seatPrice;
+
+                selectedSeatValues.push(seatNumber);
+
+                seatsListContainer.innerHTML += `
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Seat ${seatNumber}:</span>
+                        <span>s/.${seatPrice}</span>
+                    </div>`;
+            });
+
+            // Update counts and hidden field
+            document.getElementById('selected-seats-count').textContent = selectedSeats.length;
+            document.getElementById('total-amount').textContent = `S/.${totalAmount.toFixed(2)}`;
+            document.getElementById('selected_seats_input').value = selectedSeatValues.join(',');
+
+            document.getElementById('total_amount_input').value = totalAmount.toFixed(2);
+
+            updatePassengerForms(selectedSeats);
+        }
+
+       
+    
+        function updatePassengerForms(selectedSeats) {
+            const passengerFormsContainer = document.getElementById('passenger-forms-container');
+            passengerFormsContainer.innerHTML = '';
+
+
+    
+            selectedSeats.forEach((seat, index) => {
+                const seatNumber = seat.textContent.trim();
+                passengerFormsContainer.innerHTML += `
+                    <div class="passenger-form border p-3 mb-3 rounded shadow-sm">
+                        <h6 class="mb-3 font-bold">Passenger ${index + 1} (Seat ${seatNumber})</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" placeholder="Full name" name="passenger-${seatNumber}-name" required="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Apellido Paterno</label>
+                                <input type="text" class="form-control" name="passenger-${seatNumber}-paternal_surname" required="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Apellido Materno</label>
+                                <input type="text" class="form-control" name="passenger-${seatNumber}-maternal_surname" required="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Tipo Documento</label>
+                                <select class="form-select" name="passenger-${seatNumber}-document_type" required="1">
+                                    <option value="" selected disabled>Select</option>
+                                    <option value="passport">Passaporte</option>
+                                    <option value="DNI">DNI</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Número Documento</label>
+                                <input type="text" class="form-control" name="passenger-${seatNumber}-document_number" required="1">
+                            </div>
+                            <!-- <div class="col-md-2">
+                                <label class="form-label">Contact</label>
+                                <input type="tel" class="form-control" placeholder="Phone number" name="passenger-${seatNumber}-contact" required="1">
+                            </div> -->
+                        <!-- </div> -->
+                        <!-- <div class="row mb-4"> -->
+                            <!-- <div class="col-md-4">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="Email address" name="passenger-${seatNumber}-email" required="1">
+                            </div> -->
+                            <div class="col-md-3">
+                                <label class="form-label">Fecha Nacimiento</label>
+                                <input type="date" class="form-control" name="passenger-${seatNumber}-date_of_birth">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Age</label>
+                                <input type="number" class="form-control" placeholder="Age" name="passenger-${seatNumber}-age" min="5" required="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" name="passenger-${seatNumber}-gender" required="1">
+                                    <option value="" selected disabled>Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" name="passenger-${seatNumber}-mobile" required="1">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="passenger-${seatNumber}-email">
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+            ]]>
+    </script>
+
+</template>
+
+
+
+
+
+
+
+
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rapitech_whatsapp_configuration_form_memory" model="ir.ui.view">
+        <field name="name">rapitech.whatsapp.configuration.form.memory</field>
+        <field name="model">rapitech.whatsapp.configuration</field>
+        <field name="inherit_id" ref="rapitech_whatsapp.rapitech_whatsapp_configuration_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Memoria de conversación">
+                    <field name="conversation_state_ttl_hours"/>
+                </group>
+                <group string="Audio entrante">
+                    <field name="audio_transcription_provider"/>
+                    <field name="audio_max_seconds" invisible="audio_transcription_provider == 'none'"/>
+                </group>
+                <group string="Handoff a la web">
+                    <field name="enable_web_handoff"/>
+                    <field name="web_handoff_base_url" invisible="not enable_web_handoff"/>
+                    <field name="web_handoff_ttl_minutes" invisible="not enable_web_handoff"/>
+                    <field name="web_handoff_secret" invisible="not enable_web_handoff" readonly="1" password="True"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

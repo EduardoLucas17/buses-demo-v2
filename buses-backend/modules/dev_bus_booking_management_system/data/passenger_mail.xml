@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<record id="mail_template_bus_ticket_confirmation" model="mail.template">
+    <field name="name">Bus Ticket Confirmation Mail</field>
+    <field name="subject">Bus Ticket Confirmation Mail</field>
+    <field name="email_from">{{ ctx.get('company_email', '') }}</field>
+    <field name="email_to">{{ object.email or '' }}</field>
+    <field name="model_id" ref="dev_bus_booking_management_system.model_passenger_detail_info"/>
+    <field name="auto_delete" eval="True"/>
+    <field name="body_html">
+        <![CDATA[
+        <div>
+            <p>Hello <strong><t t-out="object.partner_id"/></strong>,</p>
+            <p>Your ticket number <strong><t t-out="ctx.get('ticket_number')"/></strong> has been successfully confirmed.</p>
+            <p>
+                Route: <t t-out="ctx.get('route_name')"/> <br/>
+                Departure: <t t-out="ctx.get('start_time')"/> <br/>
+                From: <t t-out="ctx.get('pickup')"/> <br/>
+                To: <t t-out="ctx.get('drop')"/> <br/>
+               Seats: <t t-out="ctx.get('booking_lines_text')"/>
+            </p>
+            <p>Thank you for choosing us!</p>
+        </div>
+        ]]>
+    </field>
+</record>
+
+
+
+<record id="email_template_trip_booking_line1" model="mail.template">
+<field name="name">Trip Booking Line Email</field>
+<field name="model_id" ref="dev_bus_booking_management_system.model_trip_booking_line"/>
+<field name="subject">Your Ticket Booking Confirmation</field>
+<field name="email_from">{{user.company_id and user.company_id.email or ''}}</field>
+<field name="email_to">{{object.email}}</field>
+<field name="body_html">
+<![CDATA[
+        <p>Hello <strong><t t-out="object.customer"/></strong>,</p>
+        <p>Your booking for seat  <strong><t t-out='object.seat_id.name'/></strong> is confirmed.</p>
+        <p>Pickup: <strong> <t t-out="object.pickup.name"/></strong></p>
+        <p>Drop:  <strong><t t-out="object.drop.name"/></strong></p>
+        <p>Ticket Number: <strong> <t t-out="object.ticket_number"/></strong></p>
+        <p>Thank you for choosing us!</p>
+        ]]>
+</field>
+</record>
+
+
+<record id="email_template_cancel_ticket" model="mail.template">
+<field name="name">Ticket Cancellation Email</field>
+<field name="model_id" ref="dev_bus_booking_management_system.model_trip_booking_line"/>
+<field name="subject">Your Ticket {{ object.ticket_number }} Has Been Cancelled</field>
+<field name="email_to">{{object.email}}</field>
+<field name="email_from">{{user.company_id and user.company_id.email or ''}}</field>
+<field name="body_html">
+<![CDATA[
+            <p>Hello <strong><t t-out="object.customer"/></strong>,</p>
+            <p>Your booking with Ticket Number <strong> <t t-out="object.ticket_number"/></strong> has been successfully cancelled.</p>
+            <p>If this was a mistake, please contact support.</p>
+            <p>Thank you!</p>
+        ]]>
+</field>
+</record>
+
+</odoo>

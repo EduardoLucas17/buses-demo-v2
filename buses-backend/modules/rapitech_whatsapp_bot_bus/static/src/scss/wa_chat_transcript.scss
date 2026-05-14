@@ -1,0 +1,188 @@
+/* Estilo WhatsApp real para transcripción + chat box integrado */
+
+.o_wa_chat_container {
+    display: flex;
+    flex-direction: column;
+    background: #EFEAE2;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #d1d7db;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.o_wa_chat_window {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+/* ── Header ── */
+.o_wa_chat_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #008069;
+    color: #ffffff;
+    border-bottom: 1px solid #d1d7db;
+}
+
+.o_wa_chat_avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.o_wa_chat_header_name {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.o_wa_chat_header_status {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ── Body (mensajes) ── */
+.o_wa_chat_body {
+    background:
+        linear-gradient(rgba(239, 234, 226, 0.95), rgba(239, 234, 226, 0.95)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='1' fill='%23000000' opacity='0.05'/></svg>");
+    padding: 16px 12px;
+    min-height: 400px;
+    max-height: 65vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.o_wa_chat_empty {
+    background: transparent;
+}
+
+.o_wa_chat_day {
+    align-self: center;
+    background: #ffffff;
+    color: #54656F;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+/* ── Burbujas ── */
+.o_wa_bubble_row {
+    display: flex;
+    width: 100%;
+    margin: 1px 0;
+}
+
+.o_wa_bubble_in_row {
+    justify-content: flex-start;
+}
+
+.o_wa_bubble_out_row {
+    justify-content: flex-end;
+}
+
+.o_wa_bubble {
+    max-width: 70%;
+    padding: 6px 8px 6px 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+    font-size: 14px;
+    line-height: 1.4;
+    word-break: break-word;
+    position: relative;
+}
+
+.o_wa_bubble_in {
+    background: #ffffff;
+    color: #111B21;
+    border-top-left-radius: 0;
+}
+
+.o_wa_bubble_out {
+    background: #D9FDD3;
+    color: #111B21;
+    border-top-right-radius: 0;
+}
+
+.o_wa_bubble_body {
+    white-space: pre-wrap;
+    padding-right: 50px;
+}
+
+.o_wa_bubble_meta {
+    font-size: 11px;
+    color: #667781;
+    text-align: right;
+    line-height: 1;
+    margin-top: -8px;
+    float: right;
+    margin-left: 8px;
+    margin-bottom: -4px;
+}
+
+.o_wa_tick {
+    color: #53BDEB;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+/* ── Footer (input + send) ── */
+.o_wa_chat_footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #F0F2F5;
+    border-top: 1px solid #d1d7db;
+}
+
+.o_wa_chat_input {
+    flex: 1;
+}
+
+.o_wa_chat_input input,
+.o_wa_chat_input .o_input {
+    width: 100%;
+    border-radius: 20px !important;
+    border: 1px solid #d1d7db !important;
+    padding: 8px 14px !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+
+.o_wa_chat_send {
+    width: 42px;
+    height: 42px;
+    border-radius: 50% !important;
+    background: #00A884 !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.o_wa_chat_send:hover {
+    background: #008f72 !important;
+}

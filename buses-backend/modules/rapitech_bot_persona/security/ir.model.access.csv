@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rapitech_bot_persona_user,bot.persona.user,model_rapitech_bot_persona,base.group_user,1,0,0,0
+access_rapitech_bot_persona_admin,bot.persona.admin,model_rapitech_bot_persona,base.group_system,1,1,1,1

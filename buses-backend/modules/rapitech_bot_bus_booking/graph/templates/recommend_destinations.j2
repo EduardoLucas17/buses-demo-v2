@@ -1,0 +1,6 @@
+Te recomiendo estos destinos:
+
+{% for c in cities -%}
+• {{ c }}
+{% endfor %}
+{% if origin_city %}Todos salen desde *{{ origin_city }}*. {% endif %}*¿Cuál te llama la atención?*

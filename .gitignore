@@ -1,0 +1,126 @@
+# ============================================================
+# OS / Editor
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ============================================================
+# Secrets / Env
+# ============================================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+logs/
+log/
+
+# ============================================================
+# Node / Frontend (bus-frontend)
+# ============================================================
+node_modules/
+.pnpm-store/
+dist/
+build/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+coverage/
+.eslintcache
+.tsbuildinfo
+*.tsbuildinfo
+
+# ============================================================
+# Python / Odoo (buses-backend)
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+sdist/
+wheels/
+share/python-wheels/
+.installed.cfg
+MANIFEST
+
+# Virtualenvs
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Testing / Lint caches
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ============================================================
+# Odoo runtime data (buses-backend)
+# ============================================================
+buses-backend/data/
+buses-backend/db/
+buses-backend/home/
+!buses-backend/data/.gitkeep
+!buses-backend/db/.gitkeep
+!buses-backend/home/.gitkeep
+
+# ============================================================
+# AI / agent tool dirs
+# ============================================================
+.claude/
+.claude-flow/
+.agents/
+.moat/
+.swarm/
+.aionrs/
+.cursor/
+.mcp.json
+.hermes/
+skills/
+
+# ============================================================
+# Misc
+# ============================================================
+*.bak
+*.tmp
+*.temp
+.history/

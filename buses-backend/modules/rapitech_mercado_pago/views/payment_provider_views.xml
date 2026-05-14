@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_mercado_pago" model="ir.ui.view">
+        <field name="name">payment.provider.form.mercado_pago</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group groups="base.group_system" invisible="code != 'rapitech_mercado_pago'" string="Credenciales">
+                    <field name="mercado_pago_access_token" password="True" string="Access Token"/>
+                    <field name="mercado_pago_public_key" string="Public Key"/>
+                    <field name="mercado_pago_base_url" placeholder="https://tu-app.com" string="URL pública (return y webhook)"/>
+                    <field name="mercado_pago_use_bricks_checkout"/>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

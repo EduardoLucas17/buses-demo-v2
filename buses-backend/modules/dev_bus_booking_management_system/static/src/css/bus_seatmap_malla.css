@@ -1,0 +1,485 @@
+/**
+ * Tema alineado con el kiosco / index.css (the-kinetic-terminal)
+ * --color-primary: #019120; --color-primary-container: #0a4730
+ * --color-secondary: #FEB800; --color-surface: #F7F9FA; --color-on-surface: #1F2937
+ * --color-outline: #6B7280; --color-outline-variant: #E5E7EB; --color-error: #DC2626
+ * --color-primary-fixed: #E8F5EF; --color-on-primary: #FFFFFF
+ */
+
+/* ─── Contenedor principal: blanco y borde ─── */
+.o_bus_malla_hero {
+    max-width: min(1080px, 100%);
+    margin: 0 auto;
+    padding: 0.75rem 1rem 1.5rem;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* Malla en solo lectura (plantilla publicada) */
+.o_bus_malla_table.o_malla_readonly_table {
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.97;
+}
+
+/* Ruta / tramo: clic en asiento para editar precio (no bloquear pointer-events) */
+.o_bus_malla_table.o_m_route_fare_editable .o_m_type_seat.o_m_cell_inner {
+    cursor: pointer;
+}
+.o_bus_malla_table.o_m_route_fare_editable .o_m_type_seat.o_m_cell_inner:active {
+    transform: scale(0.98);
+}
+
+/* ─── Paleta ─── */
+.o_malla_palette {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.36rem 0.48rem;
+    padding: 0.6rem 0.9rem;
+    margin: 0 auto 0.65rem;
+    background: #f7f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(2px);
+}
+
+.o_malla_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.775rem;
+    font-weight: 600;
+    border: 1.5px solid #e5e7eb;
+    background: #ffffff;
+    color: #1f2937;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.14s ease;
+    line-height: 1.2;
+}
+
+.o_malla_chip:hover {
+    border-color: #019120;
+    background: #e8f5ef;
+    color: #0a4730;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(1, 145, 32, 0.12);
+}
+
+.o_malla_chip.active {
+    background: #019120;
+    border-color: #019120;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(1, 145, 32, 0.25);
+    transform: translateY(-1px);
+}
+
+.o_malla_chip--quitar {
+    border-color: #fecaca;
+    color: #dc2626;
+}
+.o_malla_chip--quitar:hover {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #b91c1c;
+    transform: translateY(-1px);
+}
+.o_malla_chip--quitar.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.o_malla_chip--none {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: pointer;
+}
+.o_malla_chip--none:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+    color: #374151;
+}
+.o_malla_chip--none.active {
+    background: #6b7280;
+    border-color: #6b7280;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(107, 114, 128, 0.25);
+}
+
+.o_chip_svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* ─── Hint edición ─── */
+.o_malla_edit_hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.775rem;
+    color: #0a4730;
+    background: #e8f5ef;
+    border: 1px solid #a7d7b8;
+    border-radius: 8px;
+    padding: 0.28rem 0.8rem;
+    margin-bottom: 0.65rem;
+}
+
+.o_malla_cancel_btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #dc2626;
+    cursor: pointer;
+    line-height: 1;
+}
+.o_malla_cancel_btn:hover {
+    text-decoration: underline;
+}
+
+/* ─── Encabezado piso (1.º arriba, 2.º abajo en el listado) ─── */
+.o_malla_floor_header {
+    text-align: center;
+    margin: 1rem 0 0.45rem;
+}
+
+.o_malla_floor_pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0a4730;
+    background: #e8f5ef;
+    border: 1px solid #a7d7b8;
+    border-radius: 999px;
+    padding: 0.2rem 0.85rem;
+}
+
+/* ─── Cabina: blanco y solo borde (sin fondo oscuro) ─── */
+.o_bus_cabin_wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0 10px 12px;
+    margin-bottom: 0.5rem;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.o_bus_windshield {
+    width: 100%;
+    padding: 5px 10px 0;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.o_bus_cabin_inner {
+    width: 100%;
+    padding: 7px 5px 5px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.o_bus_rear {
+    width: 70%;
+    height: 5px;
+    background: #e5e7eb;
+    border-radius: 0 0 6px 6px;
+    margin: 2px auto 0;
+}
+
+/* ─── Tabla ─── */
+.o_bus_malla_table {
+    border-collapse: separate;
+    border-spacing: 5px;
+    width: auto;
+    margin: 0 auto;
+    background: #ffffff;
+}
+
+.o_malla_pick_active .o_m_cell--clickable {
+    cursor: copy;
+}
+.o_malla_pick_active .o_m_cell--clickable .o_m_cell_inner {
+    outline: 1.5px dashed rgba(1, 145, 32, 0.45);
+    outline-offset: 1px;
+}
+
+/* ─── Celda ─── */
+.o_m_cell {
+    padding: 0 !important;
+    border: none !important;
+    vertical-align: top;
+    background: transparent;
+}
+
+.o_m_cell--hole {
+    pointer-events: none;
+}
+
+/* ─── Interior celda ─── */
+.o_m_cell_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 50px;
+    min-height: 74px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1.5px solid #e5e7eb;
+    padding: 4px 3px 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    position: relative;
+    background: #ffffff;
+    overflow: visible;
+}
+
+.o_m_cell_inner:hover {
+    transform: scale(1.06) translateY(-1px);
+    box-shadow: 0 4px 12px rgba(31, 41, 55, 0.1);
+    z-index: 2;
+}
+
+/* ─── Asiento: verde primary ─── */
+.o_m_type_seat {
+    background: rgba(58, 148, 10, 0.7);
+    border-color: rgba(1, 145, 32, 0.4);
+    color: #ffffff;
+}
+
+.o_m_type_seat:hover {
+    background: linear-gradient(160deg, #01a525 0%, #0c5538 100%);
+    box-shadow: 0 4px 16px rgba(1, 145, 32, 0.35);
+}
+
+.o_m_seat_svg,
+.o_m_seat_body {
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.o_m_cell_inner .o_m_seat_svg {
+    width: 24px;
+    height: auto;
+    display: block;
+}
+
+.o_m_numer {
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-top: 2px;
+    margin-bottom: 0;
+    text-align: center;
+    max-width: 46px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.95;
+    flex-shrink: 0;
+}
+
+.o_m_fare_lbl {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    color: #fef9c3;
+    margin-top: 2px;
+    margin-bottom: 0;
+    padding-bottom: 1px;
+    text-align: center;
+    max-width: 48px;
+    overflow: visible;
+    white-space: nowrap;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+/* ─── Pasillo: superficies claras ─── */
+.o_m_type_aisle {
+    background: #f3f4f5;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+    border-radius: 5px;
+}
+.o_m_type_aisle:hover {
+    background: #eeeeee;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ─── WC ─── */
+.o_m_type_bath {
+    background: #e5ecf2;
+    border-color: #a8b4c0;
+    color: #1f2937;
+}
+
+/* ─── Escalera: secondary / amarillo ─── */
+.o_m_type_stairs {
+    background: linear-gradient(160deg, #fff8e6 0%, #feb800 40%, #e5a000 100%);
+    border-color: #d4a00a;
+    color: #422006;
+}
+
+/* ─── TV: acento secundario suave ─── */
+.o_m_type_television {
+    background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fcd34d;
+    color: #854d0e;
+}
+
+/* ─── Vacío ─── */
+.o_m_type_empty {
+    background: #f7f9fa;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+    min-height: 74px;
+    height: auto;
+}
+.o_m_type_empty:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ─── Bloqueado: error theme ─── */
+.o_m_type_blocked {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+/* ─── Hueco (sin celda) ─── */
+.o_m_type_hole {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    width: 50px;
+    min-height: 74px;
+    height: auto;
+    pointer-events: none;
+    cursor: default;
+}
+.o_m_type_hole:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ─── Iconos en celdas ─── */
+.o_m_icon_svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: block;
+    color: inherit;
+}
+
+.o_m_lbl {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    line-height: 1.1;
+    margin-top: 2px;
+    color: #1f2937;
+}
+
+/* Bloque 2×2: celdas del mismo ladillo que la escalera (fondo/empty/blocked) */
+.o_m_stair_continuation {
+    opacity: 0.72;
+    pointer-events: auto; /* se puede poner TV / vaciar por arrastre; el server valida */
+}
+
+/* Modal tarifa por asiento (tramo) */
+.o_route_seat_fare_dialog_modal {
+    border: none;
+    border-radius: 12px;
+    box-shadow:
+        0 24px 48px rgba(15, 23, 42, 0.12),
+        0 0 0 1px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.o_route_seat_fare_dialog_modal .modal-header {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: linear-gradient(180deg, #fafbfc 0%, #fff 100%);
+}
+
+.o_route_seat_fare_dialog_modal .modal-title {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.o_route_seat_fare_dialog_body {
+    padding-top: 0.25rem;
+}
+
+.o_route_seat_fare_dialog_modal .modal-footer {
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    background: #fafbfc;
+    gap: 0.5rem;
+}
+
+.o_route_seat_fare_dialog_modal .form-control-lg {
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .o_m_cell_inner {
+        width: 41px;
+        min-height: 62px;
+    }
+    .o_m_cell_inner .o_m_seat_svg {
+        width: 20px;
+    }
+    .o_m_seat_svg,
+    .o_m_seat_body {
+        width: 20px;
+    }
+    .o_m_numer {
+        font-size: 9.5px;
+    }
+    .o_m_icon_svg {
+        width: 19px;
+        height: 19px;
+    }
+    .o_m_type_hole {
+        width: 41px;
+        min-height: 62px;
+        height: auto;
+    }
+    .o_bus_malla_table {
+        border-spacing: 4px;
+    }
+}

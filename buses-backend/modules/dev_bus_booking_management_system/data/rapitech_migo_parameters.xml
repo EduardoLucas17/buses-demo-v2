@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Token API MIGO (https://docs.migo.pe/). Editar valor en Ajustes > Técnico > Parámetros del sistema. -->
+    <record id="config_rapitech_migo_api_token" model="ir.config_parameter">
+        <field name="key">rapitech.migo.api.token</field>
+        <field name="value"></field>
+    </record>
+</odoo>

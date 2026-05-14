@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_malla_cell_td" name="portal_malla_cell_td">
+        <t t-if="cell.get('isHole')">
+            <td class="o_m_cell o_m_cell--hole"><div class="o_m_cell_inner o_m_type_hole"/></td>
+        </t>
+        <t t-elif="cell.get('stairContinuation')">
+            <td class="o_m_cell o_m_cell--clickable"><div class="o_m_cell_inner o_m_type_stairs o_m_stair_continuation">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><path d="M3 21h5v-5h5v-5h5V6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div></td>
+        </t>
+        <t t-elif="cell.get('isSeat') and cell.get('data') and cell['data'].get('dashboard_seat')">
+            <t t-set="ds" t-value="cell['data']['dashboard_seat']"/>
+            <td class="o_m_cell o_m_cell--clickable">
+                <t t-if="ds and ds.get('booked')">
+                    <div class="seat booked"><t t-esc="ds.get('seat_number') or cell.get('seatNum')"/></div>
+                </t>
+                <t t-if="ds and not ds.get('booked')">
+                    <div class="seat available" t-att-data-total_price="total_price"><t t-esc="ds.get('seat_number') or cell.get('seatNum')"/></div>
+                </t>
+            </td>
+        </t>
+        <t t-elif="cell.get('isSeat')">
+            <td class="o_m_cell o_m_cell--clickable">
+                <div class="o_m_cell_inner o_m_type_seat bus-dash-seat-unlinked">
+                    <span class="o_m_numer"><t t-esc="cell.get('seatNum') or '-'"/></span>
+                </div>
+            </td>
+        </t>
+        <t t-elif="cell.get('cellType') == 'aisle'">
+            <td class="o_m_cell o_m_cell--clickable"><div class="o_m_cell_inner o_m_type_aisle">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div></td>
+        </t>
+        <t t-elif="cell.get('cellType') == 'television'">
+            <td class="o_m_cell o_m_cell--clickable"><div t-attf-class="o_m_cell_inner {{cell.get('typeClass') or 'o_m_type_television'}}">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2.5" fill="currentColor" opacity=".9"/><path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="o_m_lbl">TV</span>
+            </div></td>
+        </t>
+        <t t-elif="cell.get('cellType') == 'bathroom'">
+            <td class="o_m_cell o_m_cell--clickable"><div t-attf-class="o_m_cell_inner {{cell.get('typeClass') or 'o_m_type_bath'}}">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="8.5" rx="4" ry="4.5" fill="currentColor" opacity=".9"/><path d="M5 19c0-3.5 3.1-6 7-6s7 2.5 7 6" fill="currentColor" opacity=".55"/></svg>
+                <span class="o_m_lbl">WC</span>
+            </div></td>
+        </t>
+        <t t-elif="cell.get('cellType') == 'stairs'">
+            <td class="o_m_cell o_m_cell--clickable"><div t-attf-class="o_m_cell_inner {{cell.get('typeClass') or 'o_m_type_stairs'}}">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><path d="M3 21h5v-5h5v-5h5V6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div></td>
+        </t>
+        <t t-elif="cell.get('cellType') == 'blocked'">
+            <td class="o_m_cell o_m_cell--clickable"><div t-attf-class="o_m_cell_inner {{cell.get('typeClass') or 'o_m_type_blocked'}}">
+                <svg class="o_m_icon_svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div></td>
+        </t>
+        <t t-else="">
+            <td class="o_m_cell o_m_cell--clickable"><div t-attf-class="o_m_cell_inner {{cell.get('typeClass') or 'o_m_type_empty'}}"/></td>
+        </t>
+    </template>
+
+    <template id="portal_malla_mount" name="portal_malla_mount">
+        <link rel="stylesheet" type="text/css" href="/dev_bus_booking_management_system/static/src/css/bus_seatmap_malla.css"/>
+        <link rel="stylesheet" type="text/css" href="/dev_bus_booking_management_system/static/src/css/portal_bus_malla.css"/>
+        <div class="portal-malla-wrap w-100">
+            <t t-foreach="portal_malla['floors']" t-as="fl">
+                <div class="o_malla_floor_header">
+                    <span class="o_malla_floor_pill"><t t-esc="fl['floorTitle']"/></span>
+                </div>
+                <div class="o_bus_malla_hero o_bus_dashboard_malla w-100">
+                    <div class="o_bus_cabin_wrap">
+                        <div class="o_bus_windshield">
+                            <svg class="o_bus_windshield_svg" viewBox="0 0 300 30" fill="none"><rect x="2" y="3" width="296" height="24" rx="10" fill="#F3F4F5" stroke="#E5E7EB"/><rect x="10" y="7" width="128" height="14" rx="5" fill="#EEEEEE"/><rect x="162" y="7" width="128" height="14" rx="5" fill="#EEEEEE"/><rect x="144" y="5" width="12" height="20" rx="3" fill="#E5E7EB"/></svg>
+                        </div>
+                        <div class="o_bus_cabin_inner">
+                            <t t-if="fl.get('legacy') and fl['legacy'].get('seats')">
+                                <div class="d-flex flex-wrap justify-content-center gap-1 py-2">
+                                    <t t-foreach="fl['legacy']['seats']" t-as="sd">
+                                        <t t-if="sd.get('booked')">
+                                            <div class="seat booked"><t t-esc="sd['seat_number']"/></div>
+                                        </t>
+                                        <t t-if="not sd.get('booked')">
+                                            <div class="seat available" t-att-data-total_price="total_price"><t t-esc="sd['seat_number']"/></div>
+                                        </t>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-if="fl.get('tableRows')">
+                                <table class="o_bus_malla_table o_bus_dashboard_malla_table">
+                                    <tbody>
+                                        <t t-foreach="fl['tableRows']" t-as="rrow">
+                                            <tr>
+                                                <t t-foreach="rrow['cells']" t-as="cell">
+                                                    <t t-call="dev_bus_booking_management_system.portal_malla_cell_td"/>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </div>
+                        <div class="o_bus_rear"/>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </template>
+</odoo>
